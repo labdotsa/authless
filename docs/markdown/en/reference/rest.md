@@ -64,6 +64,10 @@ The following checked projection is shared with the human-rendered guide and pre
         "environment",
         "environmentId",
         "from",
+        "includeClosure",
+        "includeLifecycle",
+        "includeRefunds",
+        "includeRenewal",
         "meterKey",
         "outcome",
         "pageSize",
@@ -23746,7 +23750,11 @@ The following checked projection is shared with the human-rendered guide and pre
         "path workspaceId (required): string",
         "path appId (required): string",
         "path environment (required): string, one of test | production",
-        "path customerRef (required): string, minLength 3, maxLength 240"
+        "path customerRef (required): string, minLength 3, maxLength 240",
+        "query includeClosure (optional): boolean",
+        "query includeRenewal (optional): boolean",
+        "query includeLifecycle (optional): boolean",
+        "query includeRefunds (optional): boolean"
       ],
       "example": "curl --request GET -H 'authorization: Bearer {app_credential}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/customers/%7BcustomerRef%7D/allowance-snapshot'",
       "exampleParameters": {
@@ -23817,6 +23825,34 @@ The following checked projection is shared with the human-rendered guide and pre
           "required": true,
           "type": "string",
           "validation": "minLength 3, maxLength 240"
+        },
+        {
+          "location": "query",
+          "name": "includeClosure",
+          "required": false,
+          "type": "boolean",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "includeRenewal",
+          "required": false,
+          "type": "boolean",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "includeLifecycle",
+          "required": false,
+          "type": "boolean",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "includeRefunds",
+          "required": false,
+          "type": "boolean",
+          "validation": "—"
         }
       ],
       "requestBodyFields": [],

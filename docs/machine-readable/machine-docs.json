@@ -354,13 +354,13 @@
       "kind": "openapi",
       "url": "/openapi.json",
       "updatedAt": "2026-10-09",
-      "sha256": "c22b0acd26da6bf6cf7356bb5a954476114bbf5b0267a4f0c27f995f90e9a755"
+      "sha256": "5bd71124f4ba0b32778b5896e65b59f16be5a4a3f6806c4c2bcbe7fd24fb9d77"
     },
     {
       "kind": "rest-reference",
       "url": "/rest-reference.json",
       "updatedAt": "2026-10-09",
-      "sha256": "2e12bd5470a577d17d8aa20bb6d70bfd85848155d99dc829e9582be8d037640d"
+      "sha256": "ec44f9decbe7459c8890542dbe80c8406a06cda0267b57439db2c0dfbcf490f9"
     },
     {
       "kind": "discovery",
@@ -378,27 +378,27 @@
       "kind": "compatibility",
       "url": "/release-center.json",
       "updatedAt": "2026-10-09",
-      "sha256": "9cbad0766317b39e0190fdc4bdf6c4f1b3c3aadb342215adbc33ba2b4bba2d6f"
+      "sha256": "d7d957e1b0fb02b4e1eae26c726b36f4106e6c260567449f7363b473bdc2a280"
     },
     {
       "kind": "compatibility",
       "url": "/compatibility.json",
       "updatedAt": "2026-10-09",
-      "sha256": "7ea6031bee1789b19566cedc2813f45ee4d61c248f56aa11f22eb9314e8d8e26"
+      "sha256": "e7e454079de3f3b11f4438b9c65576031bdbd76962912a4540c15d6bac3e1969"
     },
     {
       "kind": "changelog",
       "url": "/changes.json?lang=en",
       "locale": "en",
       "updatedAt": "2026-10-09",
-      "sha256": "7294d3fede6cd906eba40150d8e8faeea9aa299eeb8c12a99fe4973c1bb7b6b7"
+      "sha256": "26ccdc17c526b0f11c7aa7105c9ae6bfc8adbeadefe8c0b4d8f4ef2e3e66eba2"
     },
     {
       "kind": "changelog",
       "url": "/changes.json?lang=ar",
       "locale": "ar",
       "updatedAt": "2026-10-09",
-      "sha256": "5556a978b73478b857d101fd97cfa08de242f41c336a07338b01933ad60dbf54"
+      "sha256": "256e9cea670ae77085a8e5284274c2093fc4dbc7b212b8c105200098d3e5e397"
     },
     {
       "kind": "operations",

@@ -141,6 +141,173 @@ The following checked projection is shared with the human-rendered guide and pre
   ],
   "changes": [
     {
+      "id": "2026-12-12-refund-case-status",
+      "publishedAt": "2026-12-12",
+      "title": {
+        "en": "Check recent personal refund requests",
+        "ar": "التحقق من طلبات الاسترداد الشخصية الأخيرة"
+      },
+      "summary": {
+        "en": "An app can read up to 20 recent case references and their status for one verified customer. The response omits invoice details, amounts and review notes.",
+        "ar": "يمكن للتطبيق قراءة مراجع آخر 20 طلبًا وحالاتها لعميل واحد تم التحقق من هويته. لا يتضمن الرد تفاصيل الفواتير أو المبالغ أو ملاحظات المراجعة."
+      },
+      "categories": [
+        "product"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Request includeRefunds=true on a scoped allowance read. Check refundCases.items and refundCases.truncated. Keep unresolved outcomes pending. A missing case provides no evidence of resolution.",
+        "ar": "أضف includeRefunds=true إلى طلب قراءة المخصصات للعميل المحدد. تحقق من refundCases.items وrefundCases.truncated. تظل النتائج غير المحسومة معلقة. غياب الطلب لا يعني انتهاء مراجعته."
+      },
+      "announcement": {
+        "en": "The customer requests a refund through Authless. Reading the status leaves both the payment and usage balances unchanged. Verification used local fixtures.",
+        "ar": "يقدم العميل طلب الاسترداد عبر Authless. لا تؤثر قراءة الحالة في المدفوعات أو رصيد الاستخدام. اقتصر التحقق على بيانات اختبار محلية."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/core/src/app-commerce/service.ts",
+        "packages/core/src/app-commerce/allowance-snapshot.ts",
+        "packages/core/src/app-commerce/allowance-snapshot.test.ts",
+        "apps/api/src/app-commerce-routes.ts",
+        "tests/integration/customer-commerce-allowance-snapshot-postgres.integration.ts"
+      ],
+      "permalink": "/changes#2026-12-12-refund-case-status"
+    },
+    {
+      "id": "2026-12-12-renewal-setting",
+      "publishedAt": "2026-12-12",
+      "title": {
+        "en": "Check whether a personal subscription will renew",
+        "ar": "التحقق من إعداد تجديد الاشتراك الشخصي"
+      },
+      "summary": {
+        "en": "An optional allowance snapshot field reports scheduled cancellation for the verified paid period. Replaying a completed cancellation or resume request preserves the latest choice.",
+        "ar": "يعرض حقل اختياري في لقطة المخصصات الإلغاء المجدول للفترة المدفوعة التي تم التحقق منها. تحافظ إعادة إرسال طلب إلغاء أو استئناف مكتمل على الخيار الأخير."
+      },
+      "categories": [
+        "product"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Request includeLifecycle=true. Verify the scope, customer and current period before reading lifecycle.cancelAtPeriodEnd. If the field is missing, leave the setting unconfirmed.",
+        "ar": "أضف includeLifecycle=true وتحقق من النطاق والعميل والفترة الحالية قبل قراءة lifecycle.cancelAtPeriodEnd. عند غياب الحقل يبقى الإعداد غير مؤكد."
+      },
+      "announcement": {
+        "en": "The customer confirms changes in Authless. A scheduled cancellation preserves the current paid period. Verification used local fixtures.",
+        "ar": "يؤكد العميل التغييرات في Authless. يظل الاشتراك ساريًا خلال الفترة المدفوعة عند جدولة الإلغاء. اقتصر التحقق على بيانات اختبار محلية."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/core/src/app-commerce/service.ts",
+        "packages/core/src/app-commerce/allowance-snapshot.ts",
+        "packages/core/src/app-commerce/allowance-snapshot.test.ts",
+        "apps/api/src/app-commerce-routes.ts",
+        "tests/integration/customer-commerce-allowance-snapshot-postgres.integration.ts"
+      ],
+      "permalink": "/changes#2026-12-12-renewal-setting"
+    },
+    {
+      "id": "2026-12-12-renewal-decline",
+      "publishedAt": "2026-12-12",
+      "title": {
+        "en": "Check a declined renewal and confirm recovery",
+        "ar": "التحقق من رفض دفعة التجديد ثم نجاح السداد"
+      },
+      "summary": {
+        "en": "The allowance snapshot can identify the unpaid renewal period after a verified decline. Existing requests keep their response format.",
+        "ar": "يمكن للقطة المخصصات تحديد فترة التجديد غير المسددة بعد التحقق من رفض الدفعة. تظل صيغة الرد على الطلبات الحالية كما هي."
+      },
+      "categories": [
+        "product"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Request includeRenewal=true for the verified customer. Check renewalFailure on an unavailable result. Confirm recovery with a fresh paid grant for that period.",
+        "ar": "أضف includeRenewal=true إلى طلب العميل الذي تحققت من هويته. افحص renewalFailure عند تعذر الحصول على المخصصات. تأكد من نجاح السداد عبر منحة مدفوعة جديدة لتلك الفترة."
+      },
+      "announcement": {
+        "en": "This read sets no grace period. Missing evidence leaves the payment outcome unresolved. Verification used local fixtures only.",
+        "ar": "لا تحدد هذه القراءة مهلة للسداد. تظل نتيجة الدفع معلقة عند غياب الدليل. اقتصر التحقق على بيانات اختبار محلية."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/core/src/app-commerce/service.ts",
+        "packages/core/src/app-commerce/allowance-snapshot.ts",
+        "packages/core/src/app-commerce/allowance-snapshot.test.ts",
+        "apps/api/src/app-commerce-routes.ts",
+        "tests/integration/customer-commerce-allowance-snapshot-postgres.integration.ts"
+      ],
+      "permalink": "/changes#2026-12-12-renewal-decline"
+    },
+    {
+      "id": "2026-12-12-unused-customer-receipt",
+      "publishedAt": "2026-12-12",
+      "title": {
+        "en": "Check for a customer with no billing activity",
+        "ar": "التحقق من خلو سجل العميل من نشاط الفوترة"
+      },
+      "summary": {
+        "en": "The allowance snapshot can now confirm that a uniquely identified customer has no commercial activity in this app and environment. Existing requests keep their response format.",
+        "ar": "يمكن الآن للقطة المخصصات تأكيد غياب النشاط التجاري للعميل المحدد بشكل فريد ضمن التطبيق والبيئة. تظل صيغة الرد على الطلبات الحالية كما هي."
+      },
+      "categories": [
+        "product"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Add includeClosure=true to a fresh server request for the verified customer. Require no_current_subscription and a closureRevision matching data.stableRevision. Keep billing pending if either check fails.",
+        "ar": "أضف includeClosure=true إلى طلب جديد من الخادم للعميل الذي تحققت من هويته. اشترط أن يكون السبب no_current_subscription وأن تطابق قيمة closureRevision قيمة data.stableRevision. أبقِ الفوترة معلقة إذا لم يتحقق الشرطان."
+      },
+      "announcement": {
+        "en": "This read cannot cancel a subscription. Customers with prior purchases or open checkouts need separate review. Verification covered local fixtures only.",
+        "ar": "لا تلغي هذه القراءة أي اشتراك. يحتاج العملاء الذين لديهم مشتريات سابقة أو عمليات دفع مفتوحة إلى مراجعة منفصلة. اقتصر التحقق على بيانات اختبار محلية."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/core/src/app-commerce/allowance-snapshot.ts",
+        "packages/core/src/app-commerce/allowance-snapshot.test.ts",
+        "apps/api/src/app-commerce-routes.ts",
+        "tests/integration/customer-commerce-allowance-snapshot-postgres.integration.ts"
+      ],
+      "permalink": "/changes#2026-12-12-unused-customer-receipt"
+    },
+    {
       "id": "2026-12-12-customer-subscription-exit",
       "publishedAt": "2026-12-12",
       "title": {

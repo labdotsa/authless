@@ -95,6 +95,24 @@ export type CustomerAllowanceSnapshot = {
 };
 export type CustomerAllowanceSnapshotEnvelope = {
     data: CustomerAllowanceSnapshot;
+    closureRevision?: string;
+    lifecycle?: {
+        subscriptionRef: string;
+        customerWorkspaceId: string;
+        cancelAtPeriodEnd: boolean;
+    };
+    refundCases?: {
+        items: Array<{
+            reference: string;
+            status: "pending" | "rejected" | "succeeded" | "failed";
+        }>;
+        truncated: boolean;
+    };
+    renewalFailure?: {
+        status: "past_due";
+        periodStart: string;
+        periodEnd: string;
+    };
 };
 export type WorkspaceAccessRequest = {
     actionKey: string;

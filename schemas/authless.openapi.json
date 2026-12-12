@@ -29677,6 +29677,42 @@
               "minLength": 3,
               "maxLength": 240
             }
+          },
+          {
+            "in": "query",
+            "name": "includeClosure",
+            "required": false,
+            "description": "Request a revision attesting to an unused commercial binding when available.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "includeRenewal",
+            "required": false,
+            "description": "Request evidence of a declined renewal in the current period when available.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "includeLifecycle",
+            "required": false,
+            "description": "Request the renewal setting of the verified personal subscription for this paid period.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "includeRefunds",
+            "required": false,
+            "description": "Request recent personal refund case references and their status for this exact customer.",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -31008,6 +31044,102 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/CustomerAllowanceSnapshot"
+          },
+          "closureRevision": {
+            "type": "string",
+            "description": "With includeClosure=true, attests to a uniquely bound, commercially unused customer at observedAt. Require no_current_subscription and an exact stableRevision match. Absence supplies no closure evidence. This grants no cancellation authority.",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "lifecycle": {
+            "type": "object",
+            "description": "With includeLifecycle=true, the current paid personal subscription at observedAt. If cancelAtPeriodEnd is true, cancellation is scheduled at data.period.end. Absence is inconclusive. Only the authenticated customer can request a change.",
+            "additionalProperties": false,
+            "required": [
+              "subscriptionRef",
+              "customerWorkspaceId",
+              "cancelAtPeriodEnd"
+            ],
+            "properties": {
+              "subscriptionRef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "customerWorkspaceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cancelAtPeriodEnd": {
+                "type": "boolean"
+              }
+            }
+          },
+          "refundCases": {
+            "type": "object",
+            "description": "With includeRefunds=true, up to 20 verified personal cases ordered by most recent update. Missing cases and omitted details are inconclusive. A pending case includes unresolved outcomes. This read cannot initiate payment, issue a refund or grant usage.",
+            "additionalProperties": false,
+            "required": [
+              "items",
+              "truncated"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "reference",
+                    "status"
+                  ],
+                  "properties": {
+                    "reference": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "rejected",
+                        "succeeded",
+                        "failed"
+                      ]
+                    }
+                  }
+                }
+              },
+              "truncated": {
+                "type": "boolean"
+              }
+            }
+          },
+          "renewalFailure": {
+            "type": "object",
+            "description": "With includeRenewal=true and unavailable data, a verified renewal decline for this customer at observedAt. The period is half-open. This supplies neither an allowance nor a grace policy. Absence is inconclusive. Require a fresh paid grant for recovery.",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "periodStart",
+              "periodEnd"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "past_due"
+                ]
+              },
+              "periodStart": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "periodEnd": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
           }
         }
       },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "authless-public-developer-repo-export",
-  "sourceRevision": "1d2767f9f297afa890306c6ba3e677483ec78399",
+  "sourceRevision": "eef0cff13d1aba1c5bfeb4d318a954b34de03722",
   "publicRepositoryUrl": "https://github.com/labdotsa/authless/tree/master",
   "licensePolicy": "MIT; Copyright (c) 2026 LabDotSA.",
   "excluded": [
@@ -73,7 +73,7 @@
     },
     {
       "path": "packages/server/dist/generated.d.ts",
-      "bytes": 184180
+      "bytes": 184645
     },
     {
       "path": "packages/server/dist/policies.d.ts",
@@ -333,7 +333,7 @@
     },
     {
       "path": "schemas/authless.openapi.json",
-      "bytes": 1340106
+      "bytes": 1345026
     },
     {
       "path": "docs/README.md",
@@ -357,7 +357,7 @@
     },
     {
       "path": "docs/machine-readable/rest-reference.json",
-      "bytes": 966225
+      "bytes": 967247
     },
     {
       "path": "docs/machine-readable/developer-documentation.json",
@@ -369,7 +369,7 @@
     },
     {
       "path": "docs/machine-readable/llms-full.txt",
-      "bytes": 1452708
+      "bytes": 1463511
     },
     {
       "path": "docs/machine-readable/rest-management-guide.json",
@@ -381,7 +381,7 @@
     },
     {
       "path": "docs/machine-readable/llms-full.ar.txt",
-      "bytes": 1462760
+      "bytes": 1473563
     },
     {
       "path": "docs/machine-readable/webhook-catalog.json",
@@ -389,7 +389,7 @@
     },
     {
       "path": "docs/machine-readable/openapi.json",
-      "bytes": 679865
+      "bytes": 682699
     },
     {
       "path": "docs/markdown/en/trust.md",
@@ -417,7 +417,7 @@
     },
     {
       "path": "docs/markdown/en/changes.md",
-      "bytes": 263340
+      "bytes": 273121
     },
     {
       "path": "docs/markdown/en/agents.md",
@@ -437,7 +437,7 @@
     },
     {
       "path": "docs/markdown/en/reference/rest.md",
-      "bytes": 968038
+      "bytes": 969060
     },
     {
       "path": "docs/markdown/ar/trust.md",
@@ -465,7 +465,7 @@
     },
     {
       "path": "docs/markdown/ar/changes.md",
-      "bytes": 263793
+      "bytes": 273574
     },
     {
       "path": "docs/markdown/ar/agents.md",
@@ -485,7 +485,7 @@
     },
     {
       "path": "docs/markdown/ar/reference/rest.md",
-      "bytes": 968699
+      "bytes": 969721
     },
     {
       "path": "sdk-source/browser/src/guest-continuity.ts",
@@ -537,7 +537,7 @@
     },
     {
       "path": "docs-mcp/corpus.generated.json",
-      "bytes": 4767608
+      "bytes": 4801075
     },
     {
       "path": "docs-mcp/docs-mcp.config.json",
@@ -549,7 +549,7 @@
     },
     {
       "path": "docs-mcp/stdio.js",
-      "bytes": 4472372
+      "bytes": 4504383
     },
     {
       "path": "docs-mcp/package.json",
