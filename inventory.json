@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "authless-public-developer-repo-export",
-  "sourceRevision": "22fc0cd70bda285abc07438629bbe4df0bdc64f2",
+  "sourceRevision": "1d2767f9f297afa890306c6ba3e677483ec78399",
   "publicRepositoryUrl": "https://github.com/labdotsa/authless/tree/master",
   "licensePolicy": "MIT; Copyright (c) 2026 LabDotSA.",
   "excluded": [
@@ -21,11 +21,11 @@
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 1079
+      "bytes": 1240
     },
     {
       "path": "bun.lock",
-      "bytes": 23414
+      "bytes": 22692
     },
     {
       "path": "README.md",
@@ -45,15 +45,15 @@
     },
     {
       "path": "packages/cli/package.json",
-      "bytes": 688
+      "bytes": 625
     },
     {
       "path": "packages/cli/dist/cli.js",
-      "bytes": 175829
+      "bytes": 722231
     },
     {
       "path": "packages/server/README.md",
-      "bytes": 3258
+      "bytes": 11279
     },
     {
       "path": "packages/server/package.json",
@@ -61,7 +61,7 @@
     },
     {
       "path": "packages/server/dist/custom-authentication.d.ts",
-      "bytes": 2379
+      "bytes": 2377
     },
     {
       "path": "packages/server/dist/guest-admission.d.ts",
@@ -69,87 +69,83 @@
     },
     {
       "path": "packages/server/dist/audit.d.ts",
-      "bytes": 640
+      "bytes": 646
     },
     {
       "path": "packages/server/dist/generated.d.ts",
-      "bytes": 99417
+      "bytes": 184180
     },
     {
       "path": "packages/server/dist/policies.d.ts",
-      "bytes": 1617
+      "bytes": 1615
+    },
+    {
+      "path": "packages/server/dist/app-customer-workspace-members.d.ts",
+      "bytes": 7817
     },
     {
       "path": "packages/server/dist/commerce.d.ts",
-      "bytes": 6680
+      "bytes": 15639
     },
     {
       "path": "packages/server/dist/bulk-access.d.ts",
-      "bytes": 2311
+      "bytes": 2317
     },
     {
       "path": "packages/server/dist/index.js",
-      "bytes": 101365
+      "bytes": 561059
     },
     {
       "path": "packages/server/dist/online-sessions.d.ts",
-      "bytes": 825
-    },
-    {
-      "path": "packages/server/dist/custom-authentication.test.d.ts",
-      "bytes": 11
+      "bytes": 828
     },
     {
       "path": "packages/server/dist/memberships.d.ts",
-      "bytes": 3328
+      "bytes": 3334
     },
     {
       "path": "packages/server/dist/workspaces.d.ts",
-      "bytes": 1575
+      "bytes": 1584
     },
     {
       "path": "packages/server/dist/workspace-credentials.d.ts",
-      "bytes": 3362
-    },
-    {
-      "path": "packages/server/dist/app-session.test.d.ts",
-      "bytes": 11
+      "bytes": 3365
     },
     {
       "path": "packages/server/dist/guest-conversion.d.ts",
-      "bytes": 1308
+      "bytes": 1314
     },
     {
       "path": "packages/server/dist/guest-admission-client.d.ts",
-      "bytes": 850
+      "bytes": 856
+    },
+    {
+      "path": "packages/server/dist/contracts.d.ts",
+      "bytes": 15605
     },
     {
       "path": "packages/server/dist/transport.d.ts",
-      "bytes": 3031
+      "bytes": 3178
+    },
+    {
+      "path": "packages/server/dist/app-customer-workspaces.d.ts",
+      "bytes": 5282
     },
     {
       "path": "packages/server/dist/app-profiles.d.ts",
-      "bytes": 2819
-    },
-    {
-      "path": "packages/server/dist/guest-conversion.test.d.ts",
-      "bytes": 11
+      "bytes": 2825
     },
     {
       "path": "packages/server/dist/billing.d.ts",
-      "bytes": 2520
-    },
-    {
-      "path": "packages/server/dist/guest-admission.test.d.ts",
-      "bytes": 11
+      "bytes": 2526
     },
     {
       "path": "packages/server/dist/index.d.ts",
-      "bytes": 8791
+      "bytes": 11816
     },
     {
       "path": "packages/server/dist/apps.d.ts",
-      "bytes": 3195
+      "bytes": 3201
     },
     {
       "path": "packages/server/dist/browser.js",
@@ -252,16 +248,12 @@
       "bytes": 7033
     },
     {
-      "path": "examples/sveltekit-hosted-sign-in/svelte.config.js",
-      "bytes": 94
-    },
-    {
       "path": "examples/sveltekit-hosted-sign-in/verify.ts",
-      "bytes": 3469
+      "bytes": 9269
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/bun.lock",
-      "bytes": 20318
+      "bytes": 20559
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/README.md",
@@ -269,15 +261,15 @@
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/package.json",
-      "bytes": 624
+      "bytes": 767
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/tsconfig.json",
-      "bytes": 162
+      "bytes": 220
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/vite.config.ts",
-      "bytes": 142
+      "bytes": 214
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/src/app.d.ts",
@@ -285,15 +277,19 @@
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/src/app.html",
-      "bytes": 211
+      "bytes": 2007
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/src/hooks.server.ts",
-      "bytes": 816
+      "bytes": 822
+    },
+    {
+      "path": "examples/sveltekit-hosted-sign-in/src/env.ts",
+      "bytes": 96
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/src/routes/+page.svelte",
-      "bytes": 203
+      "bytes": 1026
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/src/routes/account/+page.server.ts",
@@ -301,11 +297,11 @@
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/src/routes/account/+page.svelte",
-      "bytes": 278
+      "bytes": 644
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/src/routes/sign-in/+server.ts",
-      "bytes": 741
+      "bytes": 783
     },
     {
       "path": "examples/sveltekit-hosted-sign-in/src/routes/logout/+server.ts",
@@ -337,7 +333,7 @@
     },
     {
       "path": "schemas/authless.openapi.json",
-      "bytes": 687261
+      "bytes": 1340106
     },
     {
       "path": "docs/README.md",
@@ -361,7 +357,7 @@
     },
     {
       "path": "docs/machine-readable/rest-reference.json",
-      "bytes": 517122
+      "bytes": 966225
     },
     {
       "path": "docs/machine-readable/developer-documentation.json",
@@ -373,7 +369,7 @@
     },
     {
       "path": "docs/machine-readable/llms-full.txt",
-      "bytes": 955888
+      "bytes": 1452708
     },
     {
       "path": "docs/machine-readable/rest-management-guide.json",
@@ -385,7 +381,7 @@
     },
     {
       "path": "docs/machine-readable/llms-full.ar.txt",
-      "bytes": 965940
+      "bytes": 1462760
     },
     {
       "path": "docs/machine-readable/webhook-catalog.json",
@@ -393,7 +389,7 @@
     },
     {
       "path": "docs/machine-readable/openapi.json",
-      "bytes": 354113
+      "bytes": 679865
     },
     {
       "path": "docs/markdown/en/trust.md",
@@ -421,7 +417,7 @@
     },
     {
       "path": "docs/markdown/en/changes.md",
-      "bytes": 215667
+      "bytes": 263340
     },
     {
       "path": "docs/markdown/en/agents.md",
@@ -441,7 +437,7 @@
     },
     {
       "path": "docs/markdown/en/reference/rest.md",
-      "bytes": 518935
+      "bytes": 968038
     },
     {
       "path": "docs/markdown/ar/trust.md",
@@ -469,7 +465,7 @@
     },
     {
       "path": "docs/markdown/ar/changes.md",
-      "bytes": 216120
+      "bytes": 263793
     },
     {
       "path": "docs/markdown/ar/agents.md",
@@ -489,7 +485,7 @@
     },
     {
       "path": "docs/markdown/ar/reference/rest.md",
-      "bytes": 519596
+      "bytes": 968699
     },
     {
       "path": "sdk-source/browser/src/guest-continuity.ts",
@@ -501,7 +497,7 @@
     },
     {
       "path": "sdk-source/browser/src/failures.ts",
-      "bytes": 2942
+      "bytes": 2968
     },
     {
       "path": "sdk-source/browser/src/authorization.ts",
@@ -541,7 +537,7 @@
     },
     {
       "path": "docs-mcp/corpus.generated.json",
-      "bytes": 2954564
+      "bytes": 4767608
     },
     {
       "path": "docs-mcp/docs-mcp.config.json",
@@ -553,7 +549,7 @@
     },
     {
       "path": "docs-mcp/stdio.js",
-      "bytes": 2783412
+      "bytes": 4472372
     },
     {
       "path": "docs-mcp/package.json",

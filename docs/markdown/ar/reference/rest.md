@@ -59,14 +59,24 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "actor",
         "appId",
         "correlation",
+        "customerId",
+        "customerWorkspaceId",
         "environment",
+        "environmentId",
         "from",
+        "meterKey",
         "outcome",
+        "pageSize",
+        "payerCustomerId",
+        "payerKind",
+        "purpose",
         "query",
         "resource",
         "status",
+        "subscriptionId",
         "to",
-        "transaction"
+        "transaction",
+        "unit"
       ]
     },
     "sorting": {
@@ -910,6 +920,988 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "JSON request body (required): application/json, #/components/schemas/AppCustomerWorkspaceInvitationMutationRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/me/app-workspace-invitations/%7BinvitationId%7D/accept'",
+      "exampleParameters": {
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\""
+      },
+      "exampleRequestBody": {},
+      "method": "POST",
+      "operationId": "acceptAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/app-workspace-invitations/{invitationId}/accept",
+      "parameters": [
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "name": "token",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "name": "expectedInvitationVersion",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCustomerWorkspaceInvitationMutationRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Accept a customer workspace invitation"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "JSON request body (required): application/json, #/components/schemas/AppCustomerWorkspaceInvitationMutationRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/me/app-workspace-invitations/%7BinvitationId%7D/decline'",
+      "exampleParameters": {
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\""
+      },
+      "exampleRequestBody": {},
+      "method": "POST",
+      "operationId": "declineAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/app-workspace-invitations/{invitationId}/decline",
+      "parameters": [
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "name": "token",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "name": "expectedInvitationVersion",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCustomerWorkspaceInvitationMutationRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Decline a customer workspace invitation"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path invitationId (required): string",
+        "JSON request body (required): application/json, #/components/schemas/AppCustomerWorkspaceInvitationPreviewRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{\"token\":\"{token}xxxxxxxxx\"}' 'https://api.authle.ss/me/app-workspace-invitations/%7BinvitationId%7D/preview'",
+      "exampleParameters": {
+        "invitationId": "{invitationId}"
+      },
+      "exampleRequestBody": {
+        "token": "{token}xxxxxxxxx"
+      },
+      "method": "POST",
+      "operationId": "previewAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/app-workspace-invitations/{invitationId}/preview",
+      "parameters": [
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{token}xxxxxxxxx",
+          "name": "token",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 16"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCustomerWorkspaceInvitationPreviewRequest"
+      },
+      "retrySafety": "safe",
+      "summary": "Preview a customer workspace invitation"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "query appId (optional): string",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100",
+        "query environment (optional): string, minLength 3, maxLength 240",
+        "query customerWorkspaceId (optional): string, minLength 1, maxLength 256",
+        "query payerKind (optional): string, one of personal | workspace",
+        "query payerCustomerId (optional): string, minLength 1, maxLength 256",
+        "query purpose (optional): string, one of workspace | retained_billing"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/addon-orders'",
+      "exampleParameters": {},
+      "method": "GET",
+      "operationId": "listPersonalCommerceAddonOrders",
+      "outcomes": [
+        {
+          "description": "List purchased add-ons in an explicit workspace or retained payer context",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current scoped commerce authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency, source or allocation conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider or runtime temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/addon-orders",
+      "parameters": [
+        {
+          "location": "query",
+          "name": "appId",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "location": "query",
+          "name": "environment",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 3, maxLength 240"
+        },
+        {
+          "location": "query",
+          "name": "customerWorkspaceId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "payerKind",
+          "required": false,
+          "type": "string",
+          "validation": "one of personal | workspace"
+        },
+        {
+          "location": "query",
+          "name": "payerCustomerId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "purpose",
+          "required": false,
+          "type": "string",
+          "validation": "one of workspace | retained_billing"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List purchased add-ons in an explicit workspace or retained payer context"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/CreatePersonalCommerceAddonOrderRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"appId\":\"{appId}\",\"addonRevisionId\":\"{addonRevisionId}\",\"quantity\":1,\"commerceContext\":{\"target\":{\"scope\":{\"workspaceId\":\"{workspaceId}\",\"appId\":\"{appId}\",\"environmentId\":\"{environmentId}\"},\"customerWorkspaceId\":\"{customerWorkspaceId}\"},\"payer\":\"{payer}\"}}' 'https://api.authle.ss/me/commerce/addon-orders'",
+      "exampleParameters": {
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "appId": "{appId}",
+        "addonRevisionId": "{addonRevisionId}",
+        "quantity": 1,
+        "commerceContext": {
+          "target": {
+            "scope": {
+              "workspaceId": "{workspaceId}",
+              "appId": "{appId}",
+              "environmentId": "{environmentId}"
+            },
+            "customerWorkspaceId": "{customerWorkspaceId}"
+          },
+          "payer": "{payer}"
+        }
+      },
+      "method": "POST",
+      "operationId": "createPersonalCommerceAddonOrder",
+      "outcomes": [
+        {
+          "description": "Frozen add-on order result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Frozen add-on order result",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Personal session required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace purchasing authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Order unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency or provider-event conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider temporarily unavailable or production payment gate closed",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/addon-orders",
+      "parameters": [
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{appId}",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "name": "environment",
+          "required": false,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{addonRevisionId}",
+          "name": "addonRevisionId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": 1,
+          "name": "quantity",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "example": {
+            "target": {
+              "scope": {
+                "workspaceId": "{workspaceId}",
+                "appId": "{appId}",
+                "environmentId": "{environmentId}"
+              },
+              "customerWorkspaceId": "{customerWorkspaceId}"
+            },
+            "payer": "{payer}"
+          },
+          "name": "commerceContext",
+          "required": true,
+          "type": "object",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreatePersonalCommerceAddonOrderRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Freeze a workspace add-on purchase"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path orderId (required): string, minLength 1, maxLength 256",
+        "query appId (required): string, minLength 1, maxLength 256",
+        "query customerWorkspaceId (required): string, minLength 1, maxLength 256",
+        "query payerKind (required): string, one of personal | workspace",
+        "query payerCustomerId (optional): string, minLength 1, maxLength 256",
+        "query environment (optional): string, minLength 3, maxLength 240"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/addon-orders/%7BorderId%7D?appId=%7BappId%7D&customerWorkspaceId=%7BcustomerWorkspaceId%7D&payerKind=personal'",
+      "exampleParameters": {
+        "orderId": "{orderId}",
+        "appId": "{appId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "payerKind": "personal"
+      },
+      "method": "GET",
+      "operationId": "getPersonalCommerceAddonOrder",
+      "outcomes": [
+        {
+          "description": "Frozen add-on order result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Personal session required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace purchasing authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Order unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency or provider-event conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider temporarily unavailable or production payment gate closed",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/addon-orders/{orderId}",
+      "parameters": [
+        {
+          "example": "{orderId}",
+          "location": "path",
+          "name": "orderId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{appId}",
+          "location": "query",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "query",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "personal",
+          "location": "query",
+          "name": "payerKind",
+          "required": true,
+          "type": "string",
+          "validation": "one of personal | workspace"
+        },
+        {
+          "location": "query",
+          "name": "payerCustomerId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "environment",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 3, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read an add-on order in its current authorized workspace context"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path orderId (required): string, minLength 1, maxLength 256",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (optional): application/json, #/components/schemas/CancelPersonalCommerceAddonOrderRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/me/commerce/addon-orders/%7BorderId%7D/cancel'",
+      "exampleParameters": {
+        "orderId": "{orderId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {},
+      "method": "POST",
+      "operationId": "cancelPersonalCommerceAddonOrder",
+      "outcomes": [
+        {
+          "description": "Cancel renewal of an owned standalone add-on",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current scoped commerce authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency, source or allocation conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider or runtime temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/addon-orders/{orderId}/cancel",
+      "parameters": [
+        {
+          "example": "{orderId}",
+          "location": "path",
+          "name": "orderId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
+        },
+        {
+          "name": "atPeriodEnd",
+          "required": false,
+          "type": "boolean",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CancelPersonalCommerceAddonOrderRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Cancel renewal of an owned standalone add-on"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path orderId (required): string, minLength 1, maxLength 256",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/CreatePersonalCommerceAddonOrderCheckoutRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"acceptedTermsDigest\":\"{acceptedTermsDigest}\",\"returnUrl\":\"{returnUrl}\",\"commerceContext\":{\"target\":{\"scope\":{\"workspaceId\":\"{workspaceId}\",\"appId\":\"{appId}\",\"environmentId\":\"{environmentId}\"},\"customerWorkspaceId\":\"{customerWorkspaceId}\"},\"payer\":\"{payer}\"}}' 'https://api.authle.ss/me/commerce/addon-orders/%7BorderId%7D/checkout'",
+      "exampleParameters": {
+        "orderId": "{orderId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "acceptedTermsDigest": "{acceptedTermsDigest}",
+        "returnUrl": "{returnUrl}",
+        "commerceContext": {
+          "target": {
+            "scope": {
+              "workspaceId": "{workspaceId}",
+              "appId": "{appId}",
+              "environmentId": "{environmentId}"
+            },
+            "customerWorkspaceId": "{customerWorkspaceId}"
+          },
+          "payer": "{payer}"
+        }
+      },
+      "method": "POST",
+      "operationId": "createPersonalCommerceAddonOrderCheckout",
+      "outcomes": [
+        {
+          "description": "Frozen add-on order result",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Personal session required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace purchasing authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Order unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency or provider-event conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider temporarily unavailable or production payment gate closed",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/addon-orders/{orderId}/checkout",
+      "parameters": [
+        {
+          "example": "{orderId}",
+          "location": "path",
+          "name": "orderId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{acceptedTermsDigest}",
+          "name": "acceptedTermsDigest",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{returnUrl}",
+          "name": "returnUrl",
+          "required": true,
+          "type": "string",
+          "validation": "format uri"
+        },
+        {
+          "example": {
+            "target": {
+              "scope": {
+                "workspaceId": "{workspaceId}",
+                "appId": "{appId}",
+                "environmentId": "{environmentId}"
+              },
+              "customerWorkspaceId": "{customerWorkspaceId}"
+            },
+            "payer": "{payer}"
+          },
+          "name": "commerceContext",
+          "required": true,
+          "type": "object",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreatePersonalCommerceAddonOrderCheckoutRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Accept frozen add-on terms and open standalone checkout"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path orderId (required): string, minLength 1, maxLength 256",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/CompletePersonalCommerceAddonOrderCheckoutRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"checkoutRef\":\"{checkoutRef}\",\"commerceContext\":{\"target\":{\"scope\":{\"workspaceId\":\"{workspaceId}\",\"appId\":\"{appId}\",\"environmentId\":\"{environmentId}\"},\"customerWorkspaceId\":\"{customerWorkspaceId}\"},\"payer\":\"{payer}\"}}' 'https://api.authle.ss/me/commerce/addon-orders/%7BorderId%7D/complete'",
+      "exampleParameters": {
+        "orderId": "{orderId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "checkoutRef": "{checkoutRef}",
+        "commerceContext": {
+          "target": {
+            "scope": {
+              "workspaceId": "{workspaceId}",
+              "appId": "{appId}",
+              "environmentId": "{environmentId}"
+            },
+            "customerWorkspaceId": "{customerWorkspaceId}"
+          },
+          "payer": "{payer}"
+        }
+      },
+      "method": "POST",
+      "operationId": "completePersonalCommerceAddonOrderCheckout",
+      "outcomes": [
+        {
+          "description": "Frozen add-on order result",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Personal session required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace purchasing authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Order unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency or provider-event conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider temporarily unavailable or production payment gate closed",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/addon-orders/{orderId}/complete",
+      "parameters": [
+        {
+          "example": "{orderId}",
+          "location": "path",
+          "name": "orderId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{checkoutRef}",
+          "name": "checkoutRef",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": {
+            "target": {
+              "scope": {
+                "workspaceId": "{workspaceId}",
+                "appId": "{appId}",
+                "environmentId": "{environmentId}"
+              },
+              "customerWorkspaceId": "{customerWorkspaceId}"
+            },
+            "payer": "{payer}"
+          },
+          "name": "commerceContext",
+          "required": true,
+          "type": "object",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CompletePersonalCommerceAddonOrderCheckoutRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Complete a test add-on checkout through verified provider events"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
         "path appId (required): string",
         "query environment (optional): string, minLength 1, maxLength 240"
       ],
@@ -1057,6 +2049,12 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "required": false,
           "type": "array",
           "validation": "—"
+        },
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
         }
       ],
       "requestSchema": {
@@ -1130,9 +2128,728 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
+        "query appId (optional): string, minLength 1, maxLength 256",
+        "query environment (optional): string, minLength 1, maxLength 256",
+        "query cursor (optional): string, minLength 1, maxLength 256",
+        "query limit (optional): integer, min 1, max 100",
+        "query purpose (optional): string, one of purchase | billing"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/context'",
+      "exampleParameters": {},
+      "method": "GET",
+      "operationId": "listPersonalCommerceContextChoices",
+      "outcomes": [
+        {
+          "description": "Authorized bounded billing choices",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid context selection or cursor",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Personal session required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Context unavailable",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "App or environment unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Ambiguous retained context",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/context",
+      "parameters": [
+        {
+          "location": "query",
+          "name": "appId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "environment",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "location": "query",
+          "name": "purpose",
+          "required": false,
+          "type": "string",
+          "validation": "one of purchase | billing"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List authorized customer workspace and retained payer billing choices"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "query appId (required): string, minLength 1, maxLength 256",
+        "query customerWorkspaceId (required): string, minLength 1, maxLength 256",
+        "query payerKind (required): string, one of personal | workspace",
+        "query payerCustomerId (optional): string, minLength 1, maxLength 256",
+        "query environment (optional): string, minLength 3, maxLength 240",
+        "query pageSize (optional): integer, min 1, max 100",
+        "query cursor (optional): string, minLength 1, maxLength 4096"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/credit-pools?appId=%7BappId%7D&customerWorkspaceId=%7BcustomerWorkspaceId%7D&payerKind=personal'",
+      "exampleParameters": {
+        "appId": "{appId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "payerKind": "personal"
+      },
+      "method": "GET",
+      "operationId": "listPersonalCommerceCreditPools",
+      "outcomes": [
+        {
+          "description": "Current authorized workspace credit result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Current session proof required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace authority denied",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Selected workspace or customer unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Insufficient credits or conflicting command",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/credit-pools",
+      "parameters": [
+        {
+          "example": "{appId}",
+          "location": "query",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "query",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "personal",
+          "location": "query",
+          "name": "payerKind",
+          "required": true,
+          "type": "string",
+          "validation": "one of personal | workspace"
+        },
+        {
+          "location": "query",
+          "name": "payerCustomerId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "environment",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 3, maxLength 240"
+        },
+        {
+          "location": "query",
+          "name": "pageSize",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 4096"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List credit pools in the explicitly selected buyer workspace and payer context"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "query appId (required): string, minLength 1, maxLength 256",
+        "query customerWorkspaceId (required): string, minLength 1, maxLength 256",
+        "query payerKind (required): string, one of personal | workspace",
+        "query payerCustomerId (optional): string, minLength 1, maxLength 256",
+        "query environment (optional): string, minLength 3, maxLength 240",
+        "query meterKey (required): string, minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$",
+        "query unit (required): string, minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$",
+        "query pageSize (optional): integer, min 1, max 100",
+        "query cursor (optional): string, minLength 1, maxLength 4096"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/credits?appId=%7BappId%7D&customerWorkspaceId=%7BcustomerWorkspaceId%7D&payerKind=personal&meterKey=api.calls&unit=request'",
+      "exampleParameters": {
+        "appId": "{appId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "payerKind": "personal",
+        "meterKey": "api.calls",
+        "unit": "request"
+      },
+      "method": "GET",
+      "operationId": "getPersonalCommerceCredits",
+      "outcomes": [
+        {
+          "description": "Current authorized workspace credit result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Current session proof required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace authority denied",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Selected workspace or customer unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Insufficient credits or conflicting command",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/credits",
+      "parameters": [
+        {
+          "example": "{appId}",
+          "location": "query",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "query",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "personal",
+          "location": "query",
+          "name": "payerKind",
+          "required": true,
+          "type": "string",
+          "validation": "one of personal | workspace"
+        },
+        {
+          "location": "query",
+          "name": "payerCustomerId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "environment",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 3, maxLength 240"
+        },
+        {
+          "example": "api.calls",
+          "location": "query",
+          "name": "meterKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "example": "request",
+          "location": "query",
+          "name": "unit",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "location": "query",
+          "name": "pageSize",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 4096"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read credit source, remaining units and history in the selected buyer context"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path operationId (required): string, format uuid"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/customer-delegations/%7BworkspaceId%7D/%7BappId%7D/test/exits/%7BoperationId%7D'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "operationId": "{operationId}"
+      },
+      "method": "GET",
+      "operationId": "reviewCustomerCommerceExit",
+      "outcomes": [
+        {
+          "description": "Customer commerce exit review",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Missing or invalid authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Operation not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Expired operation",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/customer-delegations/{workspaceId}/{appId}/{environment}/exits/{operationId}",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{operationId}",
+          "location": "path",
+          "name": "operationId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Review a customer commerce exit"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path operationId (required): string, format uuid",
+        "JSON request body (required): application/json, #/components/schemas/CustomerCommerceExitConfirmationRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{\"confirmationDigest\":\"0000000000000000000000000000000000000000000000000000000000000000\"}' 'https://api.authle.ss/me/commerce/customer-delegations/%7BworkspaceId%7D/%7BappId%7D/test/exits/%7BoperationId%7D/confirm'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "operationId": "{operationId}"
+      },
+      "exampleRequestBody": {
+        "confirmationDigest": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "method": "POST",
+      "operationId": "confirmCustomerCommerceExit",
+      "outcomes": [
+        {
+          "description": "Confirmed customer commerce exit",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Operation not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflicting operation",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired operation",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/customer-delegations/{workspaceId}/{appId}/{environment}/exits/{operationId}/confirm",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{operationId}",
+          "location": "path",
+          "name": "operationId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "0000000000000000000000000000000000000000000000000000000000000000",
+          "name": "confirmationDigest",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^[a-f0-9]{64}$"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CustomerCommerceExitConfirmationRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Confirm a customer commerce exit"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path operationId (required): string, format uuid",
+        "JSON request body (required): application/json, #/components/schemas/EmptyObject"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/me/commerce/customer-delegations/%7BworkspaceId%7D/%7BappId%7D/test/exits/%7BoperationId%7D/renew'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "operationId": "{operationId}"
+      },
+      "exampleRequestBody": {},
+      "method": "POST",
+      "operationId": "renewCustomerCommerceExit",
+      "outcomes": [
+        {
+          "description": "Renewed customer commerce exit",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Operation not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflicting operation",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired operation",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/customer-delegations/{workspaceId}/{appId}/{environment}/exits/{operationId}/renew",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{operationId}",
+          "location": "path",
+          "name": "operationId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        }
+      ],
+      "requestBodyFields": [],
+      "requestSchema": {
+        "$ref": "#/components/schemas/EmptyObject"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Renew a customer commerce exit"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path requestId (required): string, format uuid"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/customer-delegations/handoffs/%7BrequestId%7D'",
+      "exampleParameters": {
+        "requestId": "{requestId}"
+      },
+      "method": "GET",
+      "operationId": "authorizeCustomerCommerceHandoff",
+      "outcomes": [
+        {
+          "description": "Redirect to the registered callback origin",
+          "status": 303,
+          "success": true
+        },
+        {
+          "description": "Invalid bounded request or return URL",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid customer/app session authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Invalid, mismatched, revoked or unpermitted delegation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Handoff request not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Replay, conflicting intent or ambiguous payer",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired request or handoff",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Required runtime or provider unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/customer-delegations/handoffs/{requestId}",
+      "parameters": [
+        {
+          "example": "{requestId}",
+          "location": "path",
+          "name": "requestId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Authorize a customer commerce handoff in Authless"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
         "query appId (optional): string",
         "query cursor (optional): string",
-        "query limit (optional): integer, min 1, max 100"
+        "query limit (optional): integer, min 1, max 100",
+        "query environment (optional): string, minLength 1, maxLength 256",
+        "query customerWorkspaceId (optional): string, minLength 1, maxLength 256",
+        "query payerKind (optional): string, one of personal | workspace",
+        "query payerCustomerId (optional): string, minLength 1, maxLength 256",
+        "query purpose (optional): string, one of workspace | retained_billing",
+        "query subscriptionId (optional): string, minLength 1, maxLength 256"
       ],
       "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/invoices'",
       "exampleParameters": {},
@@ -1177,11 +2894,135 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "required": false,
           "type": "integer",
           "validation": "min 1, max 100"
+        },
+        {
+          "location": "query",
+          "name": "environment",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "customerWorkspaceId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "payerKind",
+          "required": false,
+          "type": "string",
+          "validation": "one of personal | workspace"
+        },
+        {
+          "location": "query",
+          "name": "payerCustomerId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "purpose",
+          "required": false,
+          "type": "string",
+          "validation": "one of workspace | retained_billing"
+        },
+        {
+          "location": "query",
+          "name": "subscriptionId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
         }
       ],
       "requestBodyFields": [],
       "retrySafety": "safe",
       "summary": "List invoices linked to the personal profile"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path invoiceId (required): string, minLength 1, maxLength 256",
+        "JSON request body (required): application/json, #/components/schemas/RequestPersonalCommerceRefundRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{\"subscriptionId\":\"{subscriptionId}\",\"amountMinor\":1,\"currency\":\"{currency}\"}' 'https://api.authle.ss/me/commerce/invoices/%7BinvoiceId%7D/refund-requests'",
+      "exampleParameters": {
+        "invoiceId": "{invoiceId}"
+      },
+      "exampleRequestBody": {
+        "subscriptionId": "{subscriptionId}",
+        "amountMinor": 1,
+        "currency": "{currency}"
+      },
+      "method": "POST",
+      "operationId": "requestPersonalCommerceRefund",
+      "outcomes": [
+        {
+          "description": "Refund request recorded",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid refund request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Personal session required",
+          "status": 401,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/invoices/{invoiceId}/refund-requests",
+      "parameters": [
+        {
+          "example": "{invoiceId}",
+          "location": "path",
+          "name": "invoiceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{subscriptionId}",
+          "name": "subscriptionId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": 1,
+          "name": "amountMinor",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": "{currency}",
+          "name": "currency",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 3"
+        },
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/RequestPersonalCommerceRefundRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Request an app owner review of a personal invoice refund"
     },
     {
       "authority": [
@@ -1202,6 +3043,11 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         {
           "description": "Portal session created",
           "status": 201,
+          "success": true
+        },
+        {
+          "description": "Provider-created portal session accepted",
+          "status": 202,
           "success": true
         },
         {
@@ -1231,6 +3077,12 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "required": true,
           "type": "string",
           "validation": "format uri"
+        },
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
         }
       ],
       "requestSchema": {
@@ -1328,6 +3180,12 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "required": false,
           "type": "string",
           "validation": "—"
+        },
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
         }
       ],
       "requestSchema": {
@@ -1403,6 +3261,12 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "required": true,
           "type": "string",
           "validation": "minLength 1"
+        },
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
         }
       ],
       "requestSchema": {
@@ -1415,10 +3279,42 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       "authority": [
         "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
+      "constraints": [],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/refund-requests'",
+      "exampleParameters": {},
+      "method": "GET",
+      "operationId": "listPersonalCommerceRefundRequests",
+      "outcomes": [
+        {
+          "description": "Personal refund requests",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Personal session required",
+          "status": 401,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/refund-requests",
+      "parameters": [],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List personal refund requests"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
       "constraints": [
         "query appId (optional): string",
         "query cursor (optional): string",
-        "query limit (optional): integer, min 1, max 100"
+        "query limit (optional): integer, min 1, max 100",
+        "query environment (optional): string, minLength 1, maxLength 256",
+        "query customerWorkspaceId (optional): string, minLength 1, maxLength 256",
+        "query payerKind (optional): string, one of personal | workspace",
+        "query payerCustomerId (optional): string, minLength 1, maxLength 256",
+        "query purpose (optional): string, one of workspace | retained_billing"
       ],
       "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/subscriptions'",
       "exampleParameters": {},
@@ -1463,6 +3359,41 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "required": false,
           "type": "integer",
           "validation": "min 1, max 100"
+        },
+        {
+          "location": "query",
+          "name": "environment",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "customerWorkspaceId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "payerKind",
+          "required": false,
+          "type": "string",
+          "validation": "one of personal | workspace"
+        },
+        {
+          "location": "query",
+          "name": "payerCustomerId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "purpose",
+          "required": false,
+          "type": "string",
+          "validation": "one of workspace | retained_billing"
         }
       ],
       "requestBodyFields": [],
@@ -1475,13 +3406,15 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       ],
       "constraints": [
         "path subscriptionRef (required): string",
-        "header Idempotency-Key (required): string, minLength 1, maxLength 240"
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (optional): application/json, #/components/schemas/CancelPersonalCommerceSubscriptionRequest"
       ],
-      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/me/commerce/subscriptions/%7BsubscriptionRef%7D/cancel'",
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/me/commerce/subscriptions/%7BsubscriptionRef%7D/cancel'",
       "exampleParameters": {
         "subscriptionRef": "{subscriptionRef}",
         "Idempotency-Key": "{Idempotency-Key}"
       },
+      "exampleRequestBody": {},
       "method": "POST",
       "operationId": "cancelPersonalCommerceSubscription",
       "outcomes": [
@@ -1520,9 +3453,313 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "validation": "minLength 1, maxLength 240"
         }
       ],
-      "requestBodyFields": [],
+      "requestBodyFields": [
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
+        },
+        {
+          "name": "retainedCustomerId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CancelPersonalCommerceSubscriptionRequest"
+      },
       "retrySafety": "unsafe",
       "summary": "Cancel a personal app subscription"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path subscriptionRef (required): string",
+        "path operationRef (required): string"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/subscriptions/%7BsubscriptionRef%7D/change-operations/%7BoperationRef%7D'",
+      "exampleParameters": {
+        "subscriptionRef": "{subscriptionRef}",
+        "operationRef": "{operationRef}"
+      },
+      "method": "GET",
+      "operationId": "getPersonalCommerceSubscriptionChangeOperation",
+      "outcomes": [
+        {
+          "description": "Operation status",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Operation not found",
+          "status": 404,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/subscriptions/{subscriptionRef}/change-operations/{operationRef}",
+      "parameters": [
+        {
+          "example": "{subscriptionRef}",
+          "location": "path",
+          "name": "subscriptionRef",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{operationRef}",
+          "location": "path",
+          "name": "operationRef",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read personal subscription change operation status"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path subscriptionRef (required): string"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/commerce/subscriptions/%7BsubscriptionRef%7D/change-operations/latest'",
+      "exampleParameters": {
+        "subscriptionRef": "{subscriptionRef}"
+      },
+      "method": "GET",
+      "operationId": "getLatestPersonalCommerceSubscriptionChangeOperation",
+      "outcomes": [
+        {
+          "description": "Latest operation status",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Operation not found",
+          "status": 404,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/subscriptions/{subscriptionRef}/change-operations/latest",
+      "parameters": [
+        {
+          "example": "{subscriptionRef}",
+          "location": "path",
+          "name": "subscriptionRef",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Recover the latest personal subscription change operation"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path subscriptionRef (required): string",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/ChangePersonalCommerceSubscriptionRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"effectiveAt\":\"now\"}' 'https://api.authle.ss/me/commerce/subscriptions/%7BsubscriptionRef%7D/change-previews'",
+      "exampleParameters": {
+        "subscriptionRef": "{subscriptionRef}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "effectiveAt": "now"
+      },
+      "method": "POST",
+      "operationId": "createPersonalCommerceSubscriptionChangePreview",
+      "outcomes": [
+        {
+          "description": "Exact provider-backed preview",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid subscription change request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/subscriptions/{subscriptionRef}/change-previews",
+      "parameters": [
+        {
+          "example": "{subscriptionRef}",
+          "location": "path",
+          "name": "subscriptionRef",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "name": "planKey",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "name": "addOns",
+          "required": false,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "name": "quantity",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "example": "now",
+          "name": "effectiveAt",
+          "required": true,
+          "type": "string",
+          "validation": "one of now | renewal"
+        },
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/ChangePersonalCommerceSubscriptionRequest"
+      },
+      "retrySafety": "safe",
+      "summary": "Create an exact personal subscription change preview"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path subscriptionRef (required): string",
+        "path previewRef (required): string",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/PersonalSubscriptionChangeAuthorizationRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"termsDigest\":\"{termsDigest}\",\"expectedSubscriptionRevision\":1}' 'https://api.authle.ss/me/commerce/subscriptions/%7BsubscriptionRef%7D/change-previews/%7BpreviewRef%7D/authorize'",
+      "exampleParameters": {
+        "subscriptionRef": "{subscriptionRef}",
+        "previewRef": "{previewRef}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "termsDigest": "{termsDigest}",
+        "expectedSubscriptionRevision": 1
+      },
+      "method": "POST",
+      "operationId": "authorizePersonalCommerceSubscriptionChangePreview",
+      "outcomes": [
+        {
+          "description": "Authorization accepted",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid subscription change authorization",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        }
+      ],
+      "path": "/me/commerce/subscriptions/{subscriptionRef}/change-previews/{previewRef}/authorize",
+      "parameters": [
+        {
+          "example": "{subscriptionRef}",
+          "location": "path",
+          "name": "subscriptionRef",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{previewRef}",
+          "location": "path",
+          "name": "previewRef",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{termsDigest}",
+          "name": "termsDigest",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedSubscriptionRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/PersonalSubscriptionChangeAuthorizationRequest"
+      },
+      "retrySafety": "safe",
+      "summary": "Authorize an exact subscription change preview"
     },
     {
       "authority": [
@@ -1609,6 +3846,12 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "required": true,
           "type": "string",
           "validation": "one of now | renewal"
+        },
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
         }
       ],
       "requestSchema": {
@@ -1623,13 +3866,15 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       ],
       "constraints": [
         "path subscriptionRef (required): string",
-        "header Idempotency-Key (required): string, minLength 1, maxLength 240"
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (optional): application/json, #/components/schemas/ResumePersonalCommerceSubscriptionRequest"
       ],
-      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/me/commerce/subscriptions/%7BsubscriptionRef%7D/resume'",
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/me/commerce/subscriptions/%7BsubscriptionRef%7D/resume'",
       "exampleParameters": {
         "subscriptionRef": "{subscriptionRef}",
         "Idempotency-Key": "{Idempotency-Key}"
       },
+      "exampleRequestBody": {},
       "method": "POST",
       "operationId": "resumePersonalCommerceSubscription",
       "outcomes": [
@@ -1668,9 +3913,3521 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "validation": "minLength 1, maxLength 240"
         }
       ],
-      "requestBodyFields": [],
+      "requestBodyFields": [
+        {
+          "name": "commerceContext",
+          "required": false,
+          "type": "object",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/ResumePersonalCommerceSubscriptionRequest"
+      },
       "retrySafety": "unsafe",
       "summary": "Resume a personal app subscription"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string, pattern ^[A-Za-z0-9_-]{8,128}$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 128",
+        "header If-Match (optional): string",
+        "JSON request body (required): application/json, #/components/schemas/RevokePersonalConnectionRequest"
+      ],
+      "example": "curl --request DELETE -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"confirmed\":true}' 'https://api.authle.ss/me/connections/app-membership-1'",
+      "exampleParameters": {
+        "connectionId": "app-membership-1",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "confirmed": true
+      },
+      "method": "DELETE",
+      "operationId": "revokePersonalConnection",
+      "outcomes": [
+        {
+          "description": "The scoped disconnect was committed or replayed",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "The request or scope is invalid",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "A current platform session is required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "The connection is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The state or idempotency key conflicts",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "The selected connection version changed",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Explicit confirmation is required",
+          "status": 422,
+          "success": false
+        },
+        {
+          "description": "A version and idempotency key are required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}",
+      "parameters": [
+        {
+          "example": "app-membership-1",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^[A-Za-z0-9_-]{8,128}$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "location": "header",
+          "name": "If-Match",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": true,
+          "name": "confirmed",
+          "required": true,
+          "type": "boolean",
+          "validation": "—"
+        },
+        {
+          "name": "expectedVersion",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "scope",
+          "required": false,
+          "type": "value",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/RevokePersonalConnectionRequest"
+      },
+      "retrySafety": "safe",
+      "summary": "Disconnect an app in one environment or everywhere"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string, pattern ^[A-Za-z0-9_-]{8,128}$",
+        "query environment (optional): string, one of test | production"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/connections/app-membership-1'",
+      "exampleParameters": {
+        "connectionId": "app-membership-1"
+      },
+      "method": "GET",
+      "operationId": "getPersonalConnection",
+      "outcomes": [
+        {
+          "description": "Connection and access in the selected environment",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid environment selection",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "A current platform session is required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "The connection is unavailable in the selected environment",
+          "status": 404,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}",
+      "parameters": [
+        {
+          "example": "app-membership-1",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^[A-Za-z0-9_-]{8,128}$"
+        },
+        {
+          "location": "query",
+          "name": "environment",
+          "required": false,
+          "type": "string",
+          "validation": "one of test | production"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Inspect an app connection in Test or Production"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100",
+        "query environmentId (optional): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' -H 'x-correlation-id: request_example_001' 'https://api.authle.ss/me/connections/app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV/app-workspaces'",
+      "exampleParameters": {
+        "connectionId": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001"
+      },
+      "method": "GET",
+      "operationId": "listAppCustomerWorkspaces",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces",
+      "parameters": [
+        {
+          "example": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "location": "query",
+          "name": "environmentId",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List customer workspaces and environment limits"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header idempotency-key (required): string, minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$",
+        "JSON request body (required): application/json, #/components/schemas/CreateAppCustomerWorkspaceRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'x-correlation-id: request_example_001' -H 'idempotency-key: request-example-001' -H 'content-type: application/json' --data '{\"environmentId\":\"app_environment_01ARZ3NDEKTSV4RRFFQ69G5FAV\",\"displayName\":\"{displayName}\"}' 'https://api.authle.ss/me/connections/app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV/app-workspaces'",
+      "exampleParameters": {
+        "connectionId": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001",
+        "idempotency-key": "request-example-001"
+      },
+      "exampleRequestBody": {
+        "environmentId": "app_environment_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "displayName": "{displayName}"
+      },
+      "method": "POST",
+      "operationId": "createAppCustomerWorkspace",
+      "outcomes": [
+        {
+          "description": "Existing command result replayed",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Workspace created",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The command or current policy conflicts",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "A version precondition no longer matches",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Request body exceeds the supported limit",
+          "status": 413,
+          "success": false
+        },
+        {
+          "description": "A required write precondition is missing",
+          "status": 428,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces",
+      "parameters": [
+        {
+          "example": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "request-example-001",
+          "location": "header",
+          "name": "idempotency-key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "app_environment_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "name": "environmentId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "{displayName}",
+          "name": "displayName",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "name": "expectedPolicyRevision",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreateAppCustomerWorkspaceRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Create an independently configured app workspace"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path customerWorkspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' -H 'x-correlation-id: request_example_001' 'https://api.authle.ss/me/connections/app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV/app-workspaces/app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV'",
+      "exampleParameters": {
+        "connectionId": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "customerWorkspaceId": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001"
+      },
+      "method": "GET",
+      "operationId": "getAppCustomerWorkspace",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}",
+      "parameters": [
+        {
+          "example": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Get one connected-app workspace"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path customerWorkspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header idempotency-key (required): string, minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$",
+        "header if-match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "JSON request body (required): application/json, #/components/schemas/RenameAppCustomerWorkspaceRequest"
+      ],
+      "example": "curl --request PATCH -H 'cookie: __Host-authless_session={platform_session}' -H 'x-correlation-id: request_example_001' -H 'idempotency-key: request-example-001' -H 'if-match: \"1\"' -H 'content-type: application/json' --data '{\"displayName\":\"{displayName}\",\"expectedVersion\":1}' 'https://api.authle.ss/me/connections/app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV/app-workspaces/app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV'",
+      "exampleParameters": {
+        "connectionId": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "customerWorkspaceId": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001",
+        "idempotency-key": "request-example-001",
+        "if-match": "\"1\""
+      },
+      "exampleRequestBody": {
+        "displayName": "{displayName}",
+        "expectedVersion": 1
+      },
+      "method": "PATCH",
+      "operationId": "renameAppCustomerWorkspace",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The idempotency key has a different request",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "The workspace version changed",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "The request body is too large",
+          "status": 413,
+          "success": false
+        },
+        {
+          "description": "Version or idempotency preconditions are missing",
+          "status": 428,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}",
+      "parameters": [
+        {
+          "example": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "request-example-001",
+          "location": "header",
+          "name": "idempotency-key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "if-match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{displayName}",
+          "name": "displayName",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/RenameAppCustomerWorkspaceRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Rename a connected-app workspace"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "JSON request body (required): application/json, #/components/schemas/WorkspaceAccessRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{\"actionKey\":\"reports.export\"}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/access-evaluation'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}"
+      },
+      "exampleRequestBody": {
+        "actionKey": "reports.export"
+      },
+      "method": "POST",
+      "operationId": "evaluateAppCustomerWorkspaceAccess",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/access-evaluation",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "reports.export",
+          "name": "actionKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 64, pattern ^[a-z][a-z0-9_.:-]{0,63}$"
+        },
+        {
+          "name": "featureKey",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "name": "meterKey",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "name": "requestedUnits",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        },
+        {
+          "name": "expectedRevision",
+          "required": false,
+          "type": "object",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/WorkspaceAccessRequest"
+      },
+      "retrySafety": "safe",
+      "summary": "Evaluate current workspace action and plan capability access"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path customerWorkspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' -H 'x-correlation-id: request_example_001' 'https://api.authle.ss/me/connections/app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV/app-workspaces/app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/configuration'",
+      "exampleParameters": {
+        "connectionId": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "customerWorkspaceId": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001"
+      },
+      "method": "GET",
+      "operationId": "getAppCustomerWorkspaceConfiguration",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/configuration",
+      "parameters": [
+        {
+          "example": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read effective workspace settings and their sources"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path customerWorkspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header idempotency-key (required): string, minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$",
+        "header if-match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "JSON request body (required): application/json, #/components/schemas/UpdateAppCustomerWorkspaceConfigurationRequest"
+      ],
+      "example": "curl --request PATCH -H 'cookie: __Host-authless_session={platform_session}' -H 'x-correlation-id: request_example_001' -H 'idempotency-key: request-example-001' -H 'if-match: \"1\"' -H 'content-type: application/json' --data '{\"overrides\":{},\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/me/connections/app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV/app-workspaces/app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/configuration'",
+      "exampleParameters": {
+        "connectionId": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "customerWorkspaceId": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001",
+        "idempotency-key": "request-example-001",
+        "if-match": "\"1\""
+      },
+      "exampleRequestBody": {
+        "overrides": {},
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "PATCH",
+      "operationId": "updateAppCustomerWorkspaceConfiguration",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The command or current policy conflicts",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "A version precondition no longer matches",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Request body exceeds the supported limit",
+          "status": 413,
+          "success": false
+        },
+        {
+          "description": "A required write precondition is missing",
+          "status": 428,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/configuration",
+      "parameters": [
+        {
+          "example": "app_membership_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "request-example-001",
+          "location": "header",
+          "name": "idempotency-key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "if-match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": {},
+          "name": "overrides",
+          "required": true,
+          "type": "object",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/UpdateAppCustomerWorkspaceConfigurationRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Save permitted workspace setting overrides"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}"
+      },
+      "method": "GET",
+      "operationId": "listAppCustomerWorkspaceInvitations",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/invitations",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List customer workspace invitations"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/CreateAppCustomerWorkspaceInvitationRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"recipientEmail\":\"person@example.test\",\"requestedRoles\":[],\"expiresAt\":\"2030-01-01T00:00:00Z\",\"expectedPolicyRevision\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "recipientEmail": "person@example.test",
+        "requestedRoles": [],
+        "expiresAt": "2030-01-01T00:00:00Z",
+        "expectedPolicyRevision": 1
+      },
+      "method": "POST",
+      "operationId": "createAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/invitations",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "person@example.test",
+          "name": "recipientEmail",
+          "required": true,
+          "type": "string",
+          "validation": "format email"
+        },
+        {
+          "example": [],
+          "name": "requestedRoles",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": "2030-01-01T00:00:00Z",
+          "name": "expiresAt",
+          "required": true,
+          "type": "string",
+          "validation": "format date-time"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string",
+          "validation": "one of en | ar"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreateAppCustomerWorkspaceInvitationRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Invite a person to a customer workspace"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/VersionedInvitationCommand"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations/%7BinvitationId%7D/resend'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "resendAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/invitations/{invitationId}/resend",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedInvitationCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Resend a customer workspace invitation"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/VersionedInvitationDeliveryCommand"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedVersion\":1,\"deliveryAttempt\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations/%7BinvitationId%7D/retry-delivery'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1,
+        "deliveryAttempt": 1
+      },
+      "method": "POST",
+      "operationId": "retryAppCustomerWorkspaceInvitationDelivery",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/invitations/{invitationId}/retry-delivery",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "deliveryAttempt",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedInvitationDeliveryCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Retry customer workspace invitation delivery"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/VersionedInvitationCommand"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations/%7BinvitationId%7D/revoke'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "revokeAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/invitations/{invitationId}/revoke",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedInvitationCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Revoke a customer workspace invitation"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/VersionedMemberCommand"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/leave'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "leaveAppCustomerWorkspace",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/leave",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "expectedPolicyRevision",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedMemberCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Leave a customer workspace"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}"
+      },
+      "method": "GET",
+      "operationId": "listAppCustomerWorkspaceMembers",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/members",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List customer workspace members"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/VersionedMemberCommand"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/remove'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "removeAppCustomerWorkspaceMember",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/remove",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "expectedPolicyRevision",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedMemberCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Remove a customer workspace member"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/ResumeCustomerWorkspaceMemberRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/resume'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "POST",
+      "operationId": "resumeAppCustomerWorkspaceMember",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/resume",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/ResumeCustomerWorkspaceMemberRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Resume a customer workspace member"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/RemoveMemberRolesRequest"
+      ],
+      "example": "curl --request DELETE -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"roles\":[],\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/roles'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "roles": [],
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "DELETE",
+      "operationId": "removeAppCustomerWorkspaceMemberRoles",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/roles",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": [],
+          "name": "roles",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/RemoveMemberRolesRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Remove roles from a customer workspace member"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/ReplaceMemberRolesRequest"
+      ],
+      "example": "curl --request PUT -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"roles\":[],\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/roles'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "roles": [],
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "PUT",
+      "operationId": "replaceAppCustomerWorkspaceMemberRoles",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/roles",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": [],
+          "name": "roles",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/ReplaceMemberRolesRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Replace a member's customer workspace roles"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/VersionedMemberCommand"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/suspend'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "suspendAppCustomerWorkspaceMember",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/suspend",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "expectedPolicyRevision",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedMemberCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Suspend a customer workspace member"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/OwnershipTransferRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"targetMembershipId\":\"{targetMembershipId}\",\"expectedVersion\":1,\"expectedTargetMembershipVersion\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/ownership-transfer'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "targetMembershipId": "{targetMembershipId}",
+        "expectedVersion": 1,
+        "expectedTargetMembershipVersion": 1
+      },
+      "method": "POST",
+      "operationId": "transferAppCustomerWorkspaceOwnership",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/ownership-transfer",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{targetMembershipId}",
+          "name": "targetMembershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedTargetMembershipVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/OwnershipTransferRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Transfer customer workspace ownership"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/RolePermissionRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"actionKey\":\"workspace.members.read\"}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/role-permission-evaluation'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "actionKey": "workspace.members.read"
+      },
+      "method": "POST",
+      "operationId": "evaluateAppCustomerWorkspaceRolePermission",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/role-permission-evaluation",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "workspace.members.read",
+          "name": "actionKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 64, pattern ^[a-z][a-z0-9_.:-]{0,63}$"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/RolePermissionRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Evaluate a customer workspace role permission"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/roles'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}"
+      },
+      "method": "GET",
+      "operationId": "listAppCustomerWorkspaceRoles",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/roles",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List customer workspace roles and permissions"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/CreateRoleDefinitionRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"key\":\"support.viewer\",\"label\":\"{label}\",\"actionKeys\":[],\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/roles'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "key": "support.viewer",
+        "label": "{label}",
+        "actionKeys": [],
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "POST",
+      "operationId": "createAppCustomerWorkspaceRole",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/roles",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "support.viewer",
+          "name": "key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 64, pattern ^[a-z][a-z0-9_.:-]{0,63}$"
+        },
+        {
+          "example": "{label}",
+          "name": "label",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "example": [],
+          "name": "actionKeys",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreateRoleDefinitionRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Create a customer workspace role"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path roleKey (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/UpdateRoleDefinitionRequest"
+      ],
+      "example": "curl --request PATCH -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"label\":\"{label}\",\"actionKeys\":[],\"expectedVersion\":1,\"expectedWorkspaceVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/roles/%7BroleKey%7D'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "roleKey": "{roleKey}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "label": "{label}",
+        "actionKeys": [],
+        "expectedVersion": 1,
+        "expectedWorkspaceVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "PATCH",
+      "operationId": "updateAppCustomerWorkspaceRole",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/roles/{roleKey}",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{roleKey}",
+          "location": "path",
+          "name": "roleKey",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{label}",
+          "name": "label",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "example": [],
+          "name": "actionKeys",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedWorkspaceVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/UpdateRoleDefinitionRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Update a customer workspace role"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "path roleKey (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/UpdateRoleDefinitionRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"label\":\"{label}\",\"actionKeys\":[],\"expectedVersion\":1,\"expectedWorkspaceVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/roles/%7BroleKey%7D/deprecate'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "roleKey": "{roleKey}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "label": "{label}",
+        "actionKeys": [],
+        "expectedVersion": 1,
+        "expectedWorkspaceVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "POST",
+      "operationId": "deprecateAppCustomerWorkspaceRole",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/roles/{roleKey}/deprecate",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{roleKey}",
+          "location": "path",
+          "name": "roleKey",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{label}",
+          "name": "label",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "example": [],
+          "name": "actionKeys",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedWorkspaceVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/UpdateRoleDefinitionRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Deprecate a customer workspace role"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/seats'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}"
+      },
+      "method": "GET",
+      "operationId": "getAppCustomerWorkspaceSeats",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/seats",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read customer workspace seat capacity"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path connectionId (required): string",
+        "path customerWorkspaceId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "JSON request body (required): application/json, #/components/schemas/OperatingLimitRequest"
+      ],
+      "example": "curl --request PATCH -H 'cookie: __Host-authless_session={platform_session}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"limit\":\"{limit}\",\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/me/connections/%7BconnectionId%7D/app-workspaces/%7BcustomerWorkspaceId%7D/seats/operating-limit'",
+      "exampleParameters": {
+        "connectionId": "{connectionId}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "limit": "{limit}",
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "PATCH",
+      "operationId": "updateAppCustomerWorkspaceOperatingLimit",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/me/connections/{connectionId}/app-workspaces/{customerWorkspaceId}/seats/operating-limit",
+      "parameters": [
+        {
+          "example": "{connectionId}",
+          "location": "path",
+          "name": "connectionId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{limit}",
+          "name": "limit",
+          "required": true,
+          "type": "value",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/OperatingLimitRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Update a customer workspace operating limit"
     },
     {
       "authority": [
@@ -4610,6 +10367,4959 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
     },
     {
       "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/AppCustomerWorkspaceInvitationMutationRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspace-invitations/%7BinvitationId%7D/accept'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\"",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {},
+      "method": "POST",
+      "operationId": "acceptExternalAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspace-invitations/{invitationId}/accept",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "name": "token",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "name": "expectedInvitationVersion",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCustomerWorkspaceInvitationMutationRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Accept a customer workspace invitation through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/AppCustomerWorkspaceInvitationMutationRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspace-invitations/%7BinvitationId%7D/decline'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\"",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {},
+      "method": "POST",
+      "operationId": "declineExternalAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspace-invitations/{invitationId}/decline",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "name": "token",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "name": "expectedInvitationVersion",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCustomerWorkspaceInvitationMutationRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Decline a customer workspace invitation through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path invitationId (required): string",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/AppCustomerWorkspaceInvitationPreviewRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"token\":\"{token}xxxxxxxxx\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspace-invitations/%7BinvitationId%7D/preview'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "invitationId": "{invitationId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "token": "{token}xxxxxxxxx"
+      },
+      "method": "POST",
+      "operationId": "previewExternalAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspace-invitations/{invitationId}/preview",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{token}xxxxxxxxx",
+          "name": "token",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 16"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCustomerWorkspaceInvitationPreviewRequest"
+      },
+      "retrySafety": "safe",
+      "summary": "Preview a customer workspace invitation through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path appId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path environment (required): string, one of test | production",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header x-session-reference (required): string, minLength 1",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' -H 'x-correlation-id: request_example_001' -H 'x-session-reference: {x-session-reference}' 'https://api.authle.ss/workspaces/workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/apps/app_01ARZ3NDEKTSV4RRFFQ69G5FAV/test/app-workspaces'",
+      "exampleParameters": {
+        "workspaceId": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "appId": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "environment": "test",
+        "x-correlation-id": "request_example_001",
+        "x-session-reference": "{x-session-reference}"
+      },
+      "method": "GET",
+      "operationId": "listExternalAppCustomerWorkspaces",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces",
+      "parameters": [
+        {
+          "example": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "{x-session-reference}",
+          "location": "header",
+          "name": "x-session-reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List customer workspaces and environment limits"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path appId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path environment (required): string, one of test | production",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header x-session-reference (required): string, minLength 1",
+        "header idempotency-key (required): string, minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$",
+        "JSON request body (required): application/json, #/components/schemas/CreateExternalAppCustomerWorkspaceRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'x-correlation-id: request_example_001' -H 'x-session-reference: {x-session-reference}' -H 'idempotency-key: request-example-001' -H 'content-type: application/json' --data '{\"displayName\":\"{displayName}\"}' 'https://api.authle.ss/workspaces/workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/apps/app_01ARZ3NDEKTSV4RRFFQ69G5FAV/test/app-workspaces'",
+      "exampleParameters": {
+        "workspaceId": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "appId": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "environment": "test",
+        "x-correlation-id": "request_example_001",
+        "x-session-reference": "{x-session-reference}",
+        "idempotency-key": "request-example-001"
+      },
+      "exampleRequestBody": {
+        "displayName": "{displayName}"
+      },
+      "method": "POST",
+      "operationId": "createExternalAppCustomerWorkspace",
+      "outcomes": [
+        {
+          "description": "Existing command result replayed",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Workspace created",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The command or current policy conflicts",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "A version precondition no longer matches",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Request body exceeds the supported limit",
+          "status": 413,
+          "success": false
+        },
+        {
+          "description": "A required write precondition is missing",
+          "status": 428,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces",
+      "parameters": [
+        {
+          "example": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "{x-session-reference}",
+          "location": "header",
+          "name": "x-session-reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1"
+        },
+        {
+          "example": "request-example-001",
+          "location": "header",
+          "name": "idempotency-key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{displayName}",
+          "name": "displayName",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "name": "expectedPolicyRevision",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreateExternalAppCustomerWorkspaceRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Create an independently configured app workspace"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path appId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path environment (required): string, one of test | production",
+        "path customerWorkspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header x-session-reference (required): string, minLength 1"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' -H 'x-correlation-id: request_example_001' -H 'x-session-reference: {x-session-reference}' 'https://api.authle.ss/workspaces/workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/apps/app_01ARZ3NDEKTSV4RRFFQ69G5FAV/test/app-workspaces/app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV'",
+      "exampleParameters": {
+        "workspaceId": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "appId": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "environment": "test",
+        "customerWorkspaceId": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001",
+        "x-session-reference": "{x-session-reference}"
+      },
+      "method": "GET",
+      "operationId": "getExternalAppCustomerWorkspace",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}",
+      "parameters": [
+        {
+          "example": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "{x-session-reference}",
+          "location": "header",
+          "name": "x-session-reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read a customer workspace through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path appId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path environment (required): string, one of test | production",
+        "path customerWorkspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header x-session-reference (required): string, minLength 1",
+        "header idempotency-key (required): string, minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$",
+        "header if-match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "JSON request body (required): application/json, #/components/schemas/RenameAppCustomerWorkspaceRequest"
+      ],
+      "example": "curl --request PATCH -H 'authorization: Bearer {app_credential}' -H 'x-correlation-id: request_example_001' -H 'x-session-reference: {x-session-reference}' -H 'idempotency-key: request-example-001' -H 'if-match: \"1\"' -H 'content-type: application/json' --data '{\"displayName\":\"{displayName}\",\"expectedVersion\":1}' 'https://api.authle.ss/workspaces/workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/apps/app_01ARZ3NDEKTSV4RRFFQ69G5FAV/test/app-workspaces/app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV'",
+      "exampleParameters": {
+        "workspaceId": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "appId": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "environment": "test",
+        "customerWorkspaceId": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001",
+        "x-session-reference": "{x-session-reference}",
+        "idempotency-key": "request-example-001",
+        "if-match": "\"1\""
+      },
+      "exampleRequestBody": {
+        "displayName": "{displayName}",
+        "expectedVersion": 1
+      },
+      "method": "PATCH",
+      "operationId": "renameExternalAppCustomerWorkspace",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The command or current policy conflicts",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "A version precondition no longer matches",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Request body exceeds the supported limit",
+          "status": 413,
+          "success": false
+        },
+        {
+          "description": "A required write precondition is missing",
+          "status": 428,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}",
+      "parameters": [
+        {
+          "example": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "{x-session-reference}",
+          "location": "header",
+          "name": "x-session-reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1"
+        },
+        {
+          "example": "request-example-001",
+          "location": "header",
+          "name": "idempotency-key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "if-match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{displayName}",
+          "name": "displayName",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/RenameAppCustomerWorkspaceRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Rename a customer workspace through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/WorkspaceAccessRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"actionKey\":\"reports.export\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/access-evaluation'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "actionKey": "reports.export"
+      },
+      "method": "POST",
+      "operationId": "evaluateExternalAppCustomerWorkspaceAccess",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/access-evaluation",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "reports.export",
+          "name": "actionKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 64, pattern ^[a-z][a-z0-9_.:-]{0,63}$"
+        },
+        {
+          "name": "featureKey",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "name": "meterKey",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "name": "requestedUnits",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        },
+        {
+          "name": "expectedRevision",
+          "required": false,
+          "type": "object",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/WorkspaceAccessRequest"
+      },
+      "retrySafety": "safe",
+      "summary": "Evaluate current workspace action and plan capability access"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path appId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path environment (required): string, one of test | production",
+        "path customerWorkspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header x-session-reference (required): string, minLength 1"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' -H 'x-correlation-id: request_example_001' -H 'x-session-reference: {x-session-reference}' 'https://api.authle.ss/workspaces/workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/apps/app_01ARZ3NDEKTSV4RRFFQ69G5FAV/test/app-workspaces/app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/configuration'",
+      "exampleParameters": {
+        "workspaceId": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "appId": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "environment": "test",
+        "customerWorkspaceId": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001",
+        "x-session-reference": "{x-session-reference}"
+      },
+      "method": "GET",
+      "operationId": "getExternalAppCustomerWorkspaceConfiguration",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/configuration",
+      "parameters": [
+        {
+          "example": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "{x-session-reference}",
+          "location": "header",
+          "name": "x-session-reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read effective workspace settings and their sources"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path appId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path environment (required): string, one of test | production",
+        "path customerWorkspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header x-session-reference (required): string, minLength 1",
+        "header idempotency-key (required): string, minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$",
+        "header if-match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "JSON request body (required): application/json, #/components/schemas/UpdateAppCustomerWorkspaceConfigurationRequest"
+      ],
+      "example": "curl --request PATCH -H 'authorization: Bearer {app_credential}' -H 'x-correlation-id: request_example_001' -H 'x-session-reference: {x-session-reference}' -H 'idempotency-key: request-example-001' -H 'if-match: \"1\"' -H 'content-type: application/json' --data '{\"overrides\":{},\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/workspaces/workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/apps/app_01ARZ3NDEKTSV4RRFFQ69G5FAV/test/app-workspaces/app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/configuration'",
+      "exampleParameters": {
+        "workspaceId": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "appId": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "environment": "test",
+        "customerWorkspaceId": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "x-correlation-id": "request_example_001",
+        "x-session-reference": "{x-session-reference}",
+        "idempotency-key": "request-example-001",
+        "if-match": "\"1\""
+      },
+      "exampleRequestBody": {
+        "overrides": {},
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "PATCH",
+      "operationId": "updateExternalAppCustomerWorkspaceConfiguration",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The command or current policy conflicts",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "A version precondition no longer matches",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Request body exceeds the supported limit",
+          "status": 413,
+          "success": false
+        },
+        {
+          "description": "A required write precondition is missing",
+          "status": 428,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/configuration",
+      "parameters": [
+        {
+          "example": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "app_customer_workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "{x-session-reference}",
+          "location": "header",
+          "name": "x-session-reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1"
+        },
+        {
+          "example": "request-example-001",
+          "location": "header",
+          "name": "idempotency-key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "if-match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": {},
+          "name": "overrides",
+          "required": true,
+          "type": "object",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/UpdateAppCustomerWorkspaceConfigurationRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Save permitted workspace setting overrides"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header X-Session-Reference (required): string, minLength 8",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 256",
+        "JSON request body (required): application/json, #/components/schemas/WorkspaceCreditConsumptionRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"customerId\":\"{customerId}\",\"meterKey\":\"api.calls\",\"unit\":\"request\",\"actionKey\":\"credits.consume\",\"units\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/credit-consumptions'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "X-Session-Reference": "{X-Session-Reference}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "customerId": "{customerId}",
+        "meterKey": "api.calls",
+        "unit": "request",
+        "actionKey": "credits.consume",
+        "units": 1
+      },
+      "method": "POST",
+      "operationId": "consumeExternalAppCustomerWorkspaceCredits",
+      "outcomes": [
+        {
+          "description": "Current authorized workspace credit result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Current session proof required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace authority denied",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Selected workspace or customer unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Insufficient credits or conflicting command",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/credit-consumptions",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{customerId}",
+          "name": "customerId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "api.calls",
+          "name": "meterKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "example": "request",
+          "name": "unit",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "example": "credits.consume",
+          "name": "actionKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "example": 1,
+          "name": "units",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/WorkspaceCreditConsumptionRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Atomically consume workspace credits after current action and capability checks"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header X-Session-Reference (required): string, minLength 8",
+        "query customerId (required): string, minLength 1, maxLength 256",
+        "query pageSize (optional): integer, min 1, max 100",
+        "query cursor (optional): string, minLength 1, maxLength 4096"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/credit-pools?customerId=%7BcustomerId%7D'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "X-Session-Reference": "{X-Session-Reference}",
+        "customerId": "{customerId}"
+      },
+      "method": "GET",
+      "operationId": "listExternalAppCustomerWorkspaceCreditPools",
+      "outcomes": [
+        {
+          "description": "Current authorized workspace credit result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Current session proof required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace authority denied",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Selected workspace or customer unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Insufficient credits or conflicting command",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/credit-pools",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        },
+        {
+          "example": "{customerId}",
+          "location": "query",
+          "name": "customerId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "location": "query",
+          "name": "pageSize",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 4096"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List current and historical credit pools in the authorized workspace"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header X-Session-Reference (required): string, minLength 8",
+        "query customerId (required): string, minLength 1, maxLength 256",
+        "query meterKey (required): string, minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$",
+        "query unit (required): string, minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$",
+        "query pageSize (optional): integer, min 1, max 100",
+        "query cursor (optional): string, minLength 1, maxLength 4096"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/credits?customerId=%7BcustomerId%7D&meterKey=api.calls&unit=request'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "X-Session-Reference": "{X-Session-Reference}",
+        "customerId": "{customerId}",
+        "meterKey": "api.calls",
+        "unit": "request"
+      },
+      "method": "GET",
+      "operationId": "getExternalAppCustomerWorkspaceCredits",
+      "outcomes": [
+        {
+          "description": "Current authorized workspace credit result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Current session proof required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace authority denied",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Selected workspace or customer unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Insufficient credits or conflicting command",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/credits",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        },
+        {
+          "example": "{customerId}",
+          "location": "query",
+          "name": "customerId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "api.calls",
+          "location": "query",
+          "name": "meterKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "example": "request",
+          "location": "query",
+          "name": "unit",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "location": "query",
+          "name": "pageSize",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 1, maxLength 4096"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read workspace credit balance, source lots and bounded history"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100",
+        "header X-Session-Reference (required): string, minLength 8"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "method": "GET",
+      "operationId": "listExternalAppCustomerWorkspaceInvitations",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/invitations",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List customer workspace invitations through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/CreateAppCustomerWorkspaceInvitationRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"recipientEmail\":\"person@example.test\",\"requestedRoles\":[],\"expiresAt\":\"2030-01-01T00:00:00Z\",\"expectedPolicyRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "recipientEmail": "person@example.test",
+        "requestedRoles": [],
+        "expiresAt": "2030-01-01T00:00:00Z",
+        "expectedPolicyRevision": 1
+      },
+      "method": "POST",
+      "operationId": "createExternalAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/invitations",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "person@example.test",
+          "name": "recipientEmail",
+          "required": true,
+          "type": "string",
+          "validation": "format email"
+        },
+        {
+          "example": [],
+          "name": "requestedRoles",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": "2030-01-01T00:00:00Z",
+          "name": "expiresAt",
+          "required": true,
+          "type": "string",
+          "validation": "format date-time"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string",
+          "validation": "one of en | ar"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreateAppCustomerWorkspaceInvitationRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Invite a person to a customer workspace through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/VersionedInvitationCommand"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations/%7BinvitationId%7D/resend'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "resendExternalAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/invitations/{invitationId}/resend",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedInvitationCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Resend a customer workspace invitation through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/VersionedInvitationDeliveryCommand"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"expectedVersion\":1,\"deliveryAttempt\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations/%7BinvitationId%7D/retry-delivery'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1,
+        "deliveryAttempt": 1
+      },
+      "method": "POST",
+      "operationId": "retryExternalAppCustomerWorkspaceInvitationDelivery",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/invitations/{invitationId}/retry-delivery",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "deliveryAttempt",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedInvitationDeliveryCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Retry customer workspace invitation delivery through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path invitationId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/VersionedInvitationCommand"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/invitations/%7BinvitationId%7D/revoke'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "invitationId": "{invitationId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "revokeExternalAppCustomerWorkspaceInvitation",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/invitations/{invitationId}/revoke",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{invitationId}",
+          "location": "path",
+          "name": "invitationId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedInvitationCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Revoke a customer workspace invitation through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/VersionedMemberCommand"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/leave'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "leaveExternalAppCustomerWorkspace",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/leave",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "expectedPolicyRevision",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedMemberCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Leave a customer workspace through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100",
+        "header X-Session-Reference (required): string, minLength 8"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "method": "GET",
+      "operationId": "listExternalAppCustomerWorkspaceMembers",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/members",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List customer workspace members through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/VersionedMemberCommand"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/remove'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "removeExternalAppCustomerWorkspaceMember",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/remove",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "expectedPolicyRevision",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedMemberCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Remove a customer workspace member through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/ResumeCustomerWorkspaceMemberRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/resume'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "POST",
+      "operationId": "resumeExternalAppCustomerWorkspaceMember",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/resume",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/ResumeCustomerWorkspaceMemberRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Resume a customer workspace member through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/RemoveMemberRolesRequest"
+      ],
+      "example": "curl --request DELETE -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"roles\":[],\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/roles'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "roles": [],
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "DELETE",
+      "operationId": "removeExternalAppCustomerWorkspaceMemberRoles",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/roles",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": [],
+          "name": "roles",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/RemoveMemberRolesRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Remove member roles through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/ReplaceMemberRolesRequest"
+      ],
+      "example": "curl --request PUT -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"roles\":[],\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/roles'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "roles": [],
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "PUT",
+      "operationId": "replaceExternalAppCustomerWorkspaceMemberRoles",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/roles",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": [],
+          "name": "roles",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/ReplaceMemberRolesRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Replace a member's roles through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path membershipId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/VersionedMemberCommand"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/members/%7BmembershipId%7D/suspend'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "membershipId": "{membershipId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "suspendExternalAppCustomerWorkspaceMember",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/members/{membershipId}/suspend",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{membershipId}",
+          "location": "path",
+          "name": "membershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "name": "expectedPolicyRevision",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/VersionedMemberCommand"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Suspend a customer workspace member through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/OwnershipTransferRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"targetMembershipId\":\"{targetMembershipId}\",\"expectedVersion\":1,\"expectedTargetMembershipVersion\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/ownership-transfer'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "targetMembershipId": "{targetMembershipId}",
+        "expectedVersion": 1,
+        "expectedTargetMembershipVersion": 1
+      },
+      "method": "POST",
+      "operationId": "transferExternalAppCustomerWorkspaceOwnership",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/ownership-transfer",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{targetMembershipId}",
+          "name": "targetMembershipId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedTargetMembershipVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/OwnershipTransferRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Transfer customer workspace ownership through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/RolePermissionRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"actionKey\":\"workspace.members.read\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/role-permission-evaluation'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "actionKey": "workspace.members.read"
+      },
+      "method": "POST",
+      "operationId": "evaluateExternalAppCustomerWorkspaceRolePermission",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/role-permission-evaluation",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "workspace.members.read",
+          "name": "actionKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 64, pattern ^[a-z][a-z0-9_.:-]{0,63}$"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/RolePermissionRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Evaluate a role permission through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100",
+        "header X-Session-Reference (required): string, minLength 8"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/roles'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "method": "GET",
+      "operationId": "listExternalAppCustomerWorkspaceRoles",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/roles",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List customer workspace roles through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/CreateRoleDefinitionRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"key\":\"support.viewer\",\"label\":\"{label}\",\"actionKeys\":[],\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/roles'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "key": "support.viewer",
+        "label": "{label}",
+        "actionKeys": [],
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "POST",
+      "operationId": "createExternalAppCustomerWorkspaceRole",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/roles",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "support.viewer",
+          "name": "key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 64, pattern ^[a-z][a-z0-9_.:-]{0,63}$"
+        },
+        {
+          "example": "{label}",
+          "name": "label",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "example": [],
+          "name": "actionKeys",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreateRoleDefinitionRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Create a customer workspace role through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path roleKey (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/UpdateRoleDefinitionRequest"
+      ],
+      "example": "curl --request PATCH -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"label\":\"{label}\",\"actionKeys\":[],\"expectedVersion\":1,\"expectedWorkspaceVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/roles/%7BroleKey%7D'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "roleKey": "{roleKey}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "label": "{label}",
+        "actionKeys": [],
+        "expectedVersion": 1,
+        "expectedWorkspaceVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "PATCH",
+      "operationId": "updateExternalAppCustomerWorkspaceRole",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/roles/{roleKey}",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{roleKey}",
+          "location": "path",
+          "name": "roleKey",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{label}",
+          "name": "label",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "example": [],
+          "name": "actionKeys",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedWorkspaceVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/UpdateRoleDefinitionRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Update a customer workspace role through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "path roleKey (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/UpdateRoleDefinitionRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"label\":\"{label}\",\"actionKeys\":[],\"expectedVersion\":1,\"expectedWorkspaceVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/roles/%7BroleKey%7D/deprecate'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "roleKey": "{roleKey}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "label": "{label}",
+        "actionKeys": [],
+        "expectedVersion": 1,
+        "expectedWorkspaceVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "POST",
+      "operationId": "deprecateExternalAppCustomerWorkspaceRole",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/roles/{roleKey}/deprecate",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{roleKey}",
+          "location": "path",
+          "name": "roleKey",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{label}",
+          "name": "label",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 160"
+        },
+        {
+          "example": [],
+          "name": "actionKeys",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedWorkspaceVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/UpdateRoleDefinitionRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Deprecate a customer workspace role through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "query cursor (optional): string",
+        "query limit (optional): integer, min 1, max 100",
+        "header X-Session-Reference (required): string, minLength 8"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/seats'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "method": "GET",
+      "operationId": "getExternalAppCustomerWorkspaceSeats",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/seats",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "cursor",
+          "required": false,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "location": "query",
+          "name": "limit",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read customer workspace seat capacity through an app session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string",
+        "path customerWorkspaceId (required): string",
+        "header If-Match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "header Idempotency-Key (required): string, minLength 8, maxLength 100",
+        "header X-Session-Reference (required): string, minLength 8",
+        "JSON request body (required): application/json, #/components/schemas/OperatingLimitRequest"
+      ],
+      "example": "curl --request PATCH -H 'authorization: Bearer {app_credential}' -H 'If-Match: \"1\"' -H 'Idempotency-Key: {Idempotency-Key}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"limit\":\"{limit}\",\"expectedVersion\":1,\"expectedPolicyRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/%7Benvironment%7D/app-workspaces/%7BcustomerWorkspaceId%7D/seats/operating-limit'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "{environment}",
+        "customerWorkspaceId": "{customerWorkspaceId}",
+        "If-Match": "\"1\"",
+        "Idempotency-Key": "{Idempotency-Key}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "limit": "{limit}",
+        "expectedVersion": 1,
+        "expectedPolicyRevision": 1
+      },
+      "method": "PATCH",
+      "operationId": "updateExternalAppCustomerWorkspaceOperatingLimit",
+      "outcomes": [
+        {
+          "description": "Successful operation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Unauthorized",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Version conflict",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Precondition required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/app-workspaces/{customerWorkspaceId}/seats/operating-limit",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{environment}",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{customerWorkspaceId}",
+          "location": "path",
+          "name": "customerWorkspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "If-Match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{limit}",
+          "name": "limit",
+          "required": true,
+          "type": "value",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        },
+        {
+          "example": 1,
+          "name": "expectedPolicyRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/OperatingLimitRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Update a customer workspace operating limit through an app session"
+    },
+    {
+      "authority": [
         "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
@@ -5451,6 +16161,421 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       },
       "retrySafety": "unsafe",
       "summary": "Register or replace custom authentication configuration"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "A workspace service credential. Its scopes and app/environment restrictions are checked for every request."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path appId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path environment (required): string, one of test | production",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' -H 'x-correlation-id: request_example_001' 'https://api.authle.ss/workspaces/workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/apps/app_01ARZ3NDEKTSV4RRFFQ69G5FAV/test/customer-workspaces'",
+      "exampleParameters": {
+        "workspaceId": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "appId": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "environment": "test",
+        "x-correlation-id": "request_example_001"
+      },
+      "method": "GET",
+      "operationId": "getCustomerWorkspacePolicy",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/customer-workspaces",
+      "parameters": [
+        {
+          "example": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read the app environment workspace policy"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "A workspace service credential. Its scopes and app/environment restrictions are checked for every request."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path appId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path environment (required): string, one of test | production",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header idempotency-key (required): string, minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$",
+        "header if-match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "JSON request body (required): application/json, #/components/schemas/UpdateCustomerWorkspacePolicyDraftRequest"
+      ],
+      "example": "curl --request PATCH -H 'cookie: __Host-authless_session={platform_session}' -H 'x-correlation-id: request_example_001' -H 'idempotency-key: request-example-001' -H 'if-match: \"1\"' -H 'content-type: application/json' --data '{\"policy\":{\"workspaceCounts\":{\"totalPerProfile\":1,\"ownedPerProfile\":1},\"seats\":{\"defaultSeats\":1,\"hardCeiling\":1,\"invitationSeatPolicy\":\"reserve_on_pending\"},\"settingDefinitions\":[],\"settingDefaults\":{}},\"expectedVersion\":1}' 'https://api.authle.ss/workspaces/workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/apps/app_01ARZ3NDEKTSV4RRFFQ69G5FAV/test/customer-workspaces'",
+      "exampleParameters": {
+        "workspaceId": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "appId": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "environment": "test",
+        "x-correlation-id": "request_example_001",
+        "idempotency-key": "request-example-001",
+        "if-match": "\"1\""
+      },
+      "exampleRequestBody": {
+        "policy": {
+          "workspaceCounts": {
+            "totalPerProfile": 1,
+            "ownedPerProfile": 1
+          },
+          "seats": {
+            "defaultSeats": 1,
+            "hardCeiling": 1,
+            "invitationSeatPolicy": "reserve_on_pending"
+          },
+          "settingDefinitions": [],
+          "settingDefaults": {}
+        },
+        "expectedVersion": 1
+      },
+      "method": "PATCH",
+      "operationId": "updateCustomerWorkspacePolicyDraft",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The command or current policy conflicts",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "A version precondition no longer matches",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Request body exceeds the supported limit",
+          "status": 413,
+          "success": false
+        },
+        {
+          "description": "A required write precondition is missing",
+          "status": 428,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/customer-workspaces",
+      "parameters": [
+        {
+          "example": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "request-example-001",
+          "location": "header",
+          "name": "idempotency-key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "if-match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": {
+            "workspaceCounts": {
+              "totalPerProfile": 1,
+              "ownedPerProfile": 1
+            },
+            "seats": {
+              "defaultSeats": 1,
+              "hardCeiling": 1,
+              "invitationSeatPolicy": "reserve_on_pending"
+            },
+            "settingDefinitions": [],
+            "settingDefaults": {}
+          },
+          "name": "policy",
+          "required": true,
+          "type": "object",
+          "validation": "—"
+        },
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/UpdateCustomerWorkspacePolicyDraftRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Save an app owner workspace policy draft"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "A workspace service credential. Its scopes and app/environment restrictions are checked for every request."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path appId (required): string, minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$",
+        "path environment (required): string, one of test | production",
+        "header x-correlation-id (optional): string, minLength 8, maxLength 128",
+        "header idempotency-key (required): string, minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$",
+        "header if-match (required): string, pattern ^\"[1-9][0-9]*\"$",
+        "JSON request body (required): application/json, #/components/schemas/PublishCustomerWorkspacePolicyRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'x-correlation-id: request_example_001' -H 'idempotency-key: request-example-001' -H 'if-match: \"1\"' -H 'content-type: application/json' --data '{\"expectedVersion\":1}' 'https://api.authle.ss/workspaces/workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV/apps/app_01ARZ3NDEKTSV4RRFFQ69G5FAV/test/customer-workspaces/publish'",
+      "exampleParameters": {
+        "workspaceId": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "appId": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "environment": "test",
+        "x-correlation-id": "request_example_001",
+        "idempotency-key": "request-example-001",
+        "if-match": "\"1\""
+      },
+      "exampleRequestBody": {
+        "expectedVersion": 1
+      },
+      "method": "POST",
+      "operationId": "publishCustomerWorkspacePolicy",
+      "outcomes": [
+        {
+          "description": "Customer workspace result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The current platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current workspace ownership does not permit this operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "The connection or workspace is unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The command or current policy conflicts",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "A version precondition no longer matches",
+          "status": 412,
+          "success": false
+        },
+        {
+          "description": "Request body exceeds the supported limit",
+          "status": 413,
+          "success": false
+        },
+        {
+          "description": "A required write precondition is missing",
+          "status": 428,
+          "success": false
+        },
+        {
+          "description": "The service is temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/{environment}/customer-workspaces/publish",
+      "parameters": [
+        {
+          "example": "workspace_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "app_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128, pattern ^[A-Za-z0-9_-]+$"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "request_example_001",
+          "location": "header",
+          "name": "x-correlation-id",
+          "required": false,
+          "type": "string",
+          "validation": "minLength 8, maxLength 128"
+        },
+        {
+          "example": "request-example-001",
+          "location": "header",
+          "name": "idempotency-key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 8, maxLength 100, pattern ^[A-Za-z0-9._:-]+$"
+        },
+        {
+          "example": "\"1\"",
+          "location": "header",
+          "name": "if-match",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^\"[1-9][0-9]*\"$"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedVersion",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/PublishCustomerWorkspacePolicyRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Publish an immutable workspace policy revision"
     },
     {
       "authority": [
@@ -10861,6 +21986,134 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
     },
     {
       "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path orderId (required): string, minLength 1, maxLength 256",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/AppCommerceAddonRefundRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"amountMinor\":1,\"currency\":\"USD\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/addon-orders/%7BorderId%7D/refunds'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "orderId": "{orderId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "amountMinor": 1,
+        "currency": "USD"
+      },
+      "method": "POST",
+      "operationId": "requestAppCommerceAddonRefund",
+      "outcomes": [
+        {
+          "description": "Request a provider refund for a standalone add-on payment",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current scoped commerce authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency, source or allocation conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider or runtime temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/addon-orders/{orderId}/refunds",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{orderId}",
+          "location": "path",
+          "name": "orderId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "amountMinor",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        },
+        {
+          "example": "USD",
+          "name": "currency",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^[A-Z]{3}$"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCommerceAddonRefundRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Request a provider refund for a standalone add-on payment"
+    },
+    {
+      "authority": [
         "Server-side platform session. Never expose this value to browser bundles or logs.",
         "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
       ],
@@ -10871,20 +22124,14 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "header Idempotency-Key (required): string, minLength 1, maxLength 240",
         "JSON request body (required): application/json, #/components/schemas/CreateAppCommerceAddonRequest"
       ],
-      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"amountMicros\":0,\"currency\":\"{currency}\",\"interval\":\"month\",\"key\":\"{key}\",\"name\":\"Example\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/addons'",
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '\"{value}\"' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/addons'",
       "exampleParameters": {
         "workspaceId": "{workspaceId}",
         "appId": "{appId}",
         "environment": "test",
         "Idempotency-Key": "{Idempotency-Key}"
       },
-      "exampleRequestBody": {
-        "amountMicros": 0,
-        "currency": "{currency}",
-        "interval": "month",
-        "key": "{key}",
-        "name": "Example"
-      },
+      "exampleRequestBody": "{value}",
       "method": "POST",
       "operationId": "createAppCommerceAddon",
       "outcomes": [
@@ -10939,66 +22186,466 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "validation": "minLength 1, maxLength 240"
         }
       ],
-      "requestBodyFields": [
-        {
-          "example": "{key}",
-          "name": "key",
-          "required": true,
-          "type": "string",
-          "validation": "minLength 1, maxLength 240"
-        },
-        {
-          "example": "Example",
-          "name": "name",
-          "required": true,
-          "type": "string",
-          "validation": "minLength 1, maxLength 240"
-        },
-        {
-          "name": "description",
-          "required": false,
-          "type": "string",
-          "validation": "maxLength 2000"
-        },
-        {
-          "example": "{currency}",
-          "name": "currency",
-          "required": true,
-          "type": "string",
-          "validation": "—"
-        },
-        {
-          "example": 0,
-          "name": "amountMicros",
-          "required": true,
-          "type": "integer",
-          "validation": "min 0"
-        },
-        {
-          "example": "month",
-          "name": "interval",
-          "required": true,
-          "type": "string",
-          "validation": "one of month | year | one_time"
-        },
-        {
-          "name": "features",
-          "required": false,
-          "type": "object",
-          "validation": "—"
-        },
-        {
-          "name": "entitlementDuration",
-          "required": false,
-          "type": "string",
-          "validation": "one of period | indefinite"
-        }
-      ],
+      "requestBodyFields": [],
       "requestSchema": {
         "$ref": "#/components/schemas/CreateAppCommerceAddonRequest"
       },
       "retrySafety": "unsafe",
       "summary": "Create an app commerce add-on"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path addonId (required): string",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/UpdateAppCommerceAddonDraftRequest"
+      ],
+      "example": "curl --request PATCH -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '\"{value}\"' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/addons/%7BaddonId%7D/draft'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "addonId": "{addonId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": "{value}",
+      "method": "PATCH",
+      "operationId": "updateAppCommerceAddonDraft",
+      "outcomes": [
+        {
+          "description": "Update an unpublished app add-on revision",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid offering or meter",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Owner authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Revision or idempotency conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Idempotency key required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/addons/{addonId}/draft",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{addonId}",
+          "location": "path",
+          "name": "addonId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [],
+      "requestSchema": {
+        "$ref": "#/components/schemas/UpdateAppCommerceAddonDraftRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Update an unpublished app add-on revision"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path addonId (required): string",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/AppCommerceAddonRevisionCommandRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/addons/%7BaddonId%7D/publish'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "addonId": "{addonId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedRevision": 1
+      },
+      "method": "POST",
+      "operationId": "publishAppCommerceAddonRevision",
+      "outcomes": [
+        {
+          "description": "Publish immutable app add-on terms",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid offering or meter",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Owner authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Revision or idempotency conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Idempotency key required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/addons/{addonId}/publish",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{addonId}",
+          "location": "path",
+          "name": "addonId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCommerceAddonRevisionCommandRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Publish immutable app add-on terms"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path addonId (required): string",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/AppCommerceAddonRevisionCommandRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/addons/%7BaddonId%7D/retire'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "addonId": "{addonId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedRevision": 1
+      },
+      "method": "POST",
+      "operationId": "retireAppCommerceAddonRevision",
+      "outcomes": [
+        {
+          "description": "Retire current app add-on terms from sale",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid offering or meter",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Owner authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Revision or idempotency conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Idempotency key required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/addons/{addonId}/retire",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{addonId}",
+          "location": "path",
+          "name": "addonId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCommerceAddonRevisionCommandRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Retire current app add-on terms from sale"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/CreateAppCommerceAddonDraftRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '\"{value}\"' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/addons/drafts'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": "{value}",
+      "method": "POST",
+      "operationId": "createAppCommerceAddonDraft",
+      "outcomes": [
+        {
+          "description": "Create an unpublished app add-on offering",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid offering or meter",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Owner authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Revision or idempotency conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Idempotency key required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/addons/drafts",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreateAppCommerceAddonDraftRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Create an unpublished app add-on offering"
     },
     {
       "authority": [
@@ -11103,6 +22750,1078 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       },
       "retrySafety": "unsafe",
       "summary": "Create an app commerce catalog"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path operationId (required): string, format uuid",
+        "JSON request body (required): application/json, #/components/schemas/EmptyObject"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/customer-delegations/exits/%7BoperationId%7D/recover'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "operationId": "{operationId}"
+      },
+      "exampleRequestBody": {},
+      "method": "POST",
+      "operationId": "recoverCustomerCommerceExit",
+      "outcomes": [
+        {
+          "description": "Recovered customer commerce exit",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Operation not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflicting operation",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired operation",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/customer-delegations/exits/{operationId}/recover",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{operationId}",
+          "location": "path",
+          "name": "operationId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        }
+      ],
+      "requestBodyFields": [],
+      "requestSchema": {
+        "$ref": "#/components/schemas/EmptyObject"
+      },
+      "retrySafety": "safe",
+      "summary": "Recover a customer commerce exit"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "header X-Session-Reference (required): string, minLength 1, maxLength 8192",
+        "JSON request body (required): application/json, object"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"action\":\"view_subscription\",\"state\":\"{state}xxxxxxxxx\",\"returnUri\":\"{returnUri}\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/customer-delegations/handoffs'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "action": "view_subscription",
+        "state": "{state}xxxxxxxxx",
+        "returnUri": "{returnUri}"
+      },
+      "method": "POST",
+      "operationId": "initiateCustomerCommerceHandoff",
+      "outcomes": [
+        {
+          "description": "Scoped customer handoff result",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid bounded request or return URL",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid customer/app session authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Invalid, mismatched, revoked or unpermitted delegation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Handoff request not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Replay, conflicting intent or ambiguous payer",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired request or handoff",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Required runtime or provider unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/customer-delegations/handoffs",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 8192"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "view_subscription",
+          "name": "action",
+          "required": true,
+          "type": "string",
+          "validation": "one of view_subscription | manage_subscription"
+        },
+        {
+          "example": "{state}xxxxxxxxx",
+          "name": "state",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 16, maxLength 256"
+        },
+        {
+          "example": "{returnUri}",
+          "name": "returnUri",
+          "required": true,
+          "type": "string",
+          "validation": "maxLength 2048, format uri"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "state",
+          "returnUri"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "view_subscription",
+              "manage_subscription"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 256
+          },
+          "returnUri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048
+          }
+        }
+      },
+      "retrySafety": "safe",
+      "summary": "Create a short-lived customer commerce authorization request"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path requestId (required): string, format uuid",
+        "header X-Session-Reference (required): string, minLength 1, maxLength 8192",
+        "JSON request body (required): application/json, #/components/schemas/CustomerCommerceHandoffCodeRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"handoff\":\"{handoff}\",\"state\":\"{state}\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/customer-delegations/handoffs/%7BrequestId%7D/context'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "requestId": "{requestId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "handoff": "{handoff}",
+        "state": "{state}"
+      },
+      "method": "POST",
+      "operationId": "getCustomerCommerceDelegationContext",
+      "outcomes": [
+        {
+          "description": "Scoped customer handoff result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid bounded request or return URL",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid customer/app session authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Invalid, mismatched, revoked or unpermitted delegation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Handoff request not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Replay, conflicting intent or ambiguous payer",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired request or handoff",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Required runtime or provider unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/customer-delegations/handoffs/{requestId}/context",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{requestId}",
+          "location": "path",
+          "name": "requestId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 8192"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{handoff}",
+          "name": "handoff",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 4096"
+        },
+        {
+          "example": "{state}",
+          "name": "state",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CustomerCommerceHandoffCodeRequest"
+      },
+      "retrySafety": "safe",
+      "summary": "Read the delegated customer commerce context"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path requestId (required): string, format uuid",
+        "header X-Session-Reference (required): string, maxLength 8192",
+        "JSON request body (required): application/json, #/components/schemas/CustomerCommerceExitProposalRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"handoff\":\"{handoff}\",\"state\":\"{state}\",\"subscriptionRefs\":[\"{subscriptionRefs_1}\"]}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/customer-delegations/handoffs/%7BrequestId%7D/exit/propose'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "requestId": "{requestId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "handoff": "{handoff}",
+        "state": "{state}",
+        "subscriptionRefs": [
+          "{subscriptionRefs_1}"
+        ]
+      },
+      "method": "POST",
+      "operationId": "proposeCustomerCommerceExit",
+      "outcomes": [
+        {
+          "description": "Customer commerce exit proposal",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Forbidden operation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Operation not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Conflicting operation",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired operation",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/customer-delegations/handoffs/{requestId}/exit/propose",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{requestId}",
+          "location": "path",
+          "name": "requestId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "maxLength 8192"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{handoff}",
+          "name": "handoff",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 4096"
+        },
+        {
+          "example": "{state}",
+          "name": "state",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": [
+            "{subscriptionRefs_1}"
+          ],
+          "name": "subscriptionRefs",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CustomerCommerceExitProposalRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Propose a customer commerce exit"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path requestId (required): string, format uuid",
+        "header X-Session-Reference (required): string, minLength 1, maxLength 8192",
+        "JSON request body (required): application/json, object"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"handoff\":\"{handoff}\",\"state\":\"{state}\",\"returnUrl\":\"{returnUrl}\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/customer-delegations/handoffs/%7BrequestId%7D/portal-sessions'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "requestId": "{requestId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "handoff": "{handoff}",
+        "state": "{state}",
+        "returnUrl": "{returnUrl}"
+      },
+      "method": "POST",
+      "operationId": "createCustomerCommercePortalSession",
+      "outcomes": [
+        {
+          "description": "Accepted customer portal session",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid bounded request or return URL",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid customer/app session authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Invalid, mismatched, revoked or unpermitted delegation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Handoff request not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Replay, conflicting intent or ambiguous payer",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired request or handoff",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Required runtime or provider unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/customer-delegations/handoffs/{requestId}/portal-sessions",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{requestId}",
+          "location": "path",
+          "name": "requestId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 8192"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{handoff}",
+          "name": "handoff",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 4096"
+        },
+        {
+          "example": "{state}",
+          "name": "state",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{returnUrl}",
+          "name": "returnUrl",
+          "required": true,
+          "type": "string",
+          "validation": "maxLength 2048, format uri"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "handoff",
+          "state",
+          "returnUrl"
+        ],
+        "properties": {
+          "handoff": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "returnUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048
+          }
+        }
+      },
+      "retrySafety": "unsafe",
+      "summary": "Create a customer billing portal session"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path requestId (required): string, format uuid",
+        "header X-Session-Reference (required): string, minLength 1, maxLength 8192",
+        "JSON request body (required): application/json, object"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"handoff\":\"{handoff}\",\"state\":\"{state}\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/customer-delegations/handoffs/%7BrequestId%7D/redeem'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "requestId": "{requestId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "handoff": "{handoff}",
+        "state": "{state}"
+      },
+      "method": "POST",
+      "operationId": "redeemCustomerCommerceHandoff",
+      "outcomes": [
+        {
+          "description": "Scoped customer handoff result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid bounded request or return URL",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid customer/app session authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Invalid, mismatched, revoked or unpermitted delegation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Handoff request not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Replay, conflicting intent or ambiguous payer",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired request or handoff",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Required runtime or provider unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/customer-delegations/handoffs/{requestId}/redeem",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{requestId}",
+          "location": "path",
+          "name": "requestId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 8192"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{handoff}",
+          "name": "handoff",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 4096"
+        },
+        {
+          "example": "{state}",
+          "name": "state",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "handoff",
+          "state"
+        ],
+        "properties": {
+          "handoff": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        }
+      },
+      "retrySafety": "unsafe",
+      "summary": "Redeem a one-time customer commerce handoff"
+    },
+    {
+      "authority": [
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path requestId (required): string, format uuid",
+        "header X-Session-Reference (required): string, minLength 1, maxLength 8192",
+        "JSON request body (required): application/json, #/components/schemas/CustomerCommerceHandoffCodeRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'X-Session-Reference: {X-Session-Reference}' -H 'content-type: application/json' --data '{\"handoff\":\"{handoff}\",\"state\":\"{state}\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/customer-delegations/handoffs/%7BrequestId%7D/revoke'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "requestId": "{requestId}",
+        "X-Session-Reference": "{X-Session-Reference}"
+      },
+      "exampleRequestBody": {
+        "handoff": "{handoff}",
+        "state": "{state}"
+      },
+      "method": "POST",
+      "operationId": "revokeCustomerCommerceHandoff",
+      "outcomes": [
+        {
+          "description": "Scoped customer handoff result",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid bounded request or return URL",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Missing or invalid customer/app session authority",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Invalid, mismatched, revoked or unpermitted delegation",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Handoff request not found",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Replay, conflicting intent or ambiguous payer",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Expired request or handoff",
+          "status": 410,
+          "success": false
+        },
+        {
+          "description": "Required runtime or provider unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/customer-delegations/handoffs/{requestId}/revoke",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{requestId}",
+          "location": "path",
+          "name": "requestId",
+          "required": true,
+          "type": "string",
+          "validation": "format uuid"
+        },
+        {
+          "example": "{X-Session-Reference}",
+          "location": "header",
+          "name": "X-Session-Reference",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 8192"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "{handoff}",
+          "name": "handoff",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 4096"
+        },
+        {
+          "example": "{state}",
+          "name": "state",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CustomerCommerceHandoffCodeRequest"
+      },
+      "retrySafety": "safe",
+      "summary": "Revoke a customer commerce handoff"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path customerRef (required): string, minLength 3, maxLength 240"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/customers/%7BcustomerRef%7D/allowance-snapshot'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "customerRef": "{customerRef}"
+      },
+      "method": "GET",
+      "operationId": "getCustomerAllowanceSnapshot",
+      "outcomes": [
+        {
+          "description": "Verified periodic grant or an explicit unavailable decision",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "App customer-read authority rejected",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Customer not found in the authorized app environment",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Authoritative snapshot read temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/customers/{customerRef}/allowance-snapshot",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{customerRef}",
+          "location": "path",
+          "name": "customerRef",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 3, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read an attributable customer periodic allowance"
     },
     {
       "authority": [
@@ -11392,6 +24111,12 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "required": false,
           "type": "boolean",
           "validation": "—"
+        },
+        {
+          "name": "valueKind",
+          "required": false,
+          "type": "string",
+          "validation": "one of boolean | number | string"
         }
       ],
       "requestSchema": {
@@ -11524,6 +24249,267 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       "constraints": [
         "path workspaceId (required): string",
         "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/CreateAppCommerceMeterRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"key\":\"storage\",\"name\":\"Example\",\"unit\":\"credits\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/meters'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "key": "storage",
+        "name": "Example",
+        "unit": "credits"
+      },
+      "method": "POST",
+      "operationId": "createAppCommerceMeter",
+      "outcomes": [
+        {
+          "description": "Define an app commerce credit meter",
+          "status": 201,
+          "success": true
+        },
+        {
+          "description": "Invalid offering or meter",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Owner authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Revision or idempotency conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Idempotency key required",
+          "status": 428,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/meters",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "storage",
+          "name": "key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "example": "Example",
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        },
+        {
+          "example": "credits",
+          "name": "unit",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 128, pattern ^[a-z][a-z0-9_.:-]{0,127}$"
+        },
+        {
+          "name": "aggregation",
+          "required": false,
+          "type": "string",
+          "validation": "one of sum | count | last"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/CreateAppCommerceMeterRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Define an app commerce credit meter"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path purchaseId (required): string, minLength 1, maxLength 256",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/AppCommerceAddonRefundRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"amountMinor\":1,\"currency\":\"USD\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/plan-purchases/%7BpurchaseId%7D/refunds'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "purchaseId": "{purchaseId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "amountMinor": 1,
+        "currency": "USD"
+      },
+      "method": "POST",
+      "operationId": "requestAppCommercePlanPurchaseRefund",
+      "outcomes": [
+        {
+          "description": "Refund request accepted",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current scoped commerce authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Purchase unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Refund conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/plan-purchases/{purchaseId}/refunds",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{purchaseId}",
+          "location": "path",
+          "name": "purchaseId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "amountMinor",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        },
+        {
+          "example": "USD",
+          "name": "currency",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^[A-Z]{3}$"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/AppCommerceAddonRefundRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Request a provider refund for a one-time plan purchase"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
         "path environment (required): string, one of test | production"
       ],
       "example": "curl --request GET -H 'authorization: Bearer {app_credential}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/plans'",
@@ -11594,20 +24580,14 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "header Idempotency-Key (required): string, minLength 1, maxLength 240",
         "JSON request body (required): application/json, #/components/schemas/CreateAppCommercePlanRequest"
       ],
-      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"amountMicros\":0,\"currency\":\"{currency}\",\"interval\":\"month\",\"key\":\"{key}\",\"name\":\"Example\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/plans'",
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '\"{value}\"' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/plans'",
       "exampleParameters": {
         "workspaceId": "{workspaceId}",
         "appId": "{appId}",
         "environment": "test",
         "Idempotency-Key": "{Idempotency-Key}"
       },
-      "exampleRequestBody": {
-        "amountMicros": 0,
-        "currency": "{currency}",
-        "interval": "month",
-        "key": "{key}",
-        "name": "Example"
-      },
+      "exampleRequestBody": "{value}",
       "method": "POST",
       "operationId": "createAppCommercePlan",
       "outcomes": [
@@ -11672,73 +24652,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "validation": "minLength 1, maxLength 240"
         }
       ],
-      "requestBodyFields": [
-        {
-          "example": "{key}",
-          "name": "key",
-          "required": true,
-          "type": "string",
-          "validation": "minLength 3, maxLength 240"
-        },
-        {
-          "example": "Example",
-          "name": "name",
-          "required": true,
-          "type": "string",
-          "validation": "minLength 3, maxLength 240"
-        },
-        {
-          "name": "description",
-          "required": false,
-          "type": "string",
-          "validation": "maxLength 2000"
-        },
-        {
-          "example": "{currency}",
-          "name": "currency",
-          "required": true,
-          "type": "string",
-          "validation": "—"
-        },
-        {
-          "example": 0,
-          "name": "amountMicros",
-          "required": true,
-          "type": "integer",
-          "validation": "min 0"
-        },
-        {
-          "example": "month",
-          "name": "interval",
-          "required": true,
-          "type": "string",
-          "validation": "one of month | year"
-        },
-        {
-          "name": "features",
-          "required": false,
-          "type": "object",
-          "validation": "—"
-        },
-        {
-          "name": "addOns",
-          "required": false,
-          "type": "array",
-          "validation": "—"
-        },
-        {
-          "name": "includedMeters",
-          "required": false,
-          "type": "object",
-          "validation": "—"
-        },
-        {
-          "name": "trialDays",
-          "required": false,
-          "type": "integer",
-          "validation": "min 0, max 365"
-        }
-      ],
+      "requestBodyFields": [],
       "requestSchema": {
         "$ref": "#/components/schemas/CreateAppCommercePlanRequest"
       },
@@ -11755,9 +24669,10 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "path appId (required): string",
         "path environment (required): string, one of test | production",
         "path planId (required): string",
-        "header Idempotency-Key (required): string, minLength 1, maxLength 240"
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/UpdateAppCommercePlanRequest"
       ],
-      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/plans/%7BplanId%7D/publish'",
+      "example": "curl --request PATCH -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '\"{value}\"' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/plans/%7BplanId%7D'",
       "exampleParameters": {
         "workspaceId": "{workspaceId}",
         "appId": "{appId}",
@@ -11765,6 +24680,108 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "planId": "{planId}",
         "Idempotency-Key": "{Idempotency-Key}"
       },
+      "exampleRequestBody": "{value}",
+      "method": "PATCH",
+      "operationId": "updateAppCommercePlanDraft",
+      "outcomes": [
+        {
+          "description": "Immutable plan revision command accepted",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid plan",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Plan unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Revision or idempotency conflict",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/plans/{planId}",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{planId}",
+          "location": "path",
+          "name": "planId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [],
+      "requestSchema": {
+        "$ref": "#/components/schemas/UpdateAppCommercePlanRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Update an unpublished app commerce plan revision"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path planId (required): string",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (optional): application/json, object"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/plans/%7BplanId%7D/publish'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "planId": "{planId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {},
       "method": "POST",
       "operationId": "publishAppCommercePlan",
       "outcomes": [
@@ -11832,9 +24849,681 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "validation": "minLength 1, maxLength 240"
         }
       ],
-      "requestBodyFields": [],
+      "requestBodyFields": [
+        {
+          "name": "expectedRevision",
+          "required": false,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      },
       "retrySafety": "unsafe",
       "summary": "Publish an app commerce plan revision"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path planId (required): string",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/RetireAppCommercePlanRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"expectedRevision\":1}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/plans/%7BplanId%7D/retire'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "planId": "{planId}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "expectedRevision": 1
+      },
+      "method": "POST",
+      "operationId": "retireAppCommercePlan",
+      "outcomes": [
+        {
+          "description": "Immutable plan revision command accepted",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid plan",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Plan unavailable",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Revision or idempotency conflict",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/plans/{planId}/retire",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{planId}",
+          "location": "path",
+          "name": "planId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": 1,
+          "name": "expectedRevision",
+          "required": true,
+          "type": "integer",
+          "validation": "min 1, max 9007199254740991"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/RetireAppCommercePlanRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Retire the current app commerce plan revision"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/refund-requests'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test"
+      },
+      "method": "GET",
+      "operationId": "listAppPersonalCommerceRefundRequests",
+      "outcomes": [
+        {
+          "description": "Refund requests",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Owner authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "App owner access required",
+          "status": 403,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/refund-requests",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List personal refund requests for app-owner review"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path requestId (required): string"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/refund-requests/%7BrequestId%7D/reconcile'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "requestId": "{requestId}"
+      },
+      "method": "POST",
+      "operationId": "reconcileAppPersonalCommerceRefund",
+      "outcomes": [
+        {
+          "description": "Reconciliation recorded",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Owner authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "App owner access required",
+          "status": 403,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/refund-requests/{requestId}/reconcile",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{requestId}",
+          "location": "path",
+          "name": "requestId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "unsafe",
+      "summary": "Reconcile an uncertain personal refund request"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path requestId (required): string",
+        "JSON request body (required): application/json, #/components/schemas/ReviewPersonalCommerceRefundRequest"
+      ],
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{\"decision\":\"approve\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/refund-requests/%7BrequestId%7D/review'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "requestId": "{requestId}"
+      },
+      "exampleRequestBody": {
+        "decision": "approve"
+      },
+      "method": "POST",
+      "operationId": "reviewAppPersonalCommerceRefund",
+      "outcomes": [
+        {
+          "description": "Review recorded",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Owner authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "App owner access required",
+          "status": 403,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/refund-requests/{requestId}/review",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{requestId}",
+          "location": "path",
+          "name": "requestId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "approve",
+          "name": "decision",
+          "required": true,
+          "type": "string",
+          "validation": "one of approve | reject"
+        },
+        {
+          "name": "reason",
+          "required": false,
+          "type": "string",
+          "validation": "maxLength 512"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/ReviewPersonalCommerceRefundRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Approve or reject a personal refund request"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/reversal-reconciliations'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test"
+      },
+      "method": "GET",
+      "operationId": "listAppCommerceReversalReconciliations",
+      "outcomes": [
+        {
+          "description": "List confirmed reversals requiring explicit source allocation",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current scoped commerce authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency, source or allocation conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider or runtime temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/reversal-reconciliations",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "List confirmed reversals requiring explicit source allocation"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path decisionKey (required): string, minLength 1, maxLength 256"
+      ],
+      "example": "curl --request GET -H 'authorization: Bearer {app_credential}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/reversal-reconciliations/%7BdecisionKey%7D'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "decisionKey": "{decisionKey}"
+      },
+      "method": "GET",
+      "operationId": "getAppCommerceReversalCandidates",
+      "outcomes": [
+        {
+          "description": "Read exact credit and feature sources eligible for reversal",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current scoped commerce authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency, source or allocation conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider or runtime temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/reversal-reconciliations/{decisionKey}",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{decisionKey}",
+          "location": "path",
+          "name": "decisionKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read exact credit and feature sources eligible for reversal"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs.",
+        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
+        "path appId (required): string",
+        "path environment (required): string, one of test | production",
+        "path decisionKey (required): string, minLength 1, maxLength 256",
+        "header Idempotency-Key (required): string, minLength 1, maxLength 240",
+        "JSON request body (required): application/json, #/components/schemas/ResolveAppCommerceReversalRequest"
+      ],
+      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' -H 'content-type: application/json' --data '{\"allocations\":[\"{allocations_1}\"]}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/reversal-reconciliations/%7BdecisionKey%7D/resolve'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "appId": "{appId}",
+        "environment": "test",
+        "decisionKey": "{decisionKey}",
+        "Idempotency-Key": "{Idempotency-Key}"
+      },
+      "exampleRequestBody": {
+        "allocations": [
+          "{allocations_1}"
+        ]
+      },
+      "method": "POST",
+      "operationId": "resolveAppCommerceReversalReconciliation",
+      "outcomes": [
+        {
+          "description": "Apply explicit unspent-unit and feature reversal allocations",
+          "status": 202,
+          "success": true
+        },
+        {
+          "description": "Invalid request",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "Authentication required",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "Current scoped commerce authority required",
+          "status": 403,
+          "success": false
+        },
+        {
+          "description": "Resource unavailable in the selected context",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "Idempotency, source or allocation conflict",
+          "status": 409,
+          "success": false
+        },
+        {
+          "description": "Provider or runtime temporarily unavailable",
+          "status": 503,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/reversal-reconciliations/{decisionKey}/resolve",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "{appId}",
+          "location": "path",
+          "name": "appId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "test",
+          "location": "path",
+          "name": "environment",
+          "required": true,
+          "type": "string",
+          "validation": "one of test | production"
+        },
+        {
+          "example": "{decisionKey}",
+          "location": "path",
+          "name": "decisionKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 256"
+        },
+        {
+          "example": "{Idempotency-Key}",
+          "location": "header",
+          "name": "Idempotency-Key",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": [
+            "{allocations_1}"
+          ],
+          "name": "allocations",
+          "required": true,
+          "type": "array",
+          "validation": "—"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/ResolveAppCommerceReversalRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Apply explicit unspent-unit and feature reversal allocations"
     },
     {
       "authority": [
@@ -14274,6 +27963,11 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
           "description": "The confirmation does not match a current actor-bound cancellation review",
           "status": 409,
           "success": false
+        },
+        {
+          "description": "Provider preflight did not mutate the provider; the same idempotency key may be retried safely",
+          "status": 503,
+          "success": false
         }
       ],
       "path": "/workspaces/{workspaceId}/billing/cancellations",
@@ -14477,6 +28171,71 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       ],
       "constraints": [
         "path workspaceId (required): string",
+        "path kind (required): string, one of cancellation | refund",
+        "path idempotencyKey (required): string, minLength 1, maxLength 240"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/billing/operations/cancellation/%7BidempotencyKey%7D'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}",
+        "kind": "cancellation",
+        "idempotencyKey": "{idempotencyKey}"
+      },
+      "method": "GET",
+      "operationId": "inspectCommercialBillingOperation",
+      "outcomes": [
+        {
+          "description": "The durable operation status",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "The platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "The owner-scoped operation is unavailable",
+          "status": 404,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/billing/operations/{kind}/{idempotencyKey}",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "cancellation",
+          "location": "path",
+          "name": "kind",
+          "required": true,
+          "type": "string",
+          "validation": "one of cancellation | refund"
+        },
+        {
+          "example": "{idempotencyKey}",
+          "location": "path",
+          "name": "idempotencyKey",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 1, maxLength 240"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Inspect an owner-scoped billing operation outcome"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string",
         "JSON request body (required): application/json, #/components/schemas/CommercialBillingRefundRequest"
       ],
       "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{\"amountMicros\":1,\"category\":\"first_purchase_goodwill\",\"consumedOverageMicros\":0,\"idempotencyKey\":\"{idempotencyKey}\",\"invoiceRef\":\"{invoiceRef}\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/billing/refund-requests'",
@@ -14526,6 +28285,11 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         {
           "description": "The request would refund consumed overages or lacks verified correction authority",
           "status": 422,
+          "success": false
+        },
+        {
+          "description": "Provider preflight did not mutate the provider; the same idempotency key may be retried safely",
+          "status": 503,
           "success": false
         }
       ],

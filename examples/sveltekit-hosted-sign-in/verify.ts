@@ -1,6 +1,7 @@
+import { spawnSync } from "node:child_process";
 import {
-  createAuthorizationRequest,
   consumeAuthorizationResponse,
+  createAuthorizationRequest,
 } from "@authless/browser";
 import {
   createSessionHandle,
@@ -10,6 +11,149 @@ import {
 } from "@authless/sveltekit";
 
 const stored = new Map<string, string>();
+
+const builtRuntimeProbe = String.raw`
+import { Server } from "./.svelte-kit/output/server/index.js";
+import { manifest } from "./.svelte-kit/output/server/manifest.js";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+const serverDirectory = join(process.cwd(), ".svelte-kit/output/server");
+const server = new Server(manifest);
+await server.init({
+  env: {},
+  read: (file) => readFile(join(serverDirectory, file)),
+});
+
+const networkRequests = [];
+globalThis.fetch = async (...args) => {
+  networkRequests.push(String(args[0]));
+  throw new Error("unexpected network request: " + String(args[0]));
+};
+
+const respond = (request, options = {}) =>
+  server.respond(request, { getClientAddress: () => "127.0.0.1", ...options });
+const assert = (condition, message) => {
+  if (!condition) throw new Error(message);
+};
+const cookieValue = (setCookie, name) =>
+  setCookie?.match(new RegExp("(?:^|;\\s*)" + name + "=([^;]+)"))?.[1] ?? null;
+const cookieHeader = (setCookie, name) => name + "=" + cookieValue(setCookie, name);
+const result = { scenarios: [], networkRequests };
+
+const home = await respond(new Request("https://app.example.test/"));
+assert(home.status === 200, "anonymous home expected 200, got " + home.status);
+result.scenarios.push("anonymous_home_200");
+
+const account = await respond(new Request("https://app.example.test/account"));
+assert(account.status === 200, "anonymous account expected 200, got " + account.status);
+result.scenarios.push("anonymous_account_200");
+
+const signIn = await respond(
+  new Request("https://app.example.test/sign-in", {
+    method: "POST",
+    headers: { origin: "https://app.example.test" },
+  }),
+);
+assert(signIn.status === 303, "sign-in expected 303, got " + signIn.status);
+const location = signIn.headers.get("location");
+assert(location, "sign-in redirect missing location");
+const authorization = new URL(location);
+assert(
+  authorization.origin === "https://sign.authle.ss" &&
+    authorization.pathname === "/authorize",
+  "unexpected authorization redirect: " + location,
+);
+assert(authorization.searchParams.has("state"), "authorization state missing");
+assert(
+  authorization.searchParams.has("code_challenge"),
+  "authorization PKCE challenge missing",
+);
+const transactionCookie = signIn.headers.get("set-cookie");
+assert(transactionCookie, "transaction cookie missing");
+assert(
+  transactionCookie.includes("__Host-authless_transaction=") &&
+    transactionCookie.includes("HttpOnly") &&
+    transactionCookie.includes("Secure") &&
+    transactionCookie.includes("SameSite=Lax"),
+  "transaction cookie security attributes missing: " + transactionCookie,
+);
+const state = authorization.searchParams.get("state");
+assert(state && cookieValue(transactionCookie, "__Host-authless_transaction") === state, "transaction state mismatch");
+result.scenarios.push("sign_in_303_pkce_state_secure_cookie");
+
+const deniedUrl = new URL("https://app.example.test/auth/callback");
+deniedUrl.searchParams.set("state", state);
+deniedUrl.searchParams.set("error", "access_denied");
+deniedUrl.searchParams.set("error_description", "test denial");
+const denied = await respond(
+  new Request(deniedUrl, {
+    headers: { cookie: cookieHeader(transactionCookie, "__Host-authless_transaction") },
+  }),
+);
+assert(denied.status === 303, "denied callback expected 303, got " + denied.status);
+assert(
+  denied.headers.get("location") === "/?result=authorization_denied",
+  "denied callback recovery mismatch: " + denied.headers.get("location"),
+);
+result.scenarios.push("valid_state_denied_local_recovery");
+
+const replay = await respond(
+  new Request(deniedUrl, {
+    headers: { cookie: cookieHeader(transactionCookie, "__Host-authless_transaction") },
+  }),
+);
+assert(replay.status === 303, "replay callback expected 303, got " + replay.status);
+assert(
+  replay.headers.get("location") === "/?result=authorization_transaction_invalid",
+  "replay recovery mismatch: " + replay.headers.get("location"),
+);
+result.scenarios.push("denied_transaction_replay_rejected");
+
+const malformed = await respond(
+  new Request("https://app.example.test/auth/callback?state=malformed"),
+);
+assert(malformed.status === 303, "malformed callback expected 303, got " + malformed.status);
+assert(
+  malformed.headers.get("location") === "/?result=authorization_state_invalid",
+  "malformed callback recovery mismatch: " + malformed.headers.get("location"),
+);
+result.scenarios.push("malformed_callback_safe_recovery");
+assert(networkRequests.length === 0, "unexpected network requests: " + networkRequests.join(", "));
+process.stdout.write(JSON.stringify(result));
+`;
+
+const runBuiltRuntimeProbe = async () => {
+  const nodeCommand = process.env.AUTHLESS_NODE24_BIN ?? "node";
+  const version = spawnSync(nodeCommand, ["--version"], { encoding: "utf8" });
+  if (version.status !== 0)
+    throw new Error(`Node 24 probe unavailable: ${version.stderr}`);
+  const nodeVersion = version.stdout.trim();
+  if (!/^v24\./.test(nodeVersion))
+    throw new Error(`Node 24 required, got ${nodeVersion}`);
+  const executable = spawnSync(nodeCommand, ["-p", "process.execPath"], {
+    encoding: "utf8",
+  });
+  if (executable.status !== 0)
+    throw new Error(`Node executable lookup failed: ${executable.stderr}`);
+  const probe = spawnSync(
+    nodeCommand,
+    ["--input-type=module", "-e", builtRuntimeProbe],
+    {
+      cwd: process.cwd(),
+      encoding: "utf8",
+      env: { ...process.env, AUTHLESS_NODE24_PROBE: "1" },
+      timeout: 30_000,
+    },
+  );
+  if (probe.status !== 0)
+    throw new Error(
+      `built SvelteKit runtime probe failed (${nodeCommand} ${nodeVersion}, ${probe.signal ?? `exit ${probe.status}`}): ${probe.stderr || probe.stdout}`,
+    );
+};
+
+await runBuiltRuntimeProbe();
+
 const authorization = await createAuthorizationRequest({
   authorizationEndpoint: "https://sign.authle.ss/authorize",
   clientId: "app_test_example",

@@ -1,5 +1,5 @@
-import type { GuestConversionConfirmationRequest, GuestConversionIntent, GuestConversionIntentCreated, GuestConversionIntentRequest, GuestConversionResponse } from "./generated";
-import type { AuthlessTransport } from "./transport";
+import type { GuestConversionConfirmationRequest, GuestConversionIntent, GuestConversionIntentCreated, GuestConversionIntentRequest, GuestConversionResponse } from "./generated.js";
+import type { AuthlessTransport } from "./transport.js";
 export type GuestConversionPath = {
     workspaceId: string;
     appId: string;

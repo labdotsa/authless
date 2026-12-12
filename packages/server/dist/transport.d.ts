@@ -1,4 +1,5 @@
-import type { AppAccessGrant, WorkspaceServiceScope } from "./generated";
+import { type PolicyValidationField } from "./contracts.js";
+import type { AppAccessGrant, WorkspaceServiceScope } from "./generated.js";
 export interface AuthlessApiOperation {
     authorization: string;
     method: string;
@@ -13,6 +14,7 @@ export declare class AuthlessApiError extends Error {
     readonly correlationId: string;
     readonly currentGrant?: AppAccessGrant;
     readonly error: string;
+    readonly field?: PolicyValidationField;
     readonly kind: ApiFailureKind;
     readonly outcome?: ApiFailureOutcome;
     readonly preserveEdits?: true;
@@ -26,6 +28,7 @@ export declare class AuthlessApiError extends Error {
         correlationId: string;
         currentGrant?: AppAccessGrant;
         error?: string;
+        field?: PolicyValidationField;
         kind: ApiFailureKind;
         outcome?: ApiFailureOutcome;
         preserveEdits?: true;

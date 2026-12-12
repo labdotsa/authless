@@ -1,5 +1,5 @@
-import type { AuditEventListEnvelope, AuditOutcome } from "./generated";
-import type { AuthlessTransport } from "./transport";
+import type { AuditEventListEnvelope, AuditOutcome } from "./generated.js";
+import type { AuthlessTransport } from "./transport.js";
 export interface ListAuditEventsInput {
     action?: string;
     actorRef?: string;

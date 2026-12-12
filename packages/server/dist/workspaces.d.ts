@@ -1,6 +1,6 @@
-import type { CreateWorkspaceRequest, Workspace, WorkspaceAvatar, WorkspaceCapability, WorkspaceListEnvelope } from "./generated";
-import type { AuthlessTransport } from "./transport";
-export type { WorkspaceCapabilitiesEnvelope, WorkspaceCapability, } from "./generated";
+import type { CreateWorkspaceRequest, Workspace, WorkspaceAvatar, WorkspaceCapability, WorkspaceListEnvelope } from "./generated.js";
+import type { AuthlessTransport } from "./transport.js";
+export type { WorkspaceCapabilitiesEnvelope, WorkspaceCapability, } from "./generated.js";
 export interface GetWorkspaceInput {
     correlationId: string;
     workspaceId: string;

@@ -48,7 +48,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
 ```json
 {
   "schema": "authless.release-center/v1",
-  "updatedAt": "2026-10-25",
+  "updatedAt": "2026-11-30",
   "compatibility": [
     {
       "component": "REST API",
@@ -122,9 +122,9 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       "version": "0.0.0",
       "stability": "source-only",
       "contract": "0.1.0",
-      "runtime": "SvelteKit 2.70.2 / Node 24.x",
-      "framework": "Svelte 5.56.8",
-      "testedAt": "2026-10-14",
+      "runtime": "SvelteKit 3.1.1 / Node 24.x",
+      "framework": "Svelte 5.57.1",
+      "testedAt": "2026-11-23",
       "evidence": [
         "packages/sveltekit/package.json",
         "packages/sveltekit/src/index.test.ts",
@@ -140,6 +140,764 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
     }
   ],
   "changes": [
+    {
+      "id": "2026-12-12-customer-subscription-exit",
+      "publishedAt": "2026-12-12",
+      "title": {
+        "en": "Customers can confirm subscription cancellations",
+        "ar": "يمكن للعملاء تأكيد إلغاء الاشتراكات"
+      },
+      "summary": {
+        "en": "Customers review the selected subscriptions and billing periods in Authless before confirming cancellation. An unconfirmed proposal expires after 15 minutes.",
+        "ar": "يراجع العملاء الاشتراكات المحددة وفترات الفوترة في Authless قبل تأكيد الإلغاء. تنتهي صلاحية الطلب غير المؤكد بعد 15 دقيقة."
+      },
+      "categories": [
+        "product",
+        "security"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Propose cancellation with a manage_subscription delegation. Send the customer to Authless for confirmation. If the proposal expires, ask the customer to renew it and review the terms again.",
+        "ar": "قدّم طلب الإلغاء بتفويض manage_subscription. وجّه العميل إلى Authless للتأكيد. إذا انتهت صلاحية الطلب، فاطلب من العميل تجديده ومراجعة الشروط مجددًا."
+      },
+      "announcement": {
+        "en": "Keep the operation ID. If the provider response is lost, use the app credential to check the approved operation again. Show cancellation as pending until Authless confirms the result. Recovery does not restore customer access.",
+        "ar": "احتفظ بمعرّف العملية. إذا فُقد رد مزوّد الخدمة، فاستخدم بيانات اعتماد التطبيق للتحقق من العملية المعتمدة مجددًا. اعرض الإلغاء قيد الانتظار حتى يؤكد Authless النتيجة. لا تعيد هذه المتابعة صلاحيات العميل."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/core/src/app-commerce/customer-commerce-exit.ts",
+        "tests/integration/customer-commerce-exit-postgres.integration.ts"
+      ],
+      "permalink": "/changes#2026-12-12-customer-subscription-exit"
+    },
+    {
+      "id": "2026-12-01-customer-periodic-allowance-snapshot",
+      "publishedAt": "2026-12-01",
+      "title": {
+        "en": "Customer allowance snapshots identify issued periods",
+        "ar": "تحدد لقطات مخصصات العميل فترات المنح الصادرة"
+      },
+      "summary": {
+        "en": "Adds app-scoped reads of issued periodic grants with plan revision, period and observation identity. Missing or reversed grants remain unavailable. Local tests do not establish production terms or hosted readiness.",
+        "ar": "يضيف قراءة منح دورية صادرة ضمن نطاق التطبيق مع إصدار الخطة والفترة وهوية الملاحظة. تبقى المنح المفقودة أو المعكوسة غير متاحة. لا تثبت الاختبارات المحلية شروط الإنتاج أو جاهزية الاستضافة."
+      },
+      "categories": [
+        "product",
+        "security"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Read the verified customer's allowance snapshot on your server. Use the original issued terms and stable revision; do not treat a credit balance, cumulative quota or feature entitlement as a periodic grant.",
+        "ar": "اقرأ لقطة مخصصات العميل المتحقق منه على خادمك. استخدم شروط المنحة الأصلية وإصدارها الثابت؛ ولا تعتبر رصيد الاعتمادات أو الحصة التراكمية أو استحقاق الميزة منحة دورية."
+      },
+      "announcement": {
+        "en": "This read does not consume, reserve, settle or release credits. Inspection retains its sole URL ledger. Refund invoice validation also preserves the app-scoped customer binding used by checkout.",
+        "ar": "لا تستهلك هذه القراءة الاعتمادات ولا تحجزها أو تسويها أو تحررها. يحتفظ Inspection بسجله الوحيد لوحدات الروابط. ويحافظ التحقق من فاتورة الاسترداد على ربط العميل بنطاق التطبيق المستخدم عند الدفع."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/core/src/app-commerce/allowance-snapshot.ts",
+        "tests/integration/customer-commerce-allowance-snapshot-postgres.integration.ts"
+      ],
+      "permalink": "/changes#2026-12-01-customer-periodic-allowance-snapshot"
+    },
+    {
+      "id": "2026-12-01-app-customer-commerce-handoffs",
+      "publishedAt": "2026-12-01",
+      "title": {
+        "en": "App-bound customer commerce handoffs",
+        "ar": "تفويض تجارة العميل المرتبط بالتطبيق"
+      },
+      "summary": {
+        "en": "Adds short-lived handoffs for scoped customer context and billing portals. Local verification uses a test provider; hosted commerce remains gated.",
+        "ar": "يضيف تفويضاً قصير الأجل لسياق العميل وبوابات الفوترة ضمن نطاق التطبيق. يستخدم التحقق المحلي مزوّد اختبار؛ وتظل التجارة المستضافة مشروطة بالاعتماد."
+      },
+      "categories": [
+        "product",
+        "security"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Use an app credential and session reference. Authenticate on Authless, redeem the one-time handoff on your server, and request a fresh handoff after expiry.",
+        "ar": "استخدم بيانات اعتماد التطبيق ومرجع الجلسة. صادق عبر Authless، واستبدل التفويض لمرة واحدة على خادمك، واطلب تفويضاً جديداً بعد انتهاء صلاحيته."
+      },
+      "announcement": {
+        "en": "Customer authority stays bound to the verified subject, payer, app, environment and permitted action.",
+        "ar": "تظل صلاحية العميل مرتبطة بالهوية المتحقق منها والدافع والتطبيق والبيئة والإجراء المسموح."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "apps/api/src/runtime/customer-commerce-delegation.ts",
+        "tests/integration/customer-commerce-delegation-postgres.integration.ts"
+      ],
+      "permalink": "/changes#2026-12-01-app-customer-commerce-handoffs"
+    },
+    {
+      "id": "2026-11-30-subscription-resume-eligibility",
+      "publishedAt": "2026-11-30",
+      "title": {
+        "en": "Subscription reads report renewal eligibility",
+        "ar": "عرض أهلية استئناف التجديد ضمن بيانات الاشتراك"
+      },
+      "summary": {
+        "en": "Personal subscription reads report whether the current buyer can resume renewal for the subscription.",
+        "ar": "توضح بيانات الاشتراك الشخصي ما إذا كان الدافع الحالي يستطيع استئناف تجديد الاشتراك."
+      },
+      "categories": [
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Use the optional resumeAvailable field when offering renewal resumption.",
+        "ar": "استخدم حقل resumeAvailable الاختياري عند إتاحة استئناف التجديد."
+      },
+      "announcement": {
+        "en": "The field is available in the source contract for the next hosted release.",
+        "ar": "يتوفر هذا الحقل في عقد الواجهة البرمجية للإصدار المستضاف القادم."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "apps/api/src/runtime/http-use-cases/app-commerce.ts",
+        "tests/integration/app-workspace-commerce-postgres.integration.ts"
+      ],
+      "permalink": "/changes#2026-11-30-subscription-resume-eligibility"
+    },
+    {
+      "id": "2026-11-30-subscription-invoice-filter",
+      "publishedAt": "2026-11-30",
+      "title": {
+        "en": "Invoice reads can target one subscription",
+        "ar": "يمكن عرض فواتير اشتراك محدد"
+      },
+      "summary": {
+        "en": "The personal invoice endpoint can filter by subscription within the authorized payer and app environment.",
+        "ar": "يمكن تصفية الفواتير الشخصية حسب الاشتراك ضمن نطاق الدافع المصرّح به وبيئة التطبيق."
+      },
+      "categories": [
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Pass the optional subscriptionId when listing invoices for one subscription. Existing queries continue to work.",
+        "ar": "مرّر معرّف الاشتراك الاختياري عند عرض فواتير اشتراك واحد. تظل الاستعلامات الحالية صالحة."
+      },
+      "announcement": {
+        "en": "The filter is available in the source contract for the next hosted release.",
+        "ar": "يتوفر هذا الفلتر في عقد الواجهة البرمجية للإصدار المستضاف القادم."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/server/src/commerce.ts",
+        "tests/integration/app-workspace-commerce-postgres.integration.ts"
+      ],
+      "permalink": "/changes#2026-11-30-subscription-invoice-filter"
+    },
+    {
+      "id": "2026-11-15-personal-subscription-change-preview",
+      "publishedAt": "2026-11-15",
+      "title": {
+        "en": "Personal subscription changes require exact review",
+        "ar": "تتطلب تغييرات الاشتراك الشخصي مراجعة دقيقة"
+      },
+      "summary": {
+        "en": "Adds provider-backed preview, explicit authorization, and safe operation status for personal subscription changes.",
+        "ar": "تضيف معاينة مدعومة من المزوّد وتفويضاً صريحاً وحالة آمنة لتغييرات الاشتراك الشخصي."
+      },
+      "categories": [
+        "product",
+        "security"
+      ],
+      "audiences": [
+        "operator",
+        "integrator"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Replace direct subscription-change calls with preview then authorize; no client-side amount estimates are accepted.",
+        "ar": "استبدل استدعاءات التغيير المباشر بالمعاينة ثم التفويض؛ لا تُقبل التقديرات من العميل."
+      },
+      "announcement": {
+        "en": "Direct mutation is fail-closed until an exact provider quote is reviewed and authorized.",
+        "ar": "يُغلق التغيير المباشر حتى تتم مراجعة عرض دقيق من المزوّد وتفويضه."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/core/src/app-commerce/service.ts",
+        "apps/dash/src/routes/personal/subscriptions/[subscription]/+page.svelte"
+      ],
+      "permalink": "/changes#2026-11-15-personal-subscription-change-preview"
+    },
+    {
+      "id": "2026-11-16-personal-payer-refund-requests",
+      "publishedAt": "2026-11-16",
+      "title": {
+        "en": "Personal payer refund requests",
+        "ar": "طلبات استرداد الدافع الشخصي"
+      },
+      "summary": {
+        "en": "Adds durable, payer-bound refund requests for paid personal subscriptions; app owners retain review and execution authority, and uncertain provider outcomes remain unknown until reconciled.",
+        "ar": "تضيف طلبات استرداد دائمة مرتبطة بالدافع للاشتراكات الشخصية المدفوعة؛ ويحتفظ مالكو التطبيقات بسلطة المراجعة والتنفيذ، وتبقى نتائج المزود غير المؤكدة مجهولة حتى تتم تسويتها."
+      },
+      "categories": [
+        "api",
+        "product",
+        "operations",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "No migration. Payers may submit eligible requests with an idempotency key; owners must review them and reconcile unknown provider outcomes rather than retry blindly.",
+        "ar": "لا يلزم ترحيل. يمكن للدافعين إرسال الطلبات المؤهلة مع مفتاح عدم التكرار؛ وعلى المالكين مراجعتها وتسوية نتائج المزود المجهولة بدلاً من إعادة المحاولة عشوائياً."
+      },
+      "announcement": {
+        "en": "Source-preview capability only; hosted rollout and real-money provider certification are not claimed.",
+        "ar": "إمكان في معاينة المصدر فقط؛ لا يُدّعى طرح مستضاف أو اعتماد مزود بأموال فعلية."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/core/src/app-commerce/service.ts",
+        "packages/core/src/app-commerce/personal-refund.test.ts",
+        "apps/api/src/app-commerce-routes.ts",
+        "apps/api/src/runtime/http-use-cases/app-commerce.ts",
+        "apps/dash/src/routes/personal/subscriptions/[subscription]/+page.svelte"
+      ],
+      "permalink": "/changes#2026-11-16-personal-payer-refund-requests"
+    },
+    {
+      "id": "2026-11-15-commercial-billing-operation-status",
+      "publishedAt": "2026-11-15",
+      "title": {
+        "en": "Commercial billing operations expose safe status recovery",
+        "ar": "تعرض عمليات الفوترة التجارية حالة آمنة للاسترداد"
+      },
+      "summary": {
+        "en": "Adds an owner-scoped operation-status read model for uncertain cancellation and refund outcomes, with redacted confirmation data and bounded support references.",
+        "ar": "تضيف نموذج قراءة لحالة العملية مقيّداً بالمالك لنتائج الإلغاء والاسترداد غير المؤكدة، مع حجب بيانات التأكيد ومراجع دعم محدودة."
+      },
+      "categories": [
+        "api",
+        "sdk",
+        "operations",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Existing billing callers remain compatible. Consumers may read the owner-scoped operation status after an uncertain cancellation or refund and must treat unknown outcomes as requiring inspection rather than retrying blindly.",
+        "ar": "تبقى عملاء الفوترة الحاليون متوافقين. يمكن للمستهلكين قراءة حالة العملية المقيّدة بالمالك بعد إلغاء أو استرداد غير مؤكد، وعليهم التعامل مع النتائج غير المعروفة على أنها تتطلب الفحص بدلاً من إعادة المحاولة عشوائياً."
+      },
+      "announcement": {
+        "en": "Source-only additive billing recovery is available for local verification. Hosted rollout and real-money provider activation are not claimed; provider certification remains pending.",
+        "ar": "يتوفر استرداد الفوترة الإضافي في معاينة المصدر للتحقق المحلي. لا يُدّعى طرح مستضاف أو تفعيل مزود بأموال فعلية؛ ولا يزال اعتماد المزود معلقاً."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/contracts/src/commercial-wire.generated.ts",
+        "packages/browser/src/failures.ts",
+        "apps/api/src/commercial-billing-routes.ts",
+        "apps/api/src/runtime/http-use-cases/commercial-billing.ts",
+        "apps/dash/src/lib/billing-resource.ts",
+        "tests/commercial-billing-api.test.ts",
+        "packages/core/src/commercial/managed-provider.test.ts"
+      ],
+      "permalink": "/changes#2026-11-15-commercial-billing-operation-status"
+    },
+    {
+      "id": "2026-10-29-entitlement-declaration-fidelity",
+      "publishedAt": "2026-10-29",
+      "title": {
+        "en": "Entitlement declarations include existing string values",
+        "ar": "أنواع الاستحقاقات تتضمن القيم النصية الموجودة"
+      },
+      "summary": {
+        "en": "The SDK entitlement value type now includes strings already emitted by typed plan features. Public plan lists also expose flat aliases without revealing draft revisions.",
+        "ar": "يتضمن نوع قيمة الاستحقاق في SDK الآن النصوص التي تصدرها ميزات الخطط محددة النوع. وتوفر قوائم الخطط حقولًا مباشرة دون كشف المسودات."
+      },
+      "categories": [
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "reference"
+      ],
+      "impact": "breaking",
+      "migration": {
+        "en": "Update consumers that exhaustively accept only boolean or number entitlement values to handle strings. Date and provenance additions remain optional for older response construction. The strict compatibility checker and security rules remain unchanged.",
+        "ar": "حدّث العملاء الذين يقبلون قيمًا منطقية أو رقمية فقط للتعامل مع النصوص. تبقى حقول التاريخ ومصدر الاستحقاق اختيارية للتوافق مع الاستجابات السابقة. لم تتغير قواعد فحص التوافق أو الأمان."
+      },
+      "announcement": {
+        "en": "This source-preview correction records a generated-type compatibility impact and preserves existing wire behavior. Hosted rollout is pending, and real-money purchases remain gated.",
+        "ar": "يسجل تصحيح معاينة المصدر أثرًا على توافق الأنواع المولدة مع الحفاظ على سلوك الاستجابة الحالي. لا يزال الطرح المستضاف معلقًا، وتبقى المشتريات بالأموال الفعلية مقيدة."
+      },
+      "replacement": "/reference/rest",
+      "supportWindow": "The wire contract is unchanged. Regenerated source types replace the incomplete boolean/number declaration.",
+      "sunsetAt": "2026-10-29",
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "apps/api/src/runtime/http-use-cases/app-commerce.ts",
+        "apps/api/src/app-commerce-lifecycle.test.ts",
+        "packages/contracts/openapi/authless.openapi.json",
+        "packages/server/src/generated.ts",
+        "docs/operations/app-workspace-commerce-upgrade.md"
+      ],
+      "permalink": "/changes#2026-10-29-entitlement-declaration-fidelity"
+    },
+    {
+      "id": "2026-10-29-workspace-credit-lifecycle",
+      "publishedAt": "2026-10-29",
+      "title": {
+        "en": "Workspace credit renewal, expiry, and reversals",
+        "ar": "تجديد أرصدة مساحات العمل وانتهاؤها وتسويتها"
+      },
+      "summary": {
+        "en": "The source preview adds periodic allowances, bounded expiry processing, recurring add-on cancellation, and explicit refund and chargeback reconciliation for workspace purchases.",
+        "ar": "تضيف معاينة المصدر مخصصات دورية ومعالجة محدودة لانتهاء الأرصدة وإلغاء الإضافات المتكررة وتسوية صريحة للمبالغ المستردة والاعتراضات على مشتريات مساحة العمل."
+      },
+      "categories": [
+        "product",
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Keep each purchase's workspace and payer context. Reuse command keys for retries. Partial monetary refunds require an explicit allocation to source benefits; a money amount does not imply a unit count. Preserve consumption history and unrelated top-ups.",
+        "ar": "احتفظ بسياق مساحة العمل والدافع لكل عملية شراء. أعد استخدام مفاتيح الأوامر عند المحاولة مجددًا. يتطلب الاسترداد النقدي الجزئي تخصيصًا صريحًا لمنافع المصدر؛ ولا يحدد المبلغ عدد الوحدات. احتفظ بتاريخ الاستهلاك وعمليات شحن الرصيد الأخرى."
+      },
+      "announcement": {
+        "en": "Confirmed reversals affect only the matching purchase or paid period. Scheduled cancellation preserves its boundary and prevents later grants. Scoped exports retain financial relationships without private command fingerprints. Hosted rollout remains pending; real-money purchases stay gated.",
+        "ar": "تؤثر التسويات المؤكدة في عملية الشراء أو الفترة المدفوعة المطابقة فقط. يحافظ الإلغاء المجدول على موعده ويمنع منح أرصدة لاحقة. تحتفظ صادرات البيانات بالعلاقات المالية دون بصمات الأوامر الخاصة. لا يزال الطرح المستضاف معلقًا، وتبقى المشتريات بالأموال الفعلية مقيدة."
+      },
+      "replacement": null,
+      "supportWindow": "Source preview pending integrated release and hosted rollout.",
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/core/src/app-commerce/periodic-allowances.ts",
+        "packages/core/src/app-commerce/reversals.ts",
+        "packages/jobs/src/commerce-credit-lifecycle.ts",
+        "packages/db/src/personal-data-job-store.ts",
+        "tests/integration/app-commerce-lifecycle-credits-postgres.integration.ts",
+        "tests/integration/app-commerce-rights-lifecycle-postgres.integration.ts",
+        "tests/ui/app-commerce-rights-lifecycle.ui.ts"
+      ],
+      "permalink": "/changes#2026-10-29-workspace-credit-lifecycle"
+    },
+    {
+      "id": "2026-10-29-workspace-credit-consumption",
+      "publishedAt": "2026-10-29",
+      "title": {
+        "en": "Workspace credit balances and consumption",
+        "ar": "أرصدة مساحات العمل واستهلاكها"
+      },
+      "summary": {
+        "en": "The source preview adds typed workspace credit balance, pool, and consumption operations with locked authority checks, expiry-aware history, and supported SDK and CLI callers.",
+        "ar": "تضيف معاينة المصدر عمليات محددة النوع لأرصدة مساحات العمل ومجموعاتها واستهلاكها، مع فحوص صلاحية مقفلة وتاريخ يراعي الانتهاء، ودعم عملاء SDK وCLI."
+      },
+      "categories": [
+        "product",
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Read a selected workspace and payer context before requesting a balance or pool list. Send a positive unit count and idempotency key to consume credits. The response preserves source lots, allocations, remaining units, and history without exposing private receipt data.",
+        "ar": "اقرأ سياق مساحة العمل والدافع المحدد قبل طلب الرصيد أو قائمة المجموعات. أرسل عدد وحدات موجبًا ومفتاح idempotency لاستهلاك الرصيد. تحافظ الاستجابة على دفعات المصدر والتخصيصات والوحدات المتبقية والتاريخ دون كشف بيانات الإيصالات الخاصة."
+      },
+      "announcement": {
+        "en": "Workspace credit consumption is available in the source preview. Expiry is enforced at read and consume time, and current role, feature, setting, and meter authority is rechecked for every operation. Full release verification, hosted rollout, and real-money activation remain pending; real-money purchases stay gated.",
+        "ar": "يتوفر استهلاك أرصدة مساحة العمل في معاينة المصدر. يُفرض الانتهاء عند القراءة والاستهلاك، وتُعاد فحوص صلاحية الدور والميزة والإعداد والعداد لكل عملية. لا يزال التحقق الكامل من الإصدار والطرح المستضاف وتفعيل الأموال الفعلية معلقًا؛ وتبقى المشتريات الفعلية مقيدة."
+      },
+      "replacement": null,
+      "supportWindow": "Source preview pending canonical verification and hosted rollout.",
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/db/src/app-commerce/credit-ledger-store.ts",
+        "apps/api/src/app-commerce-routes.ts",
+        "packages/server/src/app-customer-workspace-members.ts",
+        "packages/cli/src/cli.ts",
+        "tests/integration/app-commerce-workspace-credit-http-postgres.integration.ts",
+        "tests/ui/app-commerce-workspace-credits.ui.ts"
+      ],
+      "permalink": "/changes#2026-10-29-workspace-credit-consumption"
+    },
+    {
+      "id": "2026-10-29-workspace-addon-orders",
+      "publishedAt": "2026-10-29",
+      "title": {
+        "en": "Workspace add-on purchases and repeat top-ups",
+        "ar": "شراء إضافات مساحات العمل وتعبئة الرصيد مجددًا"
+      },
+      "summary": {
+        "en": "The source preview adds frozen add-on orders for an explicit customer workspace and payer, with standalone checkout and verified payment fulfillment.",
+        "ar": "تضيف معاينة المصدر طلبات إضافات بشروط ثابتة لمساحة عمل عميل ودافع محددين، مع دفع مستقل وتنفيذ المزايا بعد التحقق من الدفع."
+      },
+      "categories": [
+        "product",
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Create an order from a published add-on revision and explicit workspace/payer context. Review its frozen terms and server total, then pass its terms digest when opening checkout. Repeat purchases use distinct command keys; retries retain the original key and payload.",
+        "ar": "أنشئ الطلب من إصدار إضافة منشور مع تحديد مساحة العمل والدافع صراحةً. راجع الشروط الثابتة والإجمالي المحسوب من الخادم، ثم أرسل بصمة الشروط عند فتح الدفع. تستخدم المشتريات المتكررة مفاتيح أوامر مختلفة، وتحتفظ إعادة المحاولة بالمفتاح والبيانات الأصليين."
+      },
+      "announcement": {
+        "en": "Only verified successful provider events grant purchased features or credit lots. Redirects do not fulfill orders. Consumption, expiry jobs and refund workflows follow in later slices. Release verification and hosted rollout are pending; real-money purchases remain gated.",
+        "ar": "تُمنح الميزات المشتراة أو دفعات الرصيد فقط بعد التحقق من أحداث الدفع الناجحة لدى المزود. لا تؤدي إعادة التوجيه إلى تنفيذ الطلبات. تأتي عمليات الاستهلاك ووظائف انتهاء الصلاحية ومسارات الاسترداد في مراحل لاحقة. لم يكتمل التحقق من الإصدار أو الطرح المستضاف بعد، ولا تزال المشتريات الفعلية مقيدة."
+      },
+      "replacement": null,
+      "supportWindow": "Source preview pending canonical verification and hosted rollout.",
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/core/src/app-commerce/addon-orders.test.ts",
+        "tests/integration/app-commerce-addon-orders-postgres.integration.ts",
+        "packages/server/tests/addon-orders.test.ts",
+        "tests/ui/app-commerce-addon-orders.ui.ts"
+      ],
+      "permalink": "/changes#2026-10-29-workspace-addon-orders"
+    },
+    {
+      "id": "2026-10-28-addon-offering-revisions",
+      "publishedAt": "2026-10-28",
+      "title": {
+        "en": "Immutable add-on offerings and credit meters",
+        "ar": "عروض إضافات ثابتة وعدادات الرصيد"
+      },
+      "summary": {
+        "en": "The source preview adds owner-defined meters and versioned add-on drafts with typed feature or credit benefits, plan eligibility, standalone eligibility, and explicit expiry terms.",
+        "ar": "تضيف معاينة المصدر عدادات يحددها مالك التطبيق ومسودات إضافات بإصدارات متعاقبة، مع مزايا ميزات أو أرصدة محددة النوع، وأهلية الخطط والشراء المستقل، وشروط انتهاء صلاحية صريحة."
+      },
+      "categories": [
+        "product",
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Define meters before credit benefits. Publish a draft to make its terms available for new quotes. Later revisions and retirement preserve historical quote terms. Legacy add-on identifiers and purchases remain readable.",
+        "ar": "عرّف العدادات قبل مزايا الرصيد. انشر المسودة لإتاحة شروطها لعروض الأسعار الجديدة. تحتفظ عروض الأسعار السابقة بشروطها عند نشر إصدار لاحق أو إيقافه. تظل معرفات الإضافات والمشتريات القديمة قابلة للقراءة."
+      },
+      "announcement": {
+        "en": "This preview configures offerings only. Fulfillment of revisioned add-ons, standalone purchases, consumption and expiry processing follow in later slices. Release verification and hosted rollout are pending; real-money purchases remain gated.",
+        "ar": "تقتصر هذه المعاينة على إعداد العروض. يأتي تنفيذ مزايا الإضافات ذات الإصدارات والشراء المستقل والاستهلاك ومعالجة انتهاء الصلاحية في مراحل لاحقة. لم يكتمل التحقق من الإصدار أو الطرح المستضاف بعد، ولا تزال المشتريات الفعلية مقيدة."
+      },
+      "replacement": null,
+      "supportWindow": "Source preview pending canonical verification and hosted rollout.",
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/core/src/app-commerce/addon-revisions.test.ts",
+        "tests/integration/app-commerce-addon-revisions-postgres.integration.ts",
+        "packages/server/tests/addon-offerings.test.ts",
+        "tests/ui/app-commerce-consumables.ui.ts"
+      ],
+      "permalink": "/changes#2026-10-28-addon-offering-revisions"
+    },
+    {
+      "id": "2026-10-28-workspace-plan-capabilities",
+      "publishedAt": "2026-10-28",
+      "title": {
+        "en": "Workspace plan capabilities and action access",
+        "ar": "إمكانات خطط مساحات العمل وصلاحيات الإجراءات"
+      },
+      "summary": {
+        "en": "The source preview adds immutable plan drafts, publication and retirement, typed features and quotas, and workspace action decisions that combine member roles with purchased capabilities.",
+        "ar": "تضيف معاينة المصدر مسودات خطط ثابتة وإمكانات نشرها وإيقافها، وميزات وحصصاً محددة النوع، وقرارات لإجراءات مساحة العمل تجمع أدوار الأعضاء مع الإمكانات المشتراة."
+      },
+      "categories": [
+        "product",
+        "api",
+        "sdk",
+        "docs",
+        "security"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Publish an explicit role-only or capability requirement for each app action. Legacy actions retain their role-permission behavior and remain unconfigured in composite access checks. Existing purchases keep their saved terms; new quotes use the current published revision.",
+        "ar": "انشر لكل إجراء في التطبيق متطلباً صريحاً يعتمد على الدور فقط أو على الإمكانات. تحتفظ الإجراءات القديمة بسلوك صلاحيات الأدوار، وتبقى غير مهيأة في فحوص الوصول المركبة. تحتفظ المشتريات الحالية بشروطها المحفوظة، وتستخدم عروض الأسعار الجديدة النسخة المنشورة الحالية."
+      },
+      "announcement": {
+        "en": "Evaluate the selected customer workspace on each protected request. Purchased settings and seat limits constrain permitted workspace overrides. Release verification and hosted rollout are pending; real-money purchases remain gated.",
+        "ar": "تحقق من مساحة عمل العميل المحددة مع كل طلب محمي. تقيد الإعدادات وحدود المقاعد المشتراة التخصيصات المسموحة للمساحة. لم يكتمل التحقق من الإصدار أو الطرح المستضاف بعد، ولا تزال المشتريات الفعلية مقيدة."
+      },
+      "replacement": null,
+      "supportWindow": "Source preview pending canonical verification and hosted rollout.",
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/core/src/app-commerce/plan-terms.test.ts",
+        "packages/core/src/app-commerce/plan-lifecycle.test.ts",
+        "packages/core/src/app-access/workspace-access-evaluator.test.ts",
+        "tests/integration/app-commerce-plan-revisions-postgres.integration.ts",
+        "tests/integration/app-workspace-feature-access-postgres.integration.ts",
+        "tests/integration/app-customer-workspace-configuration-postgres.integration.ts",
+        "tests/ui/app-commerce-management.ui.ts",
+        "tests/ui/app-customer-workspace-policy-extensions.ui.ts"
+      ],
+      "permalink": "/changes#2026-10-28-workspace-plan-capabilities"
+    },
+    {
+      "id": "2026-10-28-workspace-commerce-payers",
+      "publishedAt": "2026-10-28",
+      "title": {
+        "en": "Workspace subscriptions and legal payers",
+        "ar": "اشتراكات مساحات العمل والجهات الدافعة القانونية"
+      },
+      "summary": {
+        "en": "The source preview connects each customer workspace to its selected plan and legal payer, with scoped subscriptions, invoices, and checkout.",
+        "ar": "تربط معاينة المصدر كل مساحة عمل للعميل بخطتها والجهة الدافعة القانونية المحددتين، مع اشتراكات وفواتير ودفع ضمن نطاق المساحة."
+      },
+      "categories": [
+        "product",
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Apply migration 0128 after the Default Workspace and membership migrations. Run the scoped backfill with a durable run ID. Ambiguous legacy payers require explicit selection. Existing financial IDs, accepted terms, invoice totals, and payer kinds are preserved.",
+        "ar": "طبّق الترحيل 0128 بعد ترحيل مساحة العمل الافتراضية والعضويات. شغّل الترحيل اللاحق ضمن النطاق باستخدام معرّف تشغيل دائم. تتطلب الجهات الدافعة القديمة غير المحددة اختياراً صريحاً. تُحفظ المعرّفات المالية والشروط المقبولة وإجماليات الفواتير وأنواع الجهات الدافعة الحالية."
+      },
+      "announcement": {
+        "en": "Select a customer workspace and legal payer before requesting a quote. Former payers retain authorized billing history and cancellation without new purchase access. Independent release verification and hosted rollout are pending; real-money purchases remain gated.",
+        "ar": "حدّد مساحة عمل العميل والجهة الدافعة القانونية قبل طلب عرض السعر. يحتفظ الدافعون السابقون بسجل الفوترة والإلغاء المصرح بهما دون صلاحية شراء جديدة. لم يكتمل التحقق المستقل من الإصدار أو الطرح المستضاف بعد، ولا تزال المشتريات الفعلية مقيدة."
+      },
+      "replacement": null,
+      "supportWindow": "Source preview pending canonical verification and hosted rollout.",
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/core/src/app-commerce/workspace-contracts.ts",
+        "packages/db/drizzle/0128_app_commerce_workspace_payer_up.sql",
+        "apps/api/src/runtime/commerce-authority.ts",
+        "packages/server/src/commerce.ts",
+        "packages/cli/src/cli.ts",
+        "tests/integration/app-workspace-commerce-postgres.integration.ts",
+        "tests/integration/app-workspace-commerce-backfill-postgres.integration.ts",
+        "tests/ui/app-workspace-commerce.ui.ts"
+      ],
+      "permalink": "/changes#2026-10-28-workspace-commerce-payers"
+    },
+    {
+      "id": "2026-10-27-customer-workspace-members",
+      "publishedAt": "2026-10-27",
+      "title": {
+        "en": "Customer workspace members, roles, and seats",
+        "ar": "أعضاء مساحات عمل العملاء والأدوار والمقاعد"
+      },
+      "summary": {
+        "en": "The source preview adds customer workspace invitations, configurable app and workspace roles, protected ownership transfer, and seat policies.",
+        "ar": "تضيف معاينة المصدر دعوات مساحات عمل العملاء، وأدواراً قابلة للتخصيص للتطبيق والمساحة، ونقل الملكية المحمية، وسياسات المقاعد."
+      },
+      "categories": [
+        "product",
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Apply the membership migration after the Default Workspace backfill. Retain existing owners, settings, subscriptions, legal payer kinds, and financial IDs. Publish profile workspace limits and seat policies before inviting additional members.",
+        "ar": "طبّق ترحيل العضويات بعد ترحيل مساحة العمل الافتراضية. احتفظ بالمالكين الحاليين والإعدادات والاشتراكات وأنواع الجهات الدافعة القانونية والمعرّفات المالية. انشر حدود مساحات العمل لكل ملف وسياسات المقاعد قبل دعوة أعضاء إضافيين."
+      },
+      "announcement": {
+        "en": "Publish action, role, and delegation changes before assigning roles. Ownership remains protected, and paid feature access requires its own entitlement checks. Independent release verification and hosted rollout are pending; real-money purchases remain gated.",
+        "ar": "انشر تغييرات الإجراءات والأدوار والتفويض قبل إسناد الأدوار. تبقى الملكية محمية، ويتطلب الوصول إلى الميزات المدفوعة التحقق من استحقاقاتها. لم يكتمل التحقق المستقل من الإصدار أو الطرح المستضاف بعد، ولا تزال المشتريات الفعلية مقيدة."
+      },
+      "replacement": null,
+      "supportWindow": "Source preview pending canonical verification and hosted rollout.",
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/core/src/app-customer-workspace/customer-member-service.ts",
+        "packages/db/drizzle/0127_app_customer_workspace_members_up.sql",
+        "packages/db/src/app-customer-workspace/member-store.ts",
+        "apps/api/src/app-customer-workspace-member-routes.ts",
+        "packages/server/src/app-customer-workspace-members.ts",
+        "packages/cli/src/cli.ts",
+        "tests/integration/app-customer-workspace-members-postgres.integration.ts",
+        "tests/integration/app-customer-workspace-lifecycle-postgres.integration.ts",
+        "tests/integration/customer-workspace-invitation-delivery-postgres.integration.ts",
+        "tests/ui/customer-workspace-members.ui.ts",
+        "tests/ui/customer-workspace-invitation-recipient.ui.ts",
+        "tests/ui/app-customer-workspace-policy-extensions.ui.ts"
+      ],
+      "permalink": "/changes#2026-10-27-customer-workspace-members"
+    },
+    {
+      "id": "2026-10-27-customer-workspace-configuration",
+      "publishedAt": "2026-10-27",
+      "title": {
+        "en": "Customer workspaces and published settings",
+        "ar": "مساحات عمل العملاء والإعدادات المنشورة"
+      },
+      "summary": {
+        "en": "The source preview adds customer workspaces within each app environment, published workspace-count policies, and typed workspace settings with explicit overrides.",
+        "ar": "تضيف معاينة المصدر مساحات عمل للعملاء داخل كل بيئة تطبيق، وسياسات منشورة لعدد المساحات، وإعدادات محددة النوع مع قيم مخصصة صريحة لكل مساحة."
+      },
+      "categories": [
+        "product",
+        "api",
+        "sdk",
+        "docs"
+      ],
+      "audiences": [
+        "integrator",
+        "operator",
+        "reference"
+      ],
+      "impact": "additive",
+      "migration": {
+        "en": "Rehearse the Default Workspace backfill before rollout. Preserve existing identities, legal payer kinds, and financial IDs. The baseline allows one total and one owned workspace per profile. Publish higher limits before additional creation.",
+        "ar": "اختبر ترحيل مساحة العمل الافتراضية قبل الطرح. احتفظ بالهويات الحالية وأنواع الجهات الدافعة القانونية والمعرّفات المالية. يسمح الخط الأساسي بمساحة واحدة إجمالاً ومساحة مملوكة واحدة لكل ملف. انشر حدوداً أعلى قبل إنشاء مساحات إضافية."
+      },
+      "announcement": {
+        "en": "Select the customer workspace explicitly in each request. Settings carry their source and revision; incompatible saved overrides require an explicit reset or replacement. Draft policy edits remain inactive until publication. Canonical release verification and hosted deployment are pending; real-money payments remain gated.",
+        "ar": "حدّد مساحة عمل العميل صراحةً في كل طلب. تتضمن الإعدادات مصدر القيمة ومراجعتها؛ وتتطلب القيم المخصصة غير المتوافقة إعادة ضبط أو استبدالاً صريحاً. تبقى تعديلات المسودة غير نشطة حتى النشر. لم يكتمل التحقق النهائي أو النشر المستضاف بعد، ولا تزال المدفوعات الفعلية مقيدة."
+      },
+      "replacement": null,
+      "supportWindow": "Source preview pending canonical verification and hosted rollout.",
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/core/src/app-customer-workspace/service.ts",
+        "packages/db/drizzle/0125_app_customer_workspace_bootstrap_up.sql",
+        "packages/db/drizzle/0126_app_customer_workspace_configuration_up.sql",
+        "apps/api/src/app-customer-workspace-routes.ts",
+        "packages/server/src/app-customer-workspaces.ts",
+        "tests/integration/app-customer-workspaces-postgres.integration.ts",
+        "tests/integration/app-customer-workspace-configuration-postgres.integration.ts",
+        "tests/ui/app-customer-workspaces.ui.ts",
+        "tests/ui/app-customer-workspace-policy.ui.ts"
+      ],
+      "permalink": "/changes#2026-10-27-customer-workspace-configuration"
+    },
     {
       "id": "2026-10-25-authless-m12-passkey-sign-in",
       "publishedAt": "2026-10-25",
@@ -689,6 +1447,11 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       "support": "/support",
       "evidence": [
         "packages/contracts/openapi/authless.openapi.json",
+        "packages/contracts/openapi/authless.compatibility.json",
+        "packages/contracts/openapi/authless.authority.json",
+        "packages/server/src/generated.ts",
+        "apps/docs/src/lib/machine-assets/openapi.json",
+        "apps/docs/machine-readable/machine-docs.json",
         "apps/api/src/app-profile-routes.ts",
         "packages/core/src/identity/app-profile-service.ts",
         "packages/db/src/app-profile-store.ts",
@@ -1201,6 +1964,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "apps/api/src/policy-transport.ts",
         "apps/api/src/policy-draft-routes.ts",
         "apps/dash/src/lib/environment-resource-commands.ts",
+        "apps/dash/src/lib/environment-resource-commands.test.ts",
         "apps/dash/src/lib/policy-resource.ts",
         "packages/contracts/openapi/authless.openapi.json",
         "packages/server/src/apps.ts",

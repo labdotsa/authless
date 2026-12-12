@@ -44,8 +44,8 @@ export type BrowserFailure =
     })
   | (FailureBase & {
       kind: "unavailable";
-      action: "inspect-status";
-      outcome: "unknown";
+      action: "inspect-status" | "retry";
+      outcome: "unknown" | "not-applied";
     });
 
 export type BrowserResult<Value> =

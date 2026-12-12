@@ -1,7 +1,7 @@
 import { consumeAuthorizationResponse } from "@authless/browser";
 import { exchangeAuthorizationCode } from "@authless/sveltekit";
 import { redirect, type RequestHandler } from "@sveltejs/kit";
-import { fetchJwks } from "$lib/server/authless-demo";
+import { fetchJwks } from "#lib/server/authless-demo";
 
 export const GET: RequestHandler = async ({ request, cookies, locals }) => {
   const state = new URL(request.url).searchParams.get("state");

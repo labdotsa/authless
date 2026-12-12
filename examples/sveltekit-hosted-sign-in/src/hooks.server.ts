@@ -4,8 +4,8 @@ import {
   pendingAuthorization,
   pendingTransactions,
   sessions,
-} from "$lib/server/authless-demo";
-import type { Handle } from "@sveltejs/kit";
+} from "#lib/server/authless-demo";
+import type { Handle } from "@sveltejs/kit/hooks";
 
 const projectSession = createSessionHandle({ readSession: sessions.read });
 

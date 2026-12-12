@@ -1,5 +1,5 @@
-import type { App, AppIconAssetEnvelope, AppIconBinding, AppIconUploadIntentEnvelope, AppEnvironment, AppListEnvelope, CreateAppRequest, EndpointSet, OidcClientProfile, UpdateAppMetadataRequest } from "./generated";
-import type { AuthlessTransport } from "./transport";
+import type { App, AppIconAssetEnvelope, AppIconBinding, AppIconUploadIntentEnvelope, AppEnvironment, AppListEnvelope, CreateAppRequest, EndpointSet, OidcClientProfile, UpdateAppMetadataRequest } from "./generated.js";
+import type { AuthlessTransport } from "./transport.js";
 export interface ListAppsInput {
     correlationId: string;
     cursor?: string;

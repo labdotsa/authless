@@ -4,7 +4,7 @@ import type {
   pendingAuthorization,
   pendingTransactions,
   sessions,
-} from "$lib/server/authless-demo";
+} from "#lib/server/authless-demo";
 
 declare global {
   namespace App {

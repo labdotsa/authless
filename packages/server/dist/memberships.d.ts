@@ -1,5 +1,5 @@
-import type { AppAccessGrantEnvelope, AppMembershipAccessEnvelope, AppMembershipEnvelope, AppMembershipInvitationAccepted, AppMembershipLifecycleEnvelope, AppMembershipListEnvelope, AppMembershipStatus, ChangeAppMembershipStatusRequest, GrantAppEntitlementRequest, GrantAppRoleRequest, InviteAppMembershipRequest, RevokeAppEntitlementRequest, RevokeAppRoleRequest } from "./generated";
-import type { AuthlessTransport } from "./transport";
+import type { AppAccessGrantEnvelope, AppMembershipAccessEnvelope, AppMembershipEnvelope, AppMembershipInvitationAccepted, AppMembershipLifecycleEnvelope, AppMembershipListEnvelope, AppMembershipStatus, ChangeAppMembershipStatusRequest, GrantAppEntitlementRequest, GrantAppRoleRequest, InviteAppMembershipRequest, RevokeAppEntitlementRequest, RevokeAppRoleRequest } from "./generated.js";
+import type { AuthlessTransport } from "./transport.js";
 export interface ListAppMembershipsInput {
     appId: string;
     correlationId: string;

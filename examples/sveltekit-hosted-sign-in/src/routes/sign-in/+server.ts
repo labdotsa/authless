@@ -18,5 +18,5 @@ export const POST: RequestHandler = async ({ cookies, locals }) => {
     path: "/",
     maxAge: 600,
   });
-  redirect(303, request.url);
+  redirect(303, request.url, { external: ["https://sign.authle.ss"] });
 };

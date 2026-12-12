@@ -1,4 +1,4 @@
-import type { AuthlessTransport } from "./transport";
+import type { AuthlessTransport } from "./transport.js";
 export type WorkspaceServiceScope = "app:read" | "app:create" | "app:write" | "policy:read" | "policy:write" | "policy:activate" | "endpoint:write" | "oidc-profile:write" | "credential:write";
 export type WorkspaceEnvironment = "test" | "production";
 export type WorkspaceServiceRestrictions = {

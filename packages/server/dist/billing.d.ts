@@ -1,5 +1,5 @@
-import type { CommercialBillingCancellationEnvelope, CommercialBillingCancellationConfirmationRequest, CommercialBillingCancellationReviewEnvelope, CommercialBillingCancellationReviewRequest, CommercialBillingChangeAuthorization, CommercialBillingChangeAuthorizationRequest, CommercialBillingChangeReviewEnvelope, CommercialBillingChangeReviewRequest, CommercialBillingEnvelope, CommercialBillingRefundEnvelope, CommercialBillingRefundRequest } from "./generated";
-import type { AuthlessTransport } from "./transport";
+import type { CommercialBillingCancellationEnvelope, CommercialBillingCancellationConfirmationRequest, CommercialBillingCancellationReviewEnvelope, CommercialBillingCancellationReviewRequest, CommercialBillingChangeAuthorization, CommercialBillingChangeAuthorizationRequest, CommercialBillingChangeReviewEnvelope, CommercialBillingChangeReviewRequest, CommercialBillingEnvelope, CommercialBillingRefundEnvelope, CommercialBillingRefundRequest } from "./generated.js";
+import type { AuthlessTransport } from "./transport.js";
 /** Inputs for the workspace-owned Authless plan and billing surface. */
 export interface WorkspaceBillingPathInput {
     workspaceId: string;

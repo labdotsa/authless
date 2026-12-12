@@ -1,5 +1,5 @@
-import type { BulkAccessOperation, BulkAccessOperationEnvelope, BulkAccessPreview, BulkAccessResultListEnvelope, ConfirmBulkAccessRequest, CreateBulkAccessPreviewRequest, ExecuteBulkAccessPreviewRequest } from "./generated";
-import { type AuthlessTransport } from "./transport";
+import type { BulkAccessOperation, BulkAccessOperationEnvelope, BulkAccessPreview, BulkAccessResultListEnvelope, ConfirmBulkAccessRequest, CreateBulkAccessPreviewRequest, ExecuteBulkAccessPreviewRequest } from "./generated.js";
+import { type AuthlessTransport } from "./transport.js";
 export interface CreateBulkAccessPreviewInput extends CreateBulkAccessPreviewRequest {
     appId: string;
     correlationId: string;

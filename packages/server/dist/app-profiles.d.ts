@@ -1,5 +1,5 @@
-import type { AppEnvironment, AppProfileView } from "./generated";
-import type { AuthlessTransport } from "./transport";
+import type { AppEnvironment, AppProfileView } from "./generated.js";
+import type { AuthlessTransport } from "./transport.js";
 type ProfilePath = {
     appId: string;
     environment: AppEnvironment["kind"];

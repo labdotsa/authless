@@ -1,5 +1,5 @@
-import type { GuestAdmissionPolicy, GuestAdmissionUsageResponse } from "./generated";
-import type { AuthlessTransport } from "./transport";
+import type { GuestAdmissionPolicy, GuestAdmissionUsageResponse } from "./generated.js";
+import type { AuthlessTransport } from "./transport.js";
 type GuestAdmissionUsage = GuestAdmissionUsageResponse["usage"];
 export type GuestAdmissionPath = {
     workspaceId: string;

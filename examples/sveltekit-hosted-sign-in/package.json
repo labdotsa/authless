@@ -3,6 +3,9 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "overrides": {
+    "source-map-js": "1.2.2"
+  },
   "scripts": {
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "build": "vite build",
@@ -11,14 +14,20 @@
   "dependencies": {
     "@authless/browser": "file:vendor/browser",
     "@authless/sveltekit": "file:vendor/sveltekit",
-    "@sveltejs/adapter-auto": "7.0.1",
-    "@sveltejs/kit": "2.70.2",
-    "svelte": "5.56.8",
+    "@sveltejs/adapter-auto": "8.0.1",
+    "@sveltejs/kit": "3.1.1",
+    "svelte": "5.57.1",
     "vite": "8.2.4"
   },
   "devDependencies": {
     "@types/node": "24.3.0",
     "svelte-check": "4.7.5",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
+  },
+  "imports": {
+    "#lib/*": [
+      "./src/lib/*.ts",
+      "./src/lib/*.svelte"
+    ]
   }
 }

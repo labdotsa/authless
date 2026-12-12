@@ -354,13 +354,13 @@
       "kind": "openapi",
       "url": "/openapi.json",
       "updatedAt": "2026-10-09",
-      "sha256": "c11e3c396e35ef5a8aa7404094f803ec56615017a71988966f5f55bd02bc4de5"
+      "sha256": "c22b0acd26da6bf6cf7356bb5a954476114bbf5b0267a4f0c27f995f90e9a755"
     },
     {
       "kind": "rest-reference",
       "url": "/rest-reference.json",
       "updatedAt": "2026-10-09",
-      "sha256": "49067b32c52a8aab22a4aa344019e10b30f4a37337045c49e517fac08e18875f"
+      "sha256": "2e12bd5470a577d17d8aa20bb6d70bfd85848155d99dc829e9582be8d037640d"
     },
     {
       "kind": "discovery",
@@ -378,27 +378,27 @@
       "kind": "compatibility",
       "url": "/release-center.json",
       "updatedAt": "2026-10-09",
-      "sha256": "ccfeaa4f2ee23ce8ade722137c281ca6c349a0b606d3a1b7057630740b999ef9"
+      "sha256": "9cbad0766317b39e0190fdc4bdf6c4f1b3c3aadb342215adbc33ba2b4bba2d6f"
     },
     {
       "kind": "compatibility",
       "url": "/compatibility.json",
       "updatedAt": "2026-10-09",
-      "sha256": "8fd5f94382273eb8579a34cc16792e923942372338a64de36bd603ee4c901ad5"
+      "sha256": "7ea6031bee1789b19566cedc2813f45ee4d61c248f56aa11f22eb9314e8d8e26"
     },
     {
       "kind": "changelog",
       "url": "/changes.json?lang=en",
       "locale": "en",
       "updatedAt": "2026-10-09",
-      "sha256": "cc09127b29a1f7614f757f986606d4b0dcd16ce404f7bac4128e49b10a742f4d"
+      "sha256": "7294d3fede6cd906eba40150d8e8faeea9aa299eeb8c12a99fe4973c1bb7b6b7"
     },
     {
       "kind": "changelog",
       "url": "/changes.json?lang=ar",
       "locale": "ar",
       "updatedAt": "2026-10-09",
-      "sha256": "87f78a4cb377dfff39fe2da203fbc6dc6e50909ea4d0806a624e027874cf2ab9"
+      "sha256": "5556a978b73478b857d101fd97cfa08de242f41c336a07338b01933ad60dbf54"
     },
     {
       "kind": "operations",
@@ -422,7 +422,7 @@
       "kind": "sitemap",
       "url": "/sitemap.xml",
       "updatedAt": "2026-10-09",
-      "sha256": "ddeb56934f5354c1edddf9036e6f86e3c1f1b26b62b01fc6456eef58e58d3828"
+      "sha256": "a3c0d1824c00515e42eebde1fc56d6c069f94209d3fbb6203e4cac8bdd7e5576"
     },
     {
       "kind": "security-contact",

@@ -1,5 +1,5 @@
-import type { AuthenticationPolicyDefinitionDto, AuthenticationPolicyDto } from "@authless/contracts";
-import type { AuthlessTransport } from "./transport";
+import type { AuthenticationPolicyDefinitionDto, AuthenticationPolicyDto } from "./contracts.js";
+import type { AuthlessTransport } from "./transport.js";
 export type PolicyRevision = {
     version: number;
     definition: AuthenticationPolicyDefinitionDto;

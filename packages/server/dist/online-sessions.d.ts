@@ -1,4 +1,4 @@
-import type { AuthlessTransport } from "./transport";
+import type { AuthlessTransport } from "./transport.js";
 export type OnlineSessionValidation = {
     status: "compliant";
     sessionId: string;

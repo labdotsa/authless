@@ -1,5 +1,5 @@
-import type { CustomAuthenticationMethod, CustomAuthenticationMode, CustomAuthenticationTransactionResponse } from "@authless/contracts";
-import type { AuthlessTransport } from "./transport";
+import type { CustomAuthenticationMethod, CustomAuthenticationMode, CustomAuthenticationTransactionResponse } from "./contracts.js";
+import type { AuthlessTransport } from "./transport.js";
 export type CustomAuthenticationPath = {
     appId: string;
     browserSessionBinding?: string;
