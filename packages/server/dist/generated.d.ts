@@ -1811,6 +1811,25 @@ export type Workspace = {
 export type WorkspaceEnvelope = {
     workspace: Workspace;
 };
+export type WorkspaceMerchantProfile = {
+    legalName: string;
+    country: string;
+};
+export type WorkspaceMerchantProfileEnvelope = {
+    data: {
+        profile: {
+            legalName: string;
+            country: string;
+        } | null;
+        status: "not_started" | "draft" | "under_review" | "active" | "restricted" | "closed";
+        salesEnabled: false;
+        settlement: "provider_direct";
+    };
+};
+export type SaveWorkspaceMerchantProfileRequest = {
+    legalName: string;
+    country: string;
+};
 export type WorkspaceListEnvelope = {
     nextCursor: string | null;
     workspaces: Array<Workspace>;
@@ -3626,21 +3645,21 @@ export declare const getAppCommercePublisherAccountingOperation: {
     readonly status: "stable";
 };
 export declare const releaseAppCommercePublisherReservesOperation: {
-    readonly authorization: "session-or-app-credential";
+    readonly authorization: "session";
     readonly method: "POST";
     readonly path: "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/accounting/release-reserves";
     readonly retrySafety: "unsafe";
     readonly status: "stable";
 };
 export declare const createAppCommerceSettlementOperation: {
-    readonly authorization: "session-or-app-credential";
+    readonly authorization: "session";
     readonly method: "POST";
     readonly path: "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/settlements";
     readonly retrySafety: "unsafe";
     readonly status: "stable";
 };
 export declare const simulateAppCommercePayoutOperation: {
-    readonly authorization: "session-or-app-credential";
+    readonly authorization: "session";
     readonly method: "POST";
     readonly path: "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/settlements/{settlementId}/payouts";
     readonly retrySafety: "unsafe";
@@ -4008,6 +4027,20 @@ export declare const getWorkspaceOperation: {
     readonly method: "GET";
     readonly path: "/workspaces/{workspaceId}";
     readonly retrySafety: "safe";
+    readonly status: "stable";
+};
+export declare const getWorkspaceMerchantProfileOperation: {
+    readonly authorization: "session";
+    readonly method: "GET";
+    readonly path: "/workspaces/{workspaceId}/merchant";
+    readonly retrySafety: "safe";
+    readonly status: "stable";
+};
+export declare const saveWorkspaceMerchantProfileOperation: {
+    readonly authorization: "session";
+    readonly method: "PUT";
+    readonly path: "/workspaces/{workspaceId}/merchant";
+    readonly retrySafety: "unsafe";
     readonly status: "stable";
 };
 export declare const listAuditEventsOperation: {

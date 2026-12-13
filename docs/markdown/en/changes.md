@@ -141,6 +141,47 @@ The following checked projection is shared with the human-rendered guide and pre
   ],
   "changes": [
     {
+      "id": "2026-12-13-workspace-merchant-profile",
+      "publishedAt": "2026-12-13",
+      "title": {
+        "en": "Save a business profile for app sales",
+        "ar": "حفظ ملف النشاط التجاري لمبيعات التطبيقات"
+      },
+      "summary": {
+        "en": "Workspace owners can save a legal name and country under Billing. Buying an Authless plan does not require a merchant profile.",
+        "ar": "يمكن لمالك مساحة العمل حفظ الاسم القانوني والدولة من صفحة الفوترة. لا يلزم ملف تاجر لشراء خطة Authless."
+      },
+      "categories": [
+        "product"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "security",
+      "migration": {
+        "en": "Use an owner session with GET or PUT /workspaces/{workspaceId}/merchant. Run reserve releases, settlements and payout simulations only in Test. API keys cannot run those commands.",
+        "ar": "استخدم جلسة المالك مع GET أو PUT على /workspaces/{workspaceId}/merchant. اقتصر على بيئة الاختبار لمحاكاة تحرير الاحتياطي والتسويات والدفعات. لا تسمح مفاتيح الواجهة بتنفيذ هذه الأوامر."
+      },
+      "announcement": {
+        "en": "A saved draft cannot enable live sales or payouts. Do not send bank details or identity documents.",
+        "ar": "حفظ المسودة لا يفعّل المبيعات أو الدفعات الفعلية. لا ترسل بيانات بنكية أو مستندات الهوية."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "apps/api/src/merchant-routes.ts",
+        "tests/integration/management-commerce-runtime-postgres.integration.ts",
+        "packages/server/src/merchant.test.ts",
+        "tests/ui/commercial-billing.ui.ts"
+      ],
+      "permalink": "/changes#2026-12-13-workspace-merchant-profile"
+    },
+    {
       "id": "2026-12-12-refund-case-status",
       "publishedAt": "2026-12-12",
       "title": {

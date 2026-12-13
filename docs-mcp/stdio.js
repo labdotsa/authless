@@ -2,16 +2,16 @@
 import { createRequire } from "node:module";
 var __require = /* @__PURE__ */ createRequire(import.meta.url);
 
-// packages/docs-mcp/src/stdio.ts
+// src/stdio.ts
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
-// packages/docs-mcp/src/corpus.generated.json
+// src/corpus.generated.json
 var corpus_generated_default = {
   schema: "authless.docs-mcp-corpus/v1",
   generatedAt: "2026-10-09",
   manifest: {
     canonical: "https://docs.authle.ss/machine-docs.json",
-    digest: "0b5c46378f3832af24631ede69e9ab8d93981bfb2614342339d1e1e4be82ec45",
+    digest: "750e0226c62f79fbac88dd1613e8e2b36d0b1a15a34f4834d05b7e93512100f0",
     authority: "read-only-public-documentation",
     exclusions: [
       "authenticated-content",
@@ -31261,8 +31261,7 @@ The following checked projection is shared with the human-rendered guide and pre
     },
     {
       "authority": [
-        "Server-side platform session. Never expose this value to browser bundles or logs.",
-        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+        "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
         "path workspaceId (required): string",
@@ -31270,7 +31269,7 @@ The following checked projection is shared with the human-rendered guide and pre
         "path environment (required): string, one of test | production",
         "header Idempotency-Key (required): string, minLength 1, maxLength 240"
       ],
-      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/accounting/release-reserves'",
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/accounting/release-reserves'",
       "exampleParameters": {
         "workspaceId": "{workspaceId}",
         "appId": "{appId}",
@@ -31328,7 +31327,7 @@ The following checked projection is shared with the human-rendered guide and pre
       ],
       "requestBodyFields": [],
       "retrySafety": "unsafe",
-      "summary": "Release matured publisher reserves"
+      "summary": "Simulate release of matured publisher reserves in the test environment"
     },
     {
       "authority": [
@@ -34905,8 +34904,7 @@ The following checked projection is shared with the human-rendered guide and pre
     },
     {
       "authority": [
-        "Server-side platform session. Never expose this value to browser bundles or logs.",
-        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+        "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
         "path workspaceId (required): string",
@@ -34914,7 +34912,7 @@ The following checked projection is shared with the human-rendered guide and pre
         "path environment (required): string, one of test | production",
         "header Idempotency-Key (required): string, minLength 1, maxLength 240"
       ],
-      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements'",
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements'",
       "exampleParameters": {
         "workspaceId": "{workspaceId}",
         "appId": "{appId}",
@@ -34977,12 +34975,11 @@ The following checked projection is shared with the human-rendered guide and pre
       ],
       "requestBodyFields": [],
       "retrySafety": "unsafe",
-      "summary": "Create a publisher settlement"
+      "summary": "Simulate a publisher settlement in the test environment"
     },
     {
       "authority": [
-        "Server-side platform session. Never expose this value to browser bundles or logs.",
-        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+        "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
         "path workspaceId (required): string",
@@ -34991,7 +34988,7 @@ The following checked projection is shared with the human-rendered guide and pre
         "path settlementId (required): string",
         "header Idempotency-Key (required): string, minLength 1, maxLength 240"
       ],
-      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements/%7BsettlementId%7D/payouts'",
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements/%7BsettlementId%7D/payouts'",
       "exampleParameters": {
         "workspaceId": "{workspaceId}",
         "appId": "{appId}",
@@ -35063,7 +35060,7 @@ The following checked projection is shared with the human-rendered guide and pre
       ],
       "requestBodyFields": [],
       "retrySafety": "unsafe",
-      "summary": "Create a simulated publisher payout"
+      "summary": "Simulate a publisher payout in the test environment"
     },
     {
       "authority": [
@@ -38078,6 +38075,129 @@ The following checked projection is shared with the human-rendered guide and pre
         "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
+        "path workspaceId (required): string, minLength 3, maxLength 128"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/merchant'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}"
+      },
+      "method": "GET",
+      "operationId": "getWorkspaceMerchantProfile",
+      "outcomes": [
+        {
+          "description": "Merchant profile projection",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "The platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "The workspace is missing or unavailable to a non-owner",
+          "status": 404,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/merchant",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 3, maxLength 128"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read the workspace merchant profile"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 3, maxLength 128",
+        "JSON request body (required): application/json, #/components/schemas/SaveWorkspaceMerchantProfileRequest"
+      ],
+      "example": "curl --request PUT -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{\\"legalName\\":\\"Example Trading LLC\\",\\"country\\":\\"SA\\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/merchant'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}"
+      },
+      "exampleRequestBody": {
+        "legalName": "Example Trading LLC",
+        "country": "SA"
+      },
+      "method": "PUT",
+      "operationId": "saveWorkspaceMerchantProfile",
+      "outcomes": [
+        {
+          "description": "Merchant profile saved",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "The merchant profile is invalid",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "The workspace is missing or unavailable to a non-owner",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The merchant profile is immutable",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/merchant",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 3, maxLength 128"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "Example Trading LLC",
+          "name": "legalName",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "SA",
+          "name": "country",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^[A-Z]{2}$"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/SaveWorkspaceMerchantProfileRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Save the workspace merchant profile"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
         "path workspaceId (required): string",
         "JSON request body (required): application/json, #/components/schemas/CommercialOverageConfigurationRequest"
       ],
@@ -39169,7 +39289,7 @@ Source attribution: Developer documentation (https://docs.authle.ss/reference/re
       title: "REST API reference",
       updatedAt: "2026-08-14",
       contentType: "text/markdown",
-      contentDigest: "f94d9d0ff855fad3c565dd8deaa4e8138c1b56591b1ed75cceeca7e96193ce52"
+      contentDigest: "881c2c69e2aa4bc7794090f8d412e430ef547a3d2525d4e16e7839d20e013259"
     },
     {
       canonical: "https://docs.authle.ss/reference/rest?lang=ar",
@@ -61095,8 +61215,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
     },
     {
       "authority": [
-        "Server-side platform session. Never expose this value to browser bundles or logs.",
-        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+        "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
         "path workspaceId (required): string",
@@ -61104,7 +61223,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "path environment (required): string, one of test | production",
         "header Idempotency-Key (required): string, minLength 1, maxLength 240"
       ],
-      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/accounting/release-reserves'",
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/accounting/release-reserves'",
       "exampleParameters": {
         "workspaceId": "{workspaceId}",
         "appId": "{appId}",
@@ -61162,7 +61281,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       ],
       "requestBodyFields": [],
       "retrySafety": "unsafe",
-      "summary": "Release matured publisher reserves"
+      "summary": "Simulate release of matured publisher reserves in the test environment"
     },
     {
       "authority": [
@@ -64739,8 +64858,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
     },
     {
       "authority": [
-        "Server-side platform session. Never expose this value to browser bundles or logs.",
-        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+        "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
         "path workspaceId (required): string",
@@ -64748,7 +64866,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "path environment (required): string, one of test | production",
         "header Idempotency-Key (required): string, minLength 1, maxLength 240"
       ],
-      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements'",
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements'",
       "exampleParameters": {
         "workspaceId": "{workspaceId}",
         "appId": "{appId}",
@@ -64811,12 +64929,11 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       ],
       "requestBodyFields": [],
       "retrySafety": "unsafe",
-      "summary": "Create a publisher settlement"
+      "summary": "Simulate a publisher settlement in the test environment"
     },
     {
       "authority": [
-        "Server-side platform session. Never expose this value to browser bundles or logs.",
-        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+        "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
         "path workspaceId (required): string",
@@ -64825,7 +64942,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "path settlementId (required): string",
         "header Idempotency-Key (required): string, minLength 1, maxLength 240"
       ],
-      "example": "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements/%7BsettlementId%7D/payouts'",
+      "example": "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements/%7BsettlementId%7D/payouts'",
       "exampleParameters": {
         "workspaceId": "{workspaceId}",
         "appId": "{appId}",
@@ -64897,7 +65014,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       ],
       "requestBodyFields": [],
       "retrySafety": "unsafe",
-      "summary": "Create a simulated publisher payout"
+      "summary": "Simulate a publisher payout in the test environment"
     },
     {
       "authority": [
@@ -67912,6 +68029,129 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       "constraints": [
+        "path workspaceId (required): string, minLength 3, maxLength 128"
+      ],
+      "example": "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/merchant'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}"
+      },
+      "method": "GET",
+      "operationId": "getWorkspaceMerchantProfile",
+      "outcomes": [
+        {
+          "description": "Merchant profile projection",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "The platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "The workspace is missing or unavailable to a non-owner",
+          "status": 404,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/merchant",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 3, maxLength 128"
+        }
+      ],
+      "requestBodyFields": [],
+      "retrySafety": "safe",
+      "summary": "Read the workspace merchant profile"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
+        "path workspaceId (required): string, minLength 3, maxLength 128",
+        "JSON request body (required): application/json, #/components/schemas/SaveWorkspaceMerchantProfileRequest"
+      ],
+      "example": "curl --request PUT -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{\\"legalName\\":\\"Example Trading LLC\\",\\"country\\":\\"SA\\"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/merchant'",
+      "exampleParameters": {
+        "workspaceId": "{workspaceId}"
+      },
+      "exampleRequestBody": {
+        "legalName": "Example Trading LLC",
+        "country": "SA"
+      },
+      "method": "PUT",
+      "operationId": "saveWorkspaceMerchantProfile",
+      "outcomes": [
+        {
+          "description": "Merchant profile saved",
+          "status": 200,
+          "success": true
+        },
+        {
+          "description": "The merchant profile is invalid",
+          "status": 400,
+          "success": false
+        },
+        {
+          "description": "The platform session is unavailable",
+          "status": 401,
+          "success": false
+        },
+        {
+          "description": "The workspace is missing or unavailable to a non-owner",
+          "status": 404,
+          "success": false
+        },
+        {
+          "description": "The merchant profile is immutable",
+          "status": 409,
+          "success": false
+        }
+      ],
+      "path": "/workspaces/{workspaceId}/merchant",
+      "parameters": [
+        {
+          "example": "{workspaceId}",
+          "location": "path",
+          "name": "workspaceId",
+          "required": true,
+          "type": "string",
+          "validation": "minLength 3, maxLength 128"
+        }
+      ],
+      "requestBodyFields": [
+        {
+          "example": "Example Trading LLC",
+          "name": "legalName",
+          "required": true,
+          "type": "string",
+          "validation": "—"
+        },
+        {
+          "example": "SA",
+          "name": "country",
+          "required": true,
+          "type": "string",
+          "validation": "pattern ^[A-Z]{2}$"
+        }
+      ],
+      "requestSchema": {
+        "$ref": "#/components/schemas/SaveWorkspaceMerchantProfileRequest"
+      },
+      "retrySafety": "unsafe",
+      "summary": "Save the workspace merchant profile"
+    },
+    {
+      "authority": [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      "constraints": [
         "path workspaceId (required): string",
         "JSON request body (required): application/json, #/components/schemas/CommercialOverageConfigurationRequest"
       ],
@@ -69003,7 +69243,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       title: "مرجع واجهة REST",
       updatedAt: "2026-08-14",
       contentType: "text/markdown",
-      contentDigest: "0c672d567eb4b8526dbadad22f870818bf19a87eecadd09d3ba675e5f5327225"
+      contentDigest: "e572545d1ff631f5352f77763f6c953d4adb3c8887fbfaacd1468e53d9d3dc2a"
     },
     {
       canonical: "https://docs.authle.ss/changes",
@@ -69150,6 +69390,47 @@ The following checked projection is shared with the human-rendered guide and pre
     }
   ],
   "changes": [
+    {
+      "id": "2026-12-13-workspace-merchant-profile",
+      "publishedAt": "2026-12-13",
+      "title": {
+        "en": "Save a business profile for app sales",
+        "ar": "حفظ ملف النشاط التجاري لمبيعات التطبيقات"
+      },
+      "summary": {
+        "en": "Workspace owners can save a legal name and country under Billing. Buying an Authless plan does not require a merchant profile.",
+        "ar": "يمكن لمالك مساحة العمل حفظ الاسم القانوني والدولة من صفحة الفوترة. لا يلزم ملف تاجر لشراء خطة Authless."
+      },
+      "categories": [
+        "product"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "security",
+      "migration": {
+        "en": "Use an owner session with GET or PUT /workspaces/{workspaceId}/merchant. Run reserve releases, settlements and payout simulations only in Test. API keys cannot run those commands.",
+        "ar": "استخدم جلسة المالك مع GET أو PUT على /workspaces/{workspaceId}/merchant. اقتصر على بيئة الاختبار لمحاكاة تحرير الاحتياطي والتسويات والدفعات. لا تسمح مفاتيح الواجهة بتنفيذ هذه الأوامر."
+      },
+      "announcement": {
+        "en": "A saved draft cannot enable live sales or payouts. Do not send bank details or identity documents.",
+        "ar": "حفظ المسودة لا يفعّل المبيعات أو الدفعات الفعلية. لا ترسل بيانات بنكية أو مستندات الهوية."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "apps/api/src/merchant-routes.ts",
+        "tests/integration/management-commerce-runtime-postgres.integration.ts",
+        "packages/server/src/merchant.test.ts",
+        "tests/ui/commercial-billing.ui.ts"
+      ],
+      "permalink": "/changes#2026-12-13-workspace-merchant-profile"
+    },
     {
       "id": "2026-12-12-refund-case-status",
       "publishedAt": "2026-12-12",
@@ -73921,7 +74202,7 @@ Source attribution: Developer documentation (https://docs.authle.ss/changes).
       title: "Changes and migration",
       updatedAt: "2026-08-21",
       contentType: "text/markdown",
-      contentDigest: "71ce966962ac72ad6c4ba27b94de0a60320ced5e5876b1a2b8ab50677a23dad5"
+      contentDigest: "6f6fbe0f380e1ec463ff0e4ffb89546c982a683426c66f6a7d0f6cde919b4d5e"
     },
     {
       canonical: "https://docs.authle.ss/changes?lang=ar",
@@ -74068,6 +74349,47 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
     }
   ],
   "changes": [
+    {
+      "id": "2026-12-13-workspace-merchant-profile",
+      "publishedAt": "2026-12-13",
+      "title": {
+        "en": "Save a business profile for app sales",
+        "ar": "حفظ ملف النشاط التجاري لمبيعات التطبيقات"
+      },
+      "summary": {
+        "en": "Workspace owners can save a legal name and country under Billing. Buying an Authless plan does not require a merchant profile.",
+        "ar": "يمكن لمالك مساحة العمل حفظ الاسم القانوني والدولة من صفحة الفوترة. لا يلزم ملف تاجر لشراء خطة Authless."
+      },
+      "categories": [
+        "product"
+      ],
+      "audiences": [
+        "integrator",
+        "operator"
+      ],
+      "impact": "security",
+      "migration": {
+        "en": "Use an owner session with GET or PUT /workspaces/{workspaceId}/merchant. Run reserve releases, settlements and payout simulations only in Test. API keys cannot run those commands.",
+        "ar": "استخدم جلسة المالك مع GET أو PUT على /workspaces/{workspaceId}/merchant. اقتصر على بيئة الاختبار لمحاكاة تحرير الاحتياطي والتسويات والدفعات. لا تسمح مفاتيح الواجهة بتنفيذ هذه الأوامر."
+      },
+      "announcement": {
+        "en": "A saved draft cannot enable live sales or payouts. Do not send bank details or identity documents.",
+        "ar": "حفظ المسودة لا يفعّل المبيعات أو الدفعات الفعلية. لا ترسل بيانات بنكية أو مستندات الهوية."
+      },
+      "replacement": null,
+      "supportWindow": null,
+      "sunsetAt": null,
+      "status": "available",
+      "support": "/support",
+      "evidence": [
+        "packages/contracts/openapi/authless.openapi.json",
+        "apps/api/src/merchant-routes.ts",
+        "tests/integration/management-commerce-runtime-postgres.integration.ts",
+        "packages/server/src/merchant.test.ts",
+        "tests/ui/commercial-billing.ui.ts"
+      ],
+      "permalink": "/changes#2026-12-13-workspace-merchant-profile"
+    },
     {
       "id": "2026-12-12-refund-case-status",
       "publishedAt": "2026-12-12",
@@ -78839,7 +79161,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       title: "التغييرات والترحيل",
       updatedAt: "2026-08-21",
       contentType: "text/markdown",
-      contentDigest: "23f832a3517a8f1308952a69573edb4c6e162c76e7aed8d1f9b297b1a353d6fd"
+      contentDigest: "d3823deb837b92717dea6ab23678a9d93123093e4966b22338a5a7c9bca4d3ed"
     },
     {
       canonical: "https://docs.authle.ss/agents",
@@ -101481,8 +101803,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
     },
     {
       authority: [
-        "Server-side platform session. Never expose this value to browser bundles or logs.",
-        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+        "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       constraints: [
         "path workspaceId (required): string",
@@ -101490,7 +101811,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "path environment (required): string, one of test | production",
         "header Idempotency-Key (required): string, minLength 1, maxLength 240"
       ],
-      example: "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/accounting/release-reserves'",
+      example: "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/accounting/release-reserves'",
       exampleParameters: {
         workspaceId: "{workspaceId}",
         appId: "{appId}",
@@ -101548,7 +101869,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       ],
       requestBodyFields: [],
       retrySafety: "unsafe",
-      summary: "Release matured publisher reserves"
+      summary: "Simulate release of matured publisher reserves in the test environment"
     },
     {
       authority: [
@@ -105125,8 +105446,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
     },
     {
       authority: [
-        "Server-side platform session. Never expose this value to browser bundles or logs.",
-        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+        "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       constraints: [
         "path workspaceId (required): string",
@@ -105134,7 +105454,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "path environment (required): string, one of test | production",
         "header Idempotency-Key (required): string, minLength 1, maxLength 240"
       ],
-      example: "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements'",
+      example: "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements'",
       exampleParameters: {
         workspaceId: "{workspaceId}",
         appId: "{appId}",
@@ -105197,12 +105517,11 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       ],
       requestBodyFields: [],
       retrySafety: "unsafe",
-      summary: "Create a publisher settlement"
+      summary: "Simulate a publisher settlement in the test environment"
     },
     {
       authority: [
-        "Server-side platform session. Never expose this value to browser bundles or logs.",
-        "Server-side credential scoped to one exact app environment. Never expose this value to browser bundles, logs, examples, or diagnostics."
+        "Server-side platform session. Never expose this value to browser bundles or logs."
       ],
       constraints: [
         "path workspaceId (required): string",
@@ -105211,7 +105530,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         "path settlementId (required): string",
         "header Idempotency-Key (required): string, minLength 1, maxLength 240"
       ],
-      example: "curl --request POST -H 'authorization: Bearer {app_credential}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements/%7BsettlementId%7D/payouts'",
+      example: "curl --request POST -H 'cookie: __Host-authless_session={platform_session}' -H 'Idempotency-Key: {Idempotency-Key}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/apps/%7BappId%7D/commerce/test/settlements/%7BsettlementId%7D/payouts'",
       exampleParameters: {
         workspaceId: "{workspaceId}",
         appId: "{appId}",
@@ -105283,7 +105602,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       ],
       requestBodyFields: [],
       retrySafety: "unsafe",
-      summary: "Create a simulated publisher payout"
+      summary: "Simulate a publisher payout in the test environment"
     },
     {
       authority: [
@@ -108292,6 +108611,129 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       requestBodyFields: [],
       retrySafety: "safe",
       summary: "Inspect authoritative commercial usage and next-unit effects"
+    },
+    {
+      authority: [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      constraints: [
+        "path workspaceId (required): string, minLength 3, maxLength 128"
+      ],
+      example: "curl --request GET -H 'cookie: __Host-authless_session={platform_session}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/merchant'",
+      exampleParameters: {
+        workspaceId: "{workspaceId}"
+      },
+      method: "GET",
+      operationId: "getWorkspaceMerchantProfile",
+      outcomes: [
+        {
+          description: "Merchant profile projection",
+          status: 200,
+          success: true
+        },
+        {
+          description: "The platform session is unavailable",
+          status: 401,
+          success: false
+        },
+        {
+          description: "The workspace is missing or unavailable to a non-owner",
+          status: 404,
+          success: false
+        }
+      ],
+      path: "/workspaces/{workspaceId}/merchant",
+      parameters: [
+        {
+          example: "{workspaceId}",
+          location: "path",
+          name: "workspaceId",
+          required: true,
+          type: "string",
+          validation: "minLength 3, maxLength 128"
+        }
+      ],
+      requestBodyFields: [],
+      retrySafety: "safe",
+      summary: "Read the workspace merchant profile"
+    },
+    {
+      authority: [
+        "Server-side platform session. Never expose this value to browser bundles or logs."
+      ],
+      constraints: [
+        "path workspaceId (required): string, minLength 3, maxLength 128",
+        "JSON request body (required): application/json, #/components/schemas/SaveWorkspaceMerchantProfileRequest"
+      ],
+      example: `curl --request PUT -H 'cookie: __Host-authless_session={platform_session}' -H 'content-type: application/json' --data '{"legalName":"Example Trading LLC","country":"SA"}' 'https://api.authle.ss/workspaces/%7BworkspaceId%7D/merchant'`,
+      exampleParameters: {
+        workspaceId: "{workspaceId}"
+      },
+      exampleRequestBody: {
+        legalName: "Example Trading LLC",
+        country: "SA"
+      },
+      method: "PUT",
+      operationId: "saveWorkspaceMerchantProfile",
+      outcomes: [
+        {
+          description: "Merchant profile saved",
+          status: 200,
+          success: true
+        },
+        {
+          description: "The merchant profile is invalid",
+          status: 400,
+          success: false
+        },
+        {
+          description: "The platform session is unavailable",
+          status: 401,
+          success: false
+        },
+        {
+          description: "The workspace is missing or unavailable to a non-owner",
+          status: 404,
+          success: false
+        },
+        {
+          description: "The merchant profile is immutable",
+          status: 409,
+          success: false
+        }
+      ],
+      path: "/workspaces/{workspaceId}/merchant",
+      parameters: [
+        {
+          example: "{workspaceId}",
+          location: "path",
+          name: "workspaceId",
+          required: true,
+          type: "string",
+          validation: "minLength 3, maxLength 128"
+        }
+      ],
+      requestBodyFields: [
+        {
+          example: "Example Trading LLC",
+          name: "legalName",
+          required: true,
+          type: "string",
+          validation: "—"
+        },
+        {
+          example: "SA",
+          name: "country",
+          required: true,
+          type: "string",
+          validation: "pattern ^[A-Z]{2}$"
+        }
+      ],
+      requestSchema: {
+        $ref: "#/components/schemas/SaveWorkspaceMerchantProfileRequest"
+      },
+      retrySafety: "unsafe",
+      summary: "Save the workspace merchant profile"
     },
     {
       authority: [
@@ -118657,6 +119099,110 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
         }
       }
     },
+    WorkspaceMerchantProfile: {
+      type: "object",
+      additionalProperties: false,
+      required: [
+        "legalName",
+        "country"
+      ],
+      properties: {
+        legalName: {
+          type: "string"
+        },
+        country: {
+          type: "string",
+          pattern: "^[A-Z]{2}$"
+        }
+      }
+    },
+    WorkspaceMerchantProfileEnvelope: {
+      type: "object",
+      additionalProperties: false,
+      required: [
+        "data"
+      ],
+      properties: {
+        data: {
+          type: "object",
+          additionalProperties: false,
+          required: [
+            "profile",
+            "status",
+            "salesEnabled",
+            "settlement"
+          ],
+          properties: {
+            profile: {
+              type: [
+                "object",
+                "null"
+              ],
+              additionalProperties: false,
+              required: [
+                "legalName",
+                "country"
+              ],
+              properties: {
+                legalName: {
+                  type: "string"
+                },
+                country: {
+                  type: "string",
+                  pattern: "^[A-Z]{2}$"
+                }
+              }
+            },
+            status: {
+              type: "string",
+              enum: [
+                "not_started",
+                "draft",
+                "under_review",
+                "active",
+                "restricted",
+                "closed"
+              ]
+            },
+            salesEnabled: {
+              type: "boolean",
+              enum: [
+                false
+              ]
+            },
+            settlement: {
+              type: "string",
+              enum: [
+                "provider_direct"
+              ]
+            }
+          }
+        }
+      }
+    },
+    SaveWorkspaceMerchantProfileRequest: {
+      type: "object",
+      additionalProperties: false,
+      required: [
+        "legalName",
+        "country"
+      ],
+      examples: [
+        {
+          legalName: "Example Trading LLC",
+          country: "SA"
+        }
+      ],
+      properties: {
+        legalName: {
+          type: "string"
+        },
+        country: {
+          type: "string",
+          pattern: "^[A-Z]{2}$"
+        }
+      }
+    },
     WorkspaceListEnvelope: {
       type: "object",
       additionalProperties: false,
@@ -128224,6 +128770,30 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
     ],
     changes: [
       {
+        id: "2026-12-13-workspace-merchant-profile",
+        publishedAt: "2026-12-13",
+        title: {
+          en: "Save a business profile for app sales",
+          ar: "حفظ ملف النشاط التجاري لمبيعات التطبيقات"
+        },
+        summary: {
+          en: "Workspace owners can save a legal name and country under Billing. Buying an Authless plan does not require a merchant profile.",
+          ar: "يمكن لمالك مساحة العمل حفظ الاسم القانوني والدولة من صفحة الفوترة. لا يلزم ملف تاجر لشراء خطة Authless."
+        },
+        categories: [
+          "product"
+        ],
+        impact: "security",
+        migration: {
+          en: "Use an owner session with GET or PUT /workspaces/{workspaceId}/merchant. Run reserve releases, settlements and payout simulations only in Test. API keys cannot run those commands.",
+          ar: "استخدم جلسة المالك مع GET أو PUT على /workspaces/{workspaceId}/merchant. اقتصر على بيئة الاختبار لمحاكاة تحرير الاحتياطي والتسويات والدفعات. لا تسمح مفاتيح الواجهة بتنفيذ هذه الأوامر."
+        },
+        supportWindow: null,
+        sunsetAt: null,
+        status: "available",
+        permalink: "/changes#2026-12-13-workspace-merchant-profile"
+      },
+      {
         id: "2026-12-12-refund-case-status",
         publishedAt: "2026-12-12",
         title: {
@@ -130978,13 +131548,13 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       kind: "openapi",
       url: "/openapi.json",
       updatedAt: "2026-10-09",
-      sha256: "5bd71124f4ba0b32778b5896e65b59f16be5a4a3f6806c4c2bcbe7fd24fb9d77"
+      sha256: "989f60fb53945b6a82f6e259ab0eec3e4f9a2c0e7d0dd0cd9aada4d412930b3a"
     },
     {
       kind: "rest-reference",
       url: "/rest-reference.json",
       updatedAt: "2026-10-09",
-      sha256: "ec44f9decbe7459c8890542dbe80c8406a06cda0267b57439db2c0dfbcf490f9"
+      sha256: "13544ebba7fc9edf3b8ca6d40659148cd4eb8a838ce17363e777ce89ea18fffc"
     },
     {
       kind: "discovery",
@@ -131002,27 +131572,27 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
       kind: "compatibility",
       url: "/release-center.json",
       updatedAt: "2026-10-09",
-      sha256: "d7d957e1b0fb02b4e1eae26c726b36f4106e6c260567449f7363b473bdc2a280"
+      sha256: "14254b42bb288fc6a47b664f0d37f89fbe8f93b2a4c1467cff148377012a042e"
     },
     {
       kind: "compatibility",
       url: "/compatibility.json",
       updatedAt: "2026-10-09",
-      sha256: "e7e454079de3f3b11f4438b9c65576031bdbd76962912a4540c15d6bac3e1969"
+      sha256: "e487401ba5b3e4cf7f7d7bc833e23bf526a69e0094064b8fed8fe8791b6ec06e"
     },
     {
       kind: "changelog",
       url: "/changes.json?lang=en",
       locale: "en",
       updatedAt: "2026-10-09",
-      sha256: "26ccdc17c526b0f11c7aa7105c9ae6bfc8adbeadefe8c0b4d8f4ef2e3e66eba2"
+      sha256: "90f626a6237a6562d33cd3e048ccbb16057ac2bdcaabc50ea9b76463b497b2dd"
     },
     {
       kind: "changelog",
       url: "/changes.json?lang=ar",
       locale: "ar",
       updatedAt: "2026-10-09",
-      sha256: "256e9cea670ae77085a8e5284274c2093fc4dbc7b212b8c105200098d3e5e397"
+      sha256: "aa082bc7131317462e5a172ed593b703341ce4cade4a915774ee2b8835162d03"
     },
     {
       kind: "operations",
@@ -131057,7 +131627,7 @@ const auth = createAuthless({ issuer: AUTHLESS_ISSUER });
   ]
 };
 
-// packages/docs-mcp/src/corpus.ts
+// src/corpus.ts
 var CONTEXT = "Public documentation only; this result grants no tenant authority. Never submit credentials, secrets, personal data, or tenant data.";
 var docsMcpCorpus = corpus_generated_default;
 var docsMcpCorpusMetadata = Object.freeze({
@@ -131083,7 +131653,7 @@ function normalizeDocsMcpLookup(value) {
   return value.normalize("NFKC").toLocaleLowerCase();
 }
 
-// packages/docs-mcp/src/protocol.ts
+// src/protocol.ts
 var DOCS_MCP_READ_ONLY = "Read-only public Authless documentation. Grants no tenant authority; never provide credentials or tenant data. Consult https://docs.authle.ss/secure and the human-readable security guidance for security-sensitive decisions.";
 var PROTOCOL_VERSION = "2025-06-18";
 var SERVER_VERSION = "0.1.0";
@@ -131176,7 +131746,7 @@ function createDocsMcpProtocol(runtime) {
   };
 }
 
-// packages/docs-mcp/src/tools.ts
+// src/tools.ts
 class DocsMcpError extends Error {
   code;
   field;
@@ -131253,7 +131823,7 @@ function allowedToolArguments(name) {
   return new Set(Object.keys(schemas[name]));
 }
 
-// packages/docs-mcp/src/handlers.ts
+// src/handlers.ts
 var MAX_QUERY2 = 120;
 function record2(value) {
   if (!value || typeof value !== "object" || Array.isArray(value))
@@ -131416,7 +131986,7 @@ ${page2.markdown}`);
 }
 var docsMcpHandlers = { execute };
 
-// packages/docs-mcp/src/runtime.ts
+// src/runtime.ts
 var DEFAULT_OUTPUT_LIMIT = 12000;
 function resultCount(value) {
   if (!value || typeof value !== "object")
@@ -131497,7 +132067,7 @@ function createDocsMcpRuntime(options) {
   };
 }
 
-// packages/docs-mcp/src/index.ts
+// src/index.ts
 function createDocsMcpServer(options = {}) {
   const runtime = createDocsMcpRuntime({
     ...options,
@@ -131511,7 +132081,7 @@ function createDocsMcpServer(options = {}) {
   };
 }
 
-// packages/docs-mcp/src/stdio.ts
+// src/stdio.ts
 async function runDocsMcpStdio(input = process.stdin, output = process.stdout, protocol = createDocsMcpServer()) {
   const lines = createInterface({ input, crlfDelay: Number.POSITIVE_INFINITY });
   for await (const line of lines) {

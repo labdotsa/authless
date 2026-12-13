@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "authless-public-developer-repo-export",
-  "sourceRevision": "eef0cff13d1aba1c5bfeb4d318a954b34de03722",
+  "sourceRevision": "ed2ca0f1f7f5490c07654150c801ebfd80544f54",
   "publicRepositoryUrl": "https://github.com/labdotsa/authless/tree/master",
   "licensePolicy": "MIT; Copyright (c) 2026 LabDotSA.",
   "excluded": [
@@ -41,7 +41,7 @@
     },
     {
       "path": "packages/cli/README.md",
-      "bytes": 1707
+      "bytes": 2269
     },
     {
       "path": "packages/cli/package.json",
@@ -49,7 +49,7 @@
     },
     {
       "path": "packages/cli/dist/cli.js",
-      "bytes": 722231
+      "bytes": 724955
     },
     {
       "path": "packages/server/README.md",
@@ -73,7 +73,7 @@
     },
     {
       "path": "packages/server/dist/generated.d.ts",
-      "bytes": 184645
+      "bytes": 185618
     },
     {
       "path": "packages/server/dist/policies.d.ts",
@@ -93,7 +93,7 @@
     },
     {
       "path": "packages/server/dist/index.js",
-      "bytes": 561059
+      "bytes": 562715
     },
     {
       "path": "packages/server/dist/online-sessions.d.ts",
@@ -141,7 +141,7 @@
     },
     {
       "path": "packages/server/dist/index.d.ts",
-      "bytes": 11816
+      "bytes": 12006
     },
     {
       "path": "packages/server/dist/apps.d.ts",
@@ -333,7 +333,7 @@
     },
     {
       "path": "schemas/authless.openapi.json",
-      "bytes": 1345026
+      "bytes": 1350875
     },
     {
       "path": "docs/README.md",
@@ -357,7 +357,7 @@
     },
     {
       "path": "docs/machine-readable/rest-reference.json",
-      "bytes": 967247
+      "bytes": 970842
     },
     {
       "path": "docs/machine-readable/developer-documentation.json",
@@ -369,7 +369,7 @@
     },
     {
       "path": "docs/machine-readable/llms-full.txt",
-      "bytes": 1463511
+      "bytes": 1469278
     },
     {
       "path": "docs/machine-readable/rest-management-guide.json",
@@ -381,7 +381,7 @@
     },
     {
       "path": "docs/machine-readable/llms-full.ar.txt",
-      "bytes": 1473563
+      "bytes": 1479330
     },
     {
       "path": "docs/machine-readable/webhook-catalog.json",
@@ -389,7 +389,7 @@
     },
     {
       "path": "docs/machine-readable/openapi.json",
-      "bytes": 682699
+      "bytes": 686177
     },
     {
       "path": "docs/markdown/en/trust.md",
@@ -417,7 +417,7 @@
     },
     {
       "path": "docs/markdown/en/changes.md",
-      "bytes": 273121
+      "bytes": 275293
     },
     {
       "path": "docs/markdown/en/agents.md",
@@ -437,7 +437,7 @@
     },
     {
       "path": "docs/markdown/en/reference/rest.md",
-      "bytes": 969060
+      "bytes": 972655
     },
     {
       "path": "docs/markdown/ar/trust.md",
@@ -465,7 +465,7 @@
     },
     {
       "path": "docs/markdown/ar/changes.md",
-      "bytes": 273574
+      "bytes": 275746
     },
     {
       "path": "docs/markdown/ar/agents.md",
@@ -485,7 +485,7 @@
     },
     {
       "path": "docs/markdown/ar/reference/rest.md",
-      "bytes": 969721
+      "bytes": 973316
     },
     {
       "path": "sdk-source/browser/src/guest-continuity.ts",
@@ -537,7 +537,7 @@
     },
     {
       "path": "docs-mcp/corpus.generated.json",
-      "bytes": 4801075
+      "bytes": 4821083
     },
     {
       "path": "docs-mcp/docs-mcp.config.json",
@@ -549,11 +549,15 @@
     },
     {
       "path": "docs-mcp/stdio.js",
-      "bytes": 4504383
+      "bytes": 4522919
     },
     {
       "path": "docs-mcp/package.json",
       "bytes": 332
+    },
+    {
+      "path": "packages/server/dist/merchant.d.ts",
+      "bytes": 631
     }
   ]
 }

@@ -34,3 +34,18 @@ commerce and billing writes use explicit preview and confirmed apply commands.
 Agents should use a delegated token or app credential from their secret manager.
 The CLI never extracts browser cookies. Supported mutations require explicit
 `--yes` and preserve idempotency and expected-version checks.
+
+## Merchant profile
+
+Workspace owners can inspect or save the merchant profile with a signed-in
+session:
+
+```sh
+authless merchant show --workspace workspace_01...
+authless merchant save --workspace workspace_01... --legal-name "Example LLC" --country US --yes
+```
+
+Merchant profile commands accept `AUTHLESS_SESSION_TOKEN` only. App
+credentials, workspace keys, and management MCP grants cannot read or change
+the profile. Settlement, reserve-release, and payout simulation commands are
+available only in the Test environment; production execution is rejected.

@@ -2006,13 +2006,10 @@
     "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/accounting/release-reserves": {
       "post": {
         "operationId": "releaseAppCommercePublisherReserves",
-        "summary": "Release matured publisher reserves",
+        "summary": "Simulate release of matured publisher reserves in the test environment",
         "security": [
           {
             "sessionCookie": []
-          },
-          {
-            "appCredential": []
           }
         ],
         "parameters": [
@@ -2084,13 +2081,10 @@
     "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/settlements": {
       "post": {
         "operationId": "createAppCommerceSettlement",
-        "summary": "Create a publisher settlement",
+        "summary": "Simulate a publisher settlement in the test environment",
         "security": [
           {
             "sessionCookie": []
-          },
-          {
-            "appCredential": []
           }
         ],
         "parameters": [
@@ -2172,14 +2166,11 @@
     "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/settlements/{settlementId}/payouts": {
       "post": {
         "operationId": "simulateAppCommercePayout",
-        "summary": "Create a simulated publisher payout",
+        "summary": "Simulate a publisher payout in the test environment",
         "description": "Test-only payout simulation. This records accounting state and never transfers real funds.",
         "security": [
           {
             "sessionCookie": []
-          },
-          {
-            "appCredential": []
           }
         ],
         "parameters": [
@@ -6621,6 +6612,138 @@
         },
         "x-authless-operation-status": "stable",
         "x-authless-retry-safety": "safe"
+      }
+    },
+    "/workspaces/{workspaceId}/merchant": {
+      "get": {
+        "operationId": "getWorkspaceMerchantProfile",
+        "summary": "Read the workspace merchant profile",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspaceId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 128
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Merchant profile projection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceMerchantProfileEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The platform session is unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorEnvelope" },
+                "example": { "error": "unauthorized" }
+              }
+            }
+          },
+          "404": {
+            "description": "The workspace is missing or unavailable to a non-owner",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorEnvelope" },
+                "example": { "error": "not_found" }
+              }
+            }
+          }
+        },
+        "x-authless-operation-status": "stable",
+        "x-authless-retry-safety": "safe"
+      },
+      "put": {
+        "operationId": "saveWorkspaceMerchantProfile",
+        "summary": "Save the workspace merchant profile",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspaceId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SaveWorkspaceMerchantProfileRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Merchant profile saved",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WorkspaceMerchantProfileEnvelope" }
+              }
+            }
+          },
+          "400": {
+            "description": "The merchant profile is invalid",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorEnvelope" },
+                "example": { "error": "invalid_request" }
+              }
+            }
+          },
+          "401": {
+            "description": "The platform session is unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorEnvelope" },
+                "example": { "error": "unauthorized" }
+              }
+            }
+          },
+          "404": {
+            "description": "The workspace is missing or unavailable to a non-owner",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorEnvelope" },
+                "example": { "error": "not_found" }
+              }
+            }
+          },
+          "409": {
+            "description": "The merchant profile is immutable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorEnvelope" },
+                "example": { "error": "merchant_profile_immutable" }
+              }
+            }
+          }
+        },
+        "x-authless-operation-status": "stable",
+        "x-authless-retry-safety": "unsafe"
       }
     },
     "/workspaces/{workspaceId}/audit-events": {
@@ -39698,6 +39821,59 @@
           "workspace": {
             "$ref": "#/components/schemas/Workspace"
           }
+        }
+      },
+      "WorkspaceMerchantProfile": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["legalName", "country"],
+        "properties": {
+          "legalName": { "type": "string" },
+          "country": { "type": "string", "pattern": "^[A-Z]{2}$" }
+        }
+      },
+      "WorkspaceMerchantProfileEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["profile", "status", "salesEnabled", "settlement"],
+            "properties": {
+              "profile": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "required": ["legalName", "country"],
+                "properties": {
+                  "legalName": { "type": "string" },
+                  "country": { "type": "string", "pattern": "^[A-Z]{2}$" }
+                }
+              },
+              "status": {
+                "type": "string",
+                "enum": ["not_started", "draft", "under_review", "active", "restricted", "closed"]
+              },
+              "salesEnabled": { "type": "boolean", "enum": [false] },
+              "settlement": { "type": "string", "enum": ["provider_direct"] }
+            }
+          }
+        }
+      },
+      "SaveWorkspaceMerchantProfileRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["legalName", "country"],
+        "examples": [
+          {
+            "legalName": "Example Trading LLC",
+            "country": "SA"
+          }
+        ],
+        "properties": {
+          "legalName": { "type": "string" },
+          "country": { "type": "string", "pattern": "^[A-Z]{2}$" }
         }
       },
       "WorkspaceListEnvelope": {

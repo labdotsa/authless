@@ -793,21 +793,21 @@ var getAppCommercePublisherAccountingOperation = {
   status: "stable"
 };
 var releaseAppCommercePublisherReservesOperation = {
-  authorization: "session-or-app-credential",
+  authorization: "session",
   method: "POST",
   path: "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/accounting/release-reserves",
   retrySafety: "unsafe",
   status: "stable"
 };
 var createAppCommerceSettlementOperation = {
-  authorization: "session-or-app-credential",
+  authorization: "session",
   method: "POST",
   path: "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/settlements",
   retrySafety: "unsafe",
   status: "stable"
 };
 var simulateAppCommercePayoutOperation = {
-  authorization: "session-or-app-credential",
+  authorization: "session",
   method: "POST",
   path: "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/settlements/{settlementId}/payouts",
   retrySafety: "unsafe",
@@ -972,6 +972,20 @@ var getWorkspaceOperation = {
   method: "GET",
   path: "/workspaces/{workspaceId}",
   retrySafety: "safe",
+  status: "stable"
+};
+var getWorkspaceMerchantProfileOperation = {
+  authorization: "session",
+  method: "GET",
+  path: "/workspaces/{workspaceId}/merchant",
+  retrySafety: "safe",
+  status: "stable"
+};
+var saveWorkspaceMerchantProfileOperation = {
+  authorization: "session",
+  method: "PUT",
+  path: "/workspaces/{workspaceId}/merchant",
+  retrySafety: "unsafe",
   status: "stable"
 };
 var listAuditEventsOperation = {
@@ -3573,6 +3587,11 @@ function createBulkAccessClient(transport) {
     }
   };
 }
+function assertTreasurySimulationEnvironment(environment) {
+  if (environment !== "test") {
+    throw new Error("treasury_simulation_requires_test_environment");
+  }
+}
 var listPersonalAddonOrdersOperation = {
   authorization: "session",
   method: "GET",
@@ -4025,6 +4044,7 @@ function createCommerceClient(transport) {
       });
     },
     async releasePublisherReserves(input) {
+      assertTreasurySimulationEnvironment(input.environment);
       const path = replacePath(releaseAppCommercePublisherReservesOperation.path, {
         appId: input.appId,
         environment: input.environment,
@@ -4038,6 +4058,7 @@ function createCommerceClient(transport) {
       });
     },
     async createSettlement(input) {
+      assertTreasurySimulationEnvironment(input.environment);
       const path = replacePath(createAppCommerceSettlementOperation.path, {
         appId: input.appId,
         environment: input.environment,
@@ -4051,6 +4072,7 @@ function createCommerceClient(transport) {
       });
     },
     async simulatePayout(input) {
+      assertTreasurySimulationEnvironment(input.environment);
       const path = replacePath(simulateAppCommercePayoutOperation.path, {
         appId: input.appId,
         environment: input.environment,
@@ -4627,6 +4649,33 @@ function createAppAccessClient(transport) {
     }
   };
 }
+function createMerchantClient(transport) {
+  return {
+    async get(input) {
+      const path = getWorkspaceMerchantProfileOperation.path.replace("{workspaceId}", encodeURIComponent(input.workspaceId));
+      const body = await transport.execute({
+        correlationId: input.correlationId,
+        operation: getWorkspaceMerchantProfileOperation,
+        path
+      });
+      return body.data;
+    },
+    async save(input) {
+      const path = saveWorkspaceMerchantProfileOperation.path.replace("{workspaceId}", encodeURIComponent(input.workspaceId));
+      const request = {
+        country: input.country,
+        legalName: input.legalName
+      };
+      const body = await transport.execute({
+        body: JSON.stringify(request),
+        correlationId: input.correlationId,
+        operation: saveWorkspaceMerchantProfileOperation,
+        path
+      });
+      return body.data;
+    }
+  };
+}
 var operation2 = {
   authorization: "app-credential",
   method: "POST",
@@ -4999,6 +5048,7 @@ function createAuthlessServerClient(options) {
     appProfiles: createAppProfilesClient(transport),
     appCustomerWorkspaces: createAppCustomerWorkspacesClient(transport),
     billing: createBillingClient(transport),
+    merchant: createMerchantClient(transport),
     commerce: createCommerceClient(transport),
     workspaces: createWorkspaceClient(transport),
     policies: createPolicyClient(transport),
@@ -5394,9 +5444,9 @@ Commands:
   commerce publish --workspace ID --app ID --environment ENV --plan ID --yes
   commerce plan-update --workspace ID --app ID --environment ENV --plan ID --expected-revision N --key KEY --name NAME --amount-micros N --currency CUR (--interval month|year|one_time|--occurrence N) [--feature-types JSON --meter-allowances JSON --seat-allowance JSON --settings JSON --periodic-allowances JSON] --yes
   commerce plan-retire --workspace ID --app ID --environment ENV --plan ID --expected-revision N --yes
-  commerce accounting|settle --workspace ID --app ID --environment ENV
-  commerce reserves-release --workspace ID --app ID --environment ENV --yes
-  commerce payout --workspace ID --app ID --environment ENV --settlement ID --yes (test mock only)
+  commerce accounting|settle --workspace ID --app ID --environment test
+  commerce reserves-release --workspace ID --app ID --environment test --yes
+  commerce payout --workspace ID --app ID --environment test --settlement ID --yes (test mock only)
   commerce usage --workspace ID --app ID --environment ENV --customer-ref REF --meter-key KEY --quantity N --yes
   commerce refund --workspace ID --app ID --environment ENV --invoice ID --payment-id ID --currency CUR --amount-minor N --yes
   commerce subscriptions [--app ID]
@@ -5432,6 +5482,8 @@ Commands:
   billing cancellation-review --workspace ID --mode period_end|immediate --yes
   billing cancel --workspace ID --confirmation-token TOKEN --yes
   billing refund --workspace ID --invoice ID --amount-micros N --consumed-overage-micros N --category CATEGORY --yes
+  merchant show --workspace ID
+  merchant save --workspace ID --legal-name NAME --country ISO2 --yes
   access get|grant-role|grant-entitlement|revoke-role|revoke-entitlement
   auth status                              Show configured credential kind (safe)
   auth login                               Start PKCE login with a loopback callback
@@ -5956,6 +6008,12 @@ function sessionOnly(env) {
   if (env.AUTHLESS_SESSION_TOKEN?.trim() && !env.AUTHLESS_APP_CREDENTIAL?.trim())
     return;
   throw new Error("This command requires AUTHLESS_SESSION_TOKEN. App credentials cannot access personal profile commerce or Authless workspace billing.");
+}
+function merchantCountry(options) {
+  const country = requiredOption(options, "country").toUpperCase();
+  if (!/^[A-Z]{2}$/u.test(country))
+    throw new Error("--country must be an ISO 3166-1 alpha-2 code");
+  return country;
 }
 function membershipStatus(value) {
   if (value === undefined)
@@ -7410,6 +7468,11 @@ function validateCommand(parsed) {
       ]
     ],
     ["audit list", ["all", "base-url", "cursor", "limit", "workspace"]],
+    ["merchant show", ["base-url", "workspace"]],
+    [
+      "merchant save",
+      ["base-url", "country", "legal-name", "workspace", "yes"]
+    ],
     ["auth status", ["base-url", "format", "human", "json"]],
     [
       "auth login",
@@ -8087,10 +8150,11 @@ ${url}`);
       workspaceId: requiredOption(parsed.options, "workspace")
     });
   } else if (resource === "commerce" && action === "settle") {
+    sessionOnly(env);
     requireConfirmation(parsed.options);
     const environment = requiredOption(parsed.options, "environment");
-    if (environment !== "test" && environment !== "production")
-      throw new Error("--environment must be test or production");
+    if (environment !== "test")
+      throw new Error("--environment must be test for settlement simulation");
     result = await api.commerce.createSettlement({
       appId: requiredOption(parsed.options, "app"),
       correlationId: requestId,
@@ -8099,10 +8163,11 @@ ${url}`);
       workspaceId: requiredOption(parsed.options, "workspace")
     });
   } else if (resource === "commerce" && action === "reserves-release") {
+    sessionOnly(env);
     requireConfirmation(parsed.options);
     const environment = requiredOption(parsed.options, "environment");
-    if (environment !== "test" && environment !== "production")
-      throw new Error("--environment must be test or production");
+    if (environment !== "test")
+      throw new Error("--environment must be test for reserve-release simulation");
     result = await api.commerce.releasePublisherReserves({
       appId: requiredOption(parsed.options, "app"),
       correlationId: requestId,
@@ -8114,8 +8179,8 @@ ${url}`);
     sessionOnly(env);
     requireConfirmation(parsed.options);
     const environment = requiredOption(parsed.options, "environment");
-    if (environment !== "test" && environment !== "production")
-      throw new Error("--environment must be test or production");
+    if (environment !== "test")
+      throw new Error("--environment must be test for payout simulation");
     result = await api.commerce.simulatePayout({
       appId: requiredOption(parsed.options, "app"),
       correlationId: requestId,
@@ -9358,6 +9423,25 @@ ${url}`);
       limit,
       workspaceId
     });
+  } else if (resource === "merchant") {
+    sessionOnly(env);
+    const workspaceId = requiredOption(parsed.options, "workspace");
+    if (action === "show") {
+      result = await api.merchant.get({
+        correlationId: requestId,
+        workspaceId
+      });
+    } else if (action === "save") {
+      requireConfirmation(parsed.options);
+      result = await api.merchant.save({
+        correlationId: requestId,
+        country: merchantCountry(parsed.options),
+        legalName: requiredOption(parsed.options, "legal-name"),
+        workspaceId
+      });
+    } else {
+      throw new Error(`Unknown merchant command: ${action}`);
+    }
   } else {
     throw new Error(`Unknown command: ${parsed.command.join(" ")}`);
   }

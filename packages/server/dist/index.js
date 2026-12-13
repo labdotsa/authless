@@ -792,21 +792,21 @@ var getAppCommercePublisherAccountingOperation = {
   status: "stable"
 };
 var releaseAppCommercePublisherReservesOperation = {
-  authorization: "session-or-app-credential",
+  authorization: "session",
   method: "POST",
   path: "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/accounting/release-reserves",
   retrySafety: "unsafe",
   status: "stable"
 };
 var createAppCommerceSettlementOperation = {
-  authorization: "session-or-app-credential",
+  authorization: "session",
   method: "POST",
   path: "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/settlements",
   retrySafety: "unsafe",
   status: "stable"
 };
 var simulateAppCommercePayoutOperation = {
-  authorization: "session-or-app-credential",
+  authorization: "session",
   method: "POST",
   path: "/workspaces/{workspaceId}/apps/{appId}/commerce/{environment}/settlements/{settlementId}/payouts",
   retrySafety: "unsafe",
@@ -971,6 +971,20 @@ var getWorkspaceOperation = {
   method: "GET",
   path: "/workspaces/{workspaceId}",
   retrySafety: "safe",
+  status: "stable"
+};
+var getWorkspaceMerchantProfileOperation = {
+  authorization: "session",
+  method: "GET",
+  path: "/workspaces/{workspaceId}/merchant",
+  retrySafety: "safe",
+  status: "stable"
+};
+var saveWorkspaceMerchantProfileOperation = {
+  authorization: "session",
+  method: "PUT",
+  path: "/workspaces/{workspaceId}/merchant",
+  retrySafety: "unsafe",
   status: "stable"
 };
 var listAuditEventsOperation = {
@@ -3611,6 +3625,11 @@ function createBulkAccessClient(transport) {
 }
 
 // src/commerce.ts
+function assertTreasurySimulationEnvironment(environment) {
+  if (environment !== "test") {
+    throw new Error("treasury_simulation_requires_test_environment");
+  }
+}
 var listPersonalAddonOrdersOperation = {
   authorization: "session",
   method: "GET",
@@ -4063,6 +4082,7 @@ function createCommerceClient(transport) {
       });
     },
     async releasePublisherReserves(input) {
+      assertTreasurySimulationEnvironment(input.environment);
       const path = replacePath(releaseAppCommercePublisherReservesOperation.path, {
         appId: input.appId,
         environment: input.environment,
@@ -4076,6 +4096,7 @@ function createCommerceClient(transport) {
       });
     },
     async createSettlement(input) {
+      assertTreasurySimulationEnvironment(input.environment);
       const path = replacePath(createAppCommerceSettlementOperation.path, {
         appId: input.appId,
         environment: input.environment,
@@ -4089,6 +4110,7 @@ function createCommerceClient(transport) {
       });
     },
     async simulatePayout(input) {
+      assertTreasurySimulationEnvironment(input.environment);
       const path = replacePath(simulateAppCommercePayoutOperation.path, {
         appId: input.appId,
         environment: input.environment,
@@ -4664,6 +4686,35 @@ function createAppAccessClient(transport) {
         operation: revokeAppRoleOperation,
         path: membershipPath(revokeAppRoleOperation.path, input).replace("{grantId}", encodeURIComponent(input.grantId))
       });
+    }
+  };
+}
+
+// src/merchant.ts
+function createMerchantClient(transport) {
+  return {
+    async get(input) {
+      const path = getWorkspaceMerchantProfileOperation.path.replace("{workspaceId}", encodeURIComponent(input.workspaceId));
+      const body = await transport.execute({
+        correlationId: input.correlationId,
+        operation: getWorkspaceMerchantProfileOperation,
+        path
+      });
+      return body.data;
+    },
+    async save(input) {
+      const path = saveWorkspaceMerchantProfileOperation.path.replace("{workspaceId}", encodeURIComponent(input.workspaceId));
+      const request = {
+        country: input.country,
+        legalName: input.legalName
+      };
+      const body = await transport.execute({
+        body: JSON.stringify(request),
+        correlationId: input.correlationId,
+        operation: saveWorkspaceMerchantProfileOperation,
+        path
+      });
+      return body.data;
     }
   };
 }
@@ -5371,6 +5422,7 @@ function createAuthlessServerClient(options) {
     appProfiles: createAppProfilesClient(transport),
     appCustomerWorkspaces: createAppCustomerWorkspacesClient(transport),
     billing: createBillingClient(transport),
+    merchant: createMerchantClient(transport),
     commerce: createCommerceClient(transport),
     workspaces: createWorkspaceClient(transport),
     policies: createPolicyClient(transport),
@@ -5390,6 +5442,7 @@ export {
   createWorkspaceClient,
   createPolicyClient,
   createOnlineSessionClient,
+  createMerchantClient,
   createGuestJwtVerifier,
   createGuestDraft,
   createGuestConversionClient,
